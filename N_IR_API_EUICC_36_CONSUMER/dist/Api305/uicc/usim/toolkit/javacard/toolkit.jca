@@ -1,0 +1,271 @@
+// converted by version  [v3.0.2]
+// on Tue Jun 02 08:37:40 CEST 2026
+
+.package uicc/usim/toolkit {
+	.aid 0xA0:0x0:0x0:0x0:0x87:0x10:0x5:0xFF:0xFF:0xFF:0xFF:0x89:0x13:0x20:0x0:0x0;
+	.version 1.9;
+
+	.imports {
+		0xA0:0x0:0x0:0x0:0x62:0x0:0x1 1.0;		//java/lang
+		0xA0:0x0:0x0:0x0:0x9:0x0:0x5:0xFF:0xFF:0xFF:0xFF:0x89:0x12:0x0:0x0:0x0 1.12;		//uicc/toolkit
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x0:0x3 1.0;		//mmar/nativojc
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x1:0x1 1.0;		//uicc/cat_re
+	}
+
+	.constantPool {
+		// 0
+		staticMethodRef 0.0.0()V;		// java/lang/Object.<init>()V
+		// 1
+		staticMethodRef 2.0.15(S)V;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+		// 2
+		staticFieldRef byte[] 3.20.0;		// reference uicc/cat_re/Dispatcher.variablesSistema
+		// 3
+		staticMethodRef 1.13.1(S)V;		// uicc/toolkit/ToolkitException.throwIt(S)V
+		// 4
+		staticFieldRef USATEnvelopeHandler USATEnvelopeHandlerSystem/oSystemInstance;
+	}
+
+	.interface public abstract ToolkitConstants 0 {
+
+		.superInterfaces {
+			1.7;		// uicc/toolkit/ToolkitConstants
+		}
+
+		.fields {
+			public static final short EVENT_FORMATTED_SMS_PP_ENV = 2;		// S
+			public static final short EVENT_FORMATTED_SMS_PP_UPD = 3;		// S
+			public static final short EVENT_UNFORMATTED_SMS_PP_ENV = 4;		// S
+			public static final short EVENT_UNFORMATTED_SMS_PP_UPD = 5;		// S
+			public static final short EVENT_UNFORMATTED_SMS_CB = 6;		// S
+			public static final short EVENT_MO_SHORT_MESSAGE_CONTROL_BY_NAA = 10;		// S
+			public static final short EVENT_MO_SHORT_MESSAGE_CONTROL_BY_SIM = 10;		// S
+			public static final short EVENT_FORMATTED_SMS_CB = 24;		// S
+			public static final byte EVENT_FORMATTED_USSD = 121;		// B
+			public static final byte EVENT_UNFORMATTED_USSD = 122;		// B
+			public static final byte EVENT_EVENT_DOWNLOAD_NETWORK_REJECTION = 31;		// B
+			public static final byte EVENT_EVENT_DOWNLOAD_CSG_CELL_SELECTION_EVENT = 33;		// B
+			public static final byte EVENT_EVENT_DOWNLOAD_IMS_REGISTRATION = 119;		// B
+			public static final byte EVENT_EVENT_DOWNLOAD_INCOMING_IMS_DATA = 120;		// B
+			public static final byte EVENT_EVENT_DOWNLOAD_DATA_CONNECTION_STATUS_CHANGE = 37;		// B
+			public static final byte BTAG_CELL_BROADCATS_DOWNLOAD = -46;		// B
+			public static final byte BTAG_CELL_BROADCAST_DOWNLOAD = -46;		// B
+			public static final byte BTAG_MO_SHORT_MESSAGE_CONTROL = -43;		// B
+			public static final byte BTAG_SMS_PP_DOWNLOAD = -47;		// B
+			public static final byte BTAG_USSD_DOWNLOAD = -39;		// B
+			public static final byte BTAG_GEOGRAPHICAL_LOCATION_REPORTING = -35;		// B
+			public static final byte PRO_CMD_SEND_SS = 17;		// B
+			public static final byte PRO_CMD_SEND_USSD = 18;		// B
+			public static final byte RES_CMD_PERF_USSD_TRANSAC_TERM = 20;		// B
+			public static final byte RES_ERROR_SS_RETURN_ERROR = 52;		// B
+			public static final byte RES_ERROR_SMS_RP_ERROR = 53;		// B
+			public static final byte RES_ERROR_USSD_RETURN_ERROR = 55;		// B
+			public static final byte RES_CMD_CALL_MO_CONTROL_PROBLEM = 57;		// B
+			public static final byte TAG_BC_INDICATOR = 42;		// B
+			public static final byte TAG_BCCH_CHANNEL_LIST = 29;		// B
+			public static final byte TAG_CAUSE = 26;		// B
+			public static final byte TAG_CELL_BROADCAST_PAGE = 12;		// B
+			public static final byte TAG_SMS_TPDU = 11;		// B
+			public static final byte TAG_SS_STRING = 9;		// B
+			public static final byte TAG_TIMING_ADVANCE = 46;		// B
+			public static final byte TAG_TRANSACTION_IDENTFIER = 28;		// B
+			public static final byte TAG_USSD_STRING = 10;		// B
+			public static final byte TAG_PDP_CONTEXT_ACTIVATION_PARAMETERS = 82;		// B
+			public static final byte TAG_UTRAN_MEASUREMENT_QUALIFIER = 105;		// B
+			public static final byte TAG_CSG_ID_LIST = 126;		// B
+			public static final byte TAG_CSG_SELECTION_STATUS = 55;		// B
+			public static final byte TAG_CSG_SELECTION_STATUS_N = 85;		// B
+			public static final byte TAG_CSG_ID = 86;		// B
+			public static final byte TAG_HNB_NAME = 87;		// B
+			public static final byte TAG_I_WLAN_IDENTIFIER = 74;		// B
+			public static final byte TAG_I_WLAN_ACCESS_STATUS = 75;		// B
+			public static final byte TAG_PLMN_WACT_LIST = 114;		// B
+			public static final byte TAG_ROUTING_AREA_INFORMATION = 115;		// B
+			public static final byte TAG_UPDATE_ATTACH = 116;		// B
+			public static final byte TAG_REJECTION_CAUSE_CODE = 117;		// B
+			public static final byte TAG_GEOGRAPHICAL_LOCATION_PARAMETERS = 118;		// B
+			public static final byte TAG_GAD_SHAPES = 119;		// B
+			public static final byte TAG_NMEA_SENTENCE = 120;		// B
+			public static final byte TAG_PLMN_LIST = 121;		// B
+			public static final byte TAG_EPS_PDN_CONNECTION_ACTIVATION_PARAMETERS = 124;		// B
+			public static final byte TAG_TRACKING_AREA_IDENTIFICATION = 125;		// B
+			public static final byte TAG_IMS_REQUEST_URI = 49;		// B
+			public static final byte TAG_IARI = 118;		// B
+			public static final byte TAG_IMPU_LIST = 119;		// B
+			public static final byte TAG_IMS_STATUS_CODE = 120;		// B
+			public static final byte TAG_DATA_CONNECTION_STATUS = 29;		// B
+			public static final byte TAG_DATA_CONNECTION_TYPE = 42;		// B
+			public static final byte TAG_SM_CAUSE = 46;		// B
+		}
+
+	}
+
+	.interface public abstract USATEnvelopeHandler 1 {
+
+		.superInterfaces {
+			1.0;		// uicc/toolkit/ViewHandler
+			1.1;		// uicc/toolkit/BERTLVViewHandler
+			1.3;		// uicc/toolkit/EnvelopeHandler
+		}
+
+		.method public abstract getLength()S 0 {
+		}
+
+		.method public abstract copy([BSS)S 1 {
+		}
+
+		.method public abstract findTLV(BB)B 2 {
+		}
+
+		.method public abstract getValueLength()S 3 {
+		}
+
+		.method public abstract getValueByte(S)B 4 {
+		}
+
+		.method public abstract getValueShort(S)S 5 {
+		}
+
+		.method public abstract copyValue(S[BSS)S 6 {
+		}
+
+		.method public abstract compareValue(S[BSS)B 7 {
+		}
+
+		.method public abstract findAndCopyValue(B[BS)S 8 {
+		}
+
+		.method public abstract findAndCopyValue(BBS[BSS)S 9 {
+		}
+
+		.method public abstract findAndCompareValue(B[BS)B 10 {
+		}
+
+		.method public abstract findAndCompareValue(BBS[BSS)B 11 {
+		}
+
+		.method public abstract getCapacity()S 12 {
+		}
+
+		.method public abstract getTag()B 13 {
+		}
+
+		.method public abstract getSize()S 14 {
+		}
+
+		.method public abstract getItemIdentifier()B 15 {
+		}
+
+		.method public abstract getChannelIdentifier()B 16 {
+		}
+
+		.method public abstract getChannelStatus(B)S 17 {
+		}
+
+		.method public abstract getTPUDLOffset()S 18 {
+		}
+
+		.method public abstract getSecuredDataOffset()S 19 {
+		}
+
+		.method public abstract getSecuredDataLength()S 20 {
+		}
+
+		.method public abstract getUserDataLength()S 21 {
+		}
+
+		.method public abstract getShortMessageOffset()S 22 {
+		}
+
+		.method public abstract getShortMessageLength()S 23 {
+		}
+
+	}
+
+	.interface public abstract USATTerminalProfile 2 {
+
+		.fields {
+			public static final short IDX_SMS_PP_DATA_DOWNLOAD = 1;		// S
+			public static final short IDX_CELL_BROADCAST_DATA_DOWNLOAD = 2;		// S
+			public static final short IDX_9EXX_RESPONSE = 4;		// S
+			public static final short IDX_USSD_SUPPORT_IN_CALL_CONTROL = 6;		// S
+			public static final short IDX_CALL_CONTROLL_AUTOMATIC_REDIAL_MODE = 7;		// S
+			public static final short IDX_CALL_CONTROL_BY_SIM = 9;		// S
+			public static final short IDX_CELL_IDENTITY_IN_CALL_CONTROL_BY_SIM = 10;		// S
+			public static final short IDX_MO_SM_CONTROL_BY_SIM = 11;		// S
+			public static final short IDX_HANDLING_OF_ALPHA_IDENTIFIER = 12;		// S
+			public static final short IDX_PROACTIVE_SIM_SEND_SHORT_MESSAGE = 25;		// S
+			public static final short IDX_PROACTIVE_SIM_SEND_SS = 26;		// S
+			public static final short IDX_PROACTIVE_SIM_SEND_USSD = 27;		// S
+			public static final short IDX_PROACTIVE_UICC_PROVIDE_LOCAL_INFORMATION_NMR = 31;		// S
+			public static final short IDX_BINARY_CHOICE_IN_GET_INKEY = 59;		// S
+			public static final short IDX_2ND_ALPHA_IDENTIFIER_SET_UP_CALL = 62;		// S
+			public static final short IDX_2ND_CAPABILITY_PARAMETER = 63;		// S
+			public static final short IDX_PROACTIVE_SIM_PROVIDE_LOCAL_INFORMATION_BCCH = 66;		// S
+			public static final short IDX_PROACTIVE_SIM_TIMING_ADVANCE = 68;		// S
+			public static final short IDX_CALL_CONTROL_ON_GPRS = 141;		// S
+			public static final short IDX_EXTENDED_PARAMETERS_IN_UTRAN_PS_ = 168;		// S
+			public static final short IDX_GEOGRAPHICAL_LOCATION_REPORTING = 181;		// S
+			public static final short IDX_PROACTIVE_UICC_PROVIDE_LOCAL_INFORMATION_NMR_UTRAN_COR = 182;		// S
+			public static final short IDX_USSD_DATA_DOWNLOAD_AND_APPLICATION_MODE_COR = 183;		// S
+			public static final short IDX_PROACTIVE_UICC_PROVIDE_LOCAL_INFORMATION_NMR_UTRAN = 173;		// S
+			public static final short IDX_USSD_DATA_DOWNLOAD_AND_APPLICATION_MODE = 174;		// S
+			public static final short IDX_EVENT_I_WLAN_ACCESS_STATUS = 195;		// S
+			public static final short IDX_EVENT_NETWORK_REJECTION_GERAN_UTRAN = 196;		// S
+			public static final short IDX_EVENT_NETWORK_REJECTION_E_UTRAN = 198;		// S
+			public static final short IDX_EVENT_CSG_CELL_SELECTION = 199;		// S
+			public static final short IDX_EVENT_CSG_CELL_SELECTION_N = 200;		// S
+			public static final short IDX_I_WLAN_BEARER_SUPPORT = 232;		// S
+			public static final short IDX_PROACTIVE_UICC_PROVIDE_LOCAL_INFORMATION_WSID_I_WLAN = 233;		// S
+			public static final short IDX_STEERING_OF_ROAMING_REFRESH = 235;		// S
+			public static final short IDX_PROACTIVE_UICC_GEOGRAPHICAL_LOCATION_REQUEST = 237;		// S
+			public static final short IDX_STEERING_OF_ROAMING_FOR_I_WLAN_REFRESH = 239;		// S
+			public static final short IDX_CSG_CELL_DISCOVERY = 241;		// S
+			public static final short IDX_COMMUNICATION_CONTROL_FOR_IMS = 243;		// S
+			public static final short IDX_INCOMING_IMS_DATA_EVENT = 245;		// S
+			public static final short IDX_IMS_REGISTRATION_EVENT = 246;		// S
+			public static final short IXD_IMS_SUPPORT = 248;		// S
+		}
+
+	}
+
+	.class public final USATEnvelopeHandlerSystem 3 extends 0.0 {		// extends java/lang/Object
+
+		.fields {
+			private static USATEnvelopeHandler oSystemInstance;		// Luicc/usim/toolkit/USATEnvelopeHandler;
+		}
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method private <init>()V {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 0;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public static getTheHandler()Luicc/usim/toolkit/USATEnvelopeHandler; 0 {
+			.stack 2;
+			.locals 0;
+
+				L0:	sspush 768;
+					invokestatic 1;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					getstatic_a 2;		// reference uicc/cat_re/Dispatcher.variablesSistema
+					sconst_1;
+					baload;
+					ifne L2;
+				L1:	sconst_2;
+					invokestatic 3;		// uicc/toolkit/ToolkitException.throwIt(S)V
+				L2:	getstatic_a 4;		// reference uicc/usim/toolkit/USATEnvelopeHandlerSystem.oSystemInstance
+					areturn;
+		}
+
+	}
+
+}

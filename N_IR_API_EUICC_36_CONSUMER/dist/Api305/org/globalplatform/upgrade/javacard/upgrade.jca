@@ -1,0 +1,1137 @@
+// converted by version  [v3.0.2]
+// on Tue Jun 02 08:37:30 CEST 2026
+
+.package org/globalplatform/upgrade {
+	.aid 0xA0:0x0:0x0:0x1:0x51:0x7;
+	.version 1.0;
+
+	.imports {
+		0xA0:0x0:0x0:0x0:0x62:0x0:0x1 1.0;		//java/lang
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x0:0x3 1.0;		//mmar/nativojc
+		0xA0:0x0:0x0:0x0:0x62:0x1:0x1 1.6;		//javacard/framework
+	}
+
+	.constantPool {
+		// 0
+		instanceFieldRef byte[] MappedElementClass/elementArray;
+		// 1
+		instanceFieldRef 0.0[] MappedElementClass/elementArrayObj;
+		// 2
+		instanceFieldRef byte[] ElementClass/elementArray;
+		// 3
+		instanceFieldRef 0.0[] ElementClass/elementArrayObj;
+		// 4
+		instanceFieldRef short ElementClass/elementArrayIndex;
+		// 5
+		instanceFieldRef short ElementClass/elementArrayObjIndex;
+		// 6
+		.classRef 0.0;		// java/lang/Object
+		// 7
+		staticMethodRef 0.0.0()V;		// java/lang/Object.<init>()V
+		// 8
+		staticMethodRef 1.0.189(Ljava/lang/Object;B)V;		// mmar/nativojc/InternalNativoJavaCard.markObjectELF(Ljava/lang/Object;B)V
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 9
+		virtualMethodRef ElementClass/canWriteBoolean()S;
+		// 10
+		staticMethodRef 2.7.1(S)V;		// javacard/framework/ISOException.throwIt(S)V
+		// 11
+		virtualMethodRef ElementClass/canWriteByte()S;
+		// 12
+		virtualMethodRef ElementClass/canWriteShort()S;
+		// 13
+		virtualMethodRef ElementClass/canWriteObject()S;
+		// 14
+		staticMethodRef 1.0.190(Ljava/lang/Object;)B;		// mmar/nativojc/InternalNativoJavaCard.isObjectCustom(Ljava/lang/Object;)B
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 15
+		staticMethodRef 1.0.187()B;		// mmar/nativojc/InternalNativoJavaCard.getELFState()B
+		// 16
+		virtualMethodRef ElementClass/canReadBoolean()S;
+		// 17
+		virtualMethodRef ElementClass/canReadByte()S;
+		// 18
+		virtualMethodRef ElementClass/canReadShort()S;
+		// 19
+		virtualMethodRef ElementClass/canReadObject()S;
+		// 20
+		staticMethodRef 1.0.22()S;		// mmar/nativojc/InternalNativoJavaCard.getCurrentFrameContext()S
+		// 21
+		staticMethodRef 1.0.182(S)B;		// mmar/nativojc/InternalNativoJavaCard.isPkgToUpgrade(S)B
+		// 22
+		staticMethodRef UpgradeManager/isUpgrading()Z;
+		// 23
+		staticMethodRef 1.0.184()S;		// mmar/nativojc/InternalNativoJavaCard.getPreviuosELFVersion()S
+		// 24
+		staticMethodRef 1.0.183([BSB)B;		// mmar/nativojc/InternalNativoJavaCard.checkPreviousPackageAIDNative([BSB)B
+		// 25
+		.classRef ElementClass;
+		// 26
+		staticMethodRef ElementClass/<init>(SS)V;
+		// 27
+		.classRef MappedElementClass;
+		// 28
+		staticMethodRef MappedElementClass/<init>(SS)V;
+	}
+
+	.interface public abstract Element 0 {
+
+		.fields {
+			public static final byte TYPE_SIMPLE = 1;		// B
+			public static final byte TYPE_MAPPED = 2;		// B
+			public static final short SIZE_BOOLEAN = 1;		// S
+			public static final short SIZE_BYTE = 1;		// S
+			public static final short SIZE_SHORT = 2;		// S
+		}
+
+		.method public abstract write(Z)Lorg/globalplatform/upgrade/Element; 0 {
+		}
+
+		.method public abstract write(B)Lorg/globalplatform/upgrade/Element; 1 {
+		}
+
+		.method public abstract write(S)Lorg/globalplatform/upgrade/Element; 2 {
+		}
+
+		.method public abstract write(Ljava/lang/Object;)Lorg/globalplatform/upgrade/Element; 3 {
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		}
+
+		.method public abstract canWriteBoolean()S 4 {
+		}
+
+		.method public abstract canWriteByte()S 5 {
+		}
+
+		.method public abstract canWriteShort()S 6 {
+		}
+
+		.method public abstract canWriteObject()S 7 {
+		}
+
+		.method public abstract initRead()V 8 {
+		}
+
+		.method public abstract readBoolean()Z 9 {
+		}
+
+		.method public abstract readByte()B 10 {
+		}
+
+		.method public abstract readShort()S 11 {
+		}
+
+		.method public abstract readObject()Ljava/lang/Object; 12 {
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		}
+
+		.method public abstract canReadBoolean()S 13 {
+		}
+
+		.method public abstract canReadByte()S 14 {
+		}
+
+		.method public abstract canReadShort()S 15 {
+		}
+
+		.method public abstract canReadObject()S 16 {
+		}
+
+	}
+
+	.interface public abstract MappedElement 1 {
+
+		.superInterfaces {
+			Element;
+		}
+
+		.method public abstract write(Z)Lorg/globalplatform/upgrade/Element; 0 {
+		}
+
+		.method public abstract write(B)Lorg/globalplatform/upgrade/Element; 1 {
+		}
+
+		.method public abstract write(S)Lorg/globalplatform/upgrade/Element; 2 {
+		}
+
+		.method public abstract write(Ljava/lang/Object;)Lorg/globalplatform/upgrade/Element; 3 {
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		}
+
+		.method public abstract canWriteBoolean()S 4 {
+		}
+
+		.method public abstract canWriteByte()S 5 {
+		}
+
+		.method public abstract canWriteShort()S 6 {
+		}
+
+		.method public abstract canWriteObject()S 7 {
+		}
+
+		.method public abstract initRead()V 8 {
+		}
+
+		.method public abstract readBoolean()Z 9 {
+		}
+
+		.method public abstract readByte()B 10 {
+		}
+
+		.method public abstract readShort()S 11 {
+		}
+
+		.method public abstract readObject()Ljava/lang/Object; 12 {
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		}
+
+		.method public abstract canReadBoolean()S 13 {
+		}
+
+		.method public abstract canReadByte()S 14 {
+		}
+
+		.method public abstract canReadShort()S 15 {
+		}
+
+		.method public abstract canReadObject()S 16 {
+		}
+
+		.method public abstract getMappedObject()Ljava/lang/Object; 17 {
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		}
+
+		.method public abstract setMappedObject(Ljava/lang/Object;)Lorg/globalplatform/upgrade/Element; 18 {
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		}
+
+	}
+
+	.interface public abstract OnUpgradeListener 2 {
+
+		.method public abstract onSave()Lorg/globalplatform/upgrade/Element; 0 {
+		}
+
+		.method public abstract onCleanup()V 1 {
+		}
+
+		.method public abstract onRestore(Lorg/globalplatform/upgrade/Element;)V 2 {
+		}
+
+		.method public abstract onConsolidate()V 3 {
+		}
+
+	}
+
+	.class  MappedElementClass extends 0.0 {		// extends java/lang/Object
+
+		.fields {
+			private 0.0[] elementArrayObj 0;		// [Ljava/lang/Object;
+			private byte[] elementArray 1;		// [B
+		}
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+			getMappedObject()Ljava/lang/Object;;
+			setMappedObject(Ljava/lang/Object;)Lorg/globalplatform/upgrade/Element;;
+			write(Z)Lorg/globalplatform/upgrade/Element;;
+			write(B)Lorg/globalplatform/upgrade/Element;;
+			write(S)Lorg/globalplatform/upgrade/Element;;
+			write(Ljava/lang/Object;)Lorg/globalplatform/upgrade/Element;;
+			canWriteBoolean()S;
+			canWriteByte()S;
+			canWriteShort()S;
+			canWriteObject()S;
+			initRead()V;
+			readBoolean()Z;
+			readByte()B;
+			readShort()S;
+			readObject()Ljava/lang/Object;;
+			canReadBoolean()S;
+			canReadByte()S;
+			canReadShort()S;
+			canReadObject()S;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.implementedInterfaceInfoTable { 
+			.interface Element { 
+				3;		// write(Z)Lorg/globalplatform/upgrade/Element;
+				4;		// write(B)Lorg/globalplatform/upgrade/Element;
+				5;		// write(S)Lorg/globalplatform/upgrade/Element;
+				6;		// write(Ljava/lang/Object;)Lorg/globalplatform/upgrade/Element;
+				7;		// canWriteBoolean()S
+				8;		// canWriteByte()S
+				9;		// canWriteShort()S
+				10;		// canWriteObject()S
+				11;		// initRead()V
+				12;		// readBoolean()Z
+				13;		// readByte()B
+				14;		// readShort()S
+				15;		// readObject()Ljava/lang/Object;
+				16;		// canReadBoolean()S
+				17;		// canReadByte()S
+				18;		// canReadShort()S
+				19;		// canReadObject()S
+			}
+
+			.interface MappedElement { 
+				3;		// write(Z)Lorg/globalplatform/upgrade/Element;
+				4;		// write(B)Lorg/globalplatform/upgrade/Element;
+				5;		// write(S)Lorg/globalplatform/upgrade/Element;
+				6;		// write(Ljava/lang/Object;)Lorg/globalplatform/upgrade/Element;
+				7;		// canWriteBoolean()S
+				8;		// canWriteByte()S
+				9;		// canWriteShort()S
+				10;		// canWriteObject()S
+				11;		// initRead()V
+				12;		// readBoolean()Z
+				13;		// readByte()B
+				14;		// readShort()S
+				15;		// readObject()Ljava/lang/Object;
+				16;		// canReadBoolean()S
+				17;		// canReadByte()S
+				18;		// canReadShort()S
+				19;		// canReadObject()S
+				1;		// getMappedObject()Ljava/lang/Object;
+				2;		// setMappedObject(Ljava/lang/Object;)Lorg/globalplatform/upgrade/Element;
+			}
+
+		}
+
+		.method  <init>(SS)V {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 7;		// java/lang/Object.<init>()V
+					aload_0;
+					sload_1;
+					newarray 11;
+					putfield_a 0;		// reference org/globalplatform/upgrade/MappedElementClass.elementArray
+					aload_0;
+					sload_2;
+					anewarray 6;		// java/lang/Object
+					putfield_a 1;		// reference org/globalplatform/upgrade/MappedElementClass.elementArrayObj
+					return;
+		}
+
+		.method public getMappedObject()Ljava/lang/Object; 1 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public setMappedObject(Ljava/lang/Object;)Lorg/globalplatform/upgrade/Element; 2 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public write(Z)Lorg/globalplatform/upgrade/Element; 3 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public write(B)Lorg/globalplatform/upgrade/Element; 4 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public write(S)Lorg/globalplatform/upgrade/Element; 5 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public write(Ljava/lang/Object;)Lorg/globalplatform/upgrade/Element; 6 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public canWriteBoolean()S 7 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public canWriteByte()S 8 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public canWriteShort()S 9 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public canWriteObject()S 10 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public initRead()V 11 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public readBoolean()Z 12 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_1;
+					sreturn;
+		}
+
+		.method public readByte()B 13 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public readShort()S 14 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public readObject()Ljava/lang/Object; 15 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public canReadBoolean()S 16 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public canReadByte()S 17 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public canReadShort()S 18 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public canReadObject()S 19 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+	}
+
+	.class  ElementClass extends 0.0 {		// extends java/lang/Object
+
+		.fields {
+			private 0.0[] elementArrayObj 0;		// [Ljava/lang/Object;
+			private byte[] elementArray 1;		// [B
+			 short elementArrayIndex 2;		// S
+			 short elementArrayObjIndex 3;		// S
+			private static final byte READ = 106;		// B
+			private static final byte WRITEConstructor = -85;		// B
+			private static final byte WRITE = -90;		// B
+		}
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+			write(Z)Lorg/globalplatform/upgrade/Element;;
+			write(B)Lorg/globalplatform/upgrade/Element;;
+			write(S)Lorg/globalplatform/upgrade/Element;;
+			write(Ljava/lang/Object;)Lorg/globalplatform/upgrade/Element;;
+			canWriteBoolean()S;
+			canWriteByte()S;
+			canWriteShort()S;
+			canWriteObject()S;
+			initRead()V;
+			readBoolean()Z;
+			readByte()B;
+			readShort()S;
+			readObject()Ljava/lang/Object;;
+			canReadBoolean()S;
+			canReadByte()S;
+			canReadShort()S;
+			canReadObject()S;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.implementedInterfaceInfoTable { 
+			.interface Element { 
+				1;		// write(Z)Lorg/globalplatform/upgrade/Element;
+				2;		// write(B)Lorg/globalplatform/upgrade/Element;
+				3;		// write(S)Lorg/globalplatform/upgrade/Element;
+				4;		// write(Ljava/lang/Object;)Lorg/globalplatform/upgrade/Element;
+				5;		// canWriteBoolean()S
+				6;		// canWriteByte()S
+				7;		// canWriteShort()S
+				8;		// canWriteObject()S
+				9;		// initRead()V
+				10;		// readBoolean()Z
+				11;		// readByte()B
+				12;		// readShort()S
+				13;		// readObject()Ljava/lang/Object;
+				14;		// canReadBoolean()S
+				15;		// canReadByte()S
+				16;		// canReadShort()S
+				17;		// canReadObject()S
+			}
+
+		}
+
+		.method  <init>(SS)V {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 7;		// java/lang/Object.<init>()V
+					aload_0;
+					sload_1;
+					newarray 11;
+					putfield_a 2;		// reference org/globalplatform/upgrade/ElementClass.elementArray
+					aload_0;
+					sload_2;
+					anewarray 6;		// java/lang/Object
+					putfield_a 3;		// reference org/globalplatform/upgrade/ElementClass.elementArrayObj
+					aload_0;
+					sconst_0;
+					putfield_s 4;		// short org/globalplatform/upgrade/ElementClass.elementArrayIndex
+					aload_0;
+					sconst_0;
+					putfield_s 5;		// short org/globalplatform/upgrade/ElementClass.elementArrayObjIndex
+					getfield_a_this 2;		// reference org/globalplatform/upgrade/ElementClass.elementArray
+					bspush -85;
+					invokestatic 8;		// mmar/nativojc/InternalNativoJavaCard.markObjectELF(Ljava/lang/Object;B)V
+					getfield_a_this 3;		// reference org/globalplatform/upgrade/ElementClass.elementArrayObj
+					bspush -85;
+					invokestatic 8;		// mmar/nativojc/InternalNativoJavaCard.markObjectELF(Ljava/lang/Object;B)V
+					return;
+		}
+
+		.method public write(Z)Lorg/globalplatform/upgrade/Element; 1 {
+			.stack 3;
+			.locals 0;
+
+				L0:	aload_0;
+					invokevirtual 9;		// canWriteBoolean()S
+					ifgt L2;
+				L1:	sspush 27013;
+					invokestatic 10;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	getfield_a_this 2;		// reference org/globalplatform/upgrade/ElementClass.elementArray
+					getfield_s_this 4;		// short org/globalplatform/upgrade/ElementClass.elementArrayIndex
+					sload_1;
+					ifeq L4;
+				L3:	sconst_1;
+					goto L5;
+				L4:	sconst_0;
+				L5:	bastore;
+					aload_0;
+					dup;
+					getfield_s 4;		// short org/globalplatform/upgrade/ElementClass.elementArrayIndex
+					sconst_1;
+					sadd;
+					putfield_s 4;		// short org/globalplatform/upgrade/ElementClass.elementArrayIndex
+					aload_0;
+					areturn;
+		}
+
+		.method public write(B)Lorg/globalplatform/upgrade/Element; 2 {
+			.stack 3;
+			.locals 0;
+
+				L0:	aload_0;
+					invokevirtual 11;		// canWriteByte()S
+					ifgt L2;
+				L1:	sspush 27013;
+					invokestatic 10;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	getfield_a_this 2;		// reference org/globalplatform/upgrade/ElementClass.elementArray
+					getfield_s_this 4;		// short org/globalplatform/upgrade/ElementClass.elementArrayIndex
+					sload_1;
+					bastore;
+					aload_0;
+					dup;
+					getfield_s 4;		// short org/globalplatform/upgrade/ElementClass.elementArrayIndex
+					sconst_1;
+					sadd;
+					putfield_s 4;		// short org/globalplatform/upgrade/ElementClass.elementArrayIndex
+					aload_0;
+					areturn;
+		}
+
+		.method public write(S)Lorg/globalplatform/upgrade/Element; 3 {
+			.stack 4;
+			.locals 0;
+
+				L0:	aload_0;
+					invokevirtual 12;		// canWriteShort()S
+					ifgt L2;
+				L1:	sspush 27013;
+					invokestatic 10;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	getfield_a_this 2;		// reference org/globalplatform/upgrade/ElementClass.elementArray
+					getfield_s_this 4;		// short org/globalplatform/upgrade/ElementClass.elementArrayIndex
+					sload_1;
+					bspush 8;
+					sshr;
+					s2b;
+					bastore;
+					getfield_a_this 2;		// reference org/globalplatform/upgrade/ElementClass.elementArray
+					getfield_s_this 4;		// short org/globalplatform/upgrade/ElementClass.elementArrayIndex
+					sconst_1;
+					sadd;
+					s2b;
+					sload_1;
+					s2b;
+					bastore;
+					aload_0;
+					dup;
+					getfield_s 4;		// short org/globalplatform/upgrade/ElementClass.elementArrayIndex
+					sconst_2;
+					sadd;
+					putfield_s 4;		// short org/globalplatform/upgrade/ElementClass.elementArrayIndex
+					aload_0;
+					areturn;
+		}
+
+		.method public write(Ljava/lang/Object;)Lorg/globalplatform/upgrade/Element; 4 {
+			.stack 3;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aload_0;
+					invokevirtual 13;		// canWriteObject()S
+					ifgt L2;
+				L1:	sspush 27013;
+					invokestatic 10;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	aload_1;
+					invokestatic 14;		// mmar/nativojc/InternalNativoJavaCard.isObjectCustom(Ljava/lang/Object;)B
+					sspush 165;
+					if_scmpne L4;
+				L3:	sspush 25616;
+					invokestatic 10;		// javacard/framework/ISOException.throwIt(S)V
+				L4:	aload_1;
+					bspush -90;
+					invokestatic 8;		// mmar/nativojc/InternalNativoJavaCard.markObjectELF(Ljava/lang/Object;B)V
+					getfield_a_this 3;		// reference org/globalplatform/upgrade/ElementClass.elementArrayObj
+					getfield_s_this 5;		// short org/globalplatform/upgrade/ElementClass.elementArrayObjIndex
+					aload_1;
+					aastore;
+					aload_0;
+					dup;
+					getfield_s 5;		// short org/globalplatform/upgrade/ElementClass.elementArrayObjIndex
+					sconst_1;
+					sadd;
+					putfield_s 5;		// short org/globalplatform/upgrade/ElementClass.elementArrayObjIndex
+					aload_0;
+					areturn;
+		}
+
+		.method public canWriteBoolean()S 5 {
+			.stack 2;
+			.locals 1;
+
+				L0:	invokestatic 15;		// mmar/nativojc/InternalNativoJavaCard.getELFState()B
+					ifeq L2;
+				L1:	sspush 27013;
+					invokestatic 10;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	getfield_a_this 2;		// reference org/globalplatform/upgrade/ElementClass.elementArray
+					arraylength;
+					getfield_s_this 4;		// short org/globalplatform/upgrade/ElementClass.elementArrayIndex
+					ssub;
+					sstore_1;
+					sload_1;
+					ifge L4;
+				L3:	sconst_0;
+					sreturn;
+				L4:	sload_1;
+					sreturn;
+		}
+
+		.method public canWriteByte()S 6 {
+			.stack 2;
+			.locals 1;
+
+				L0:	invokestatic 15;		// mmar/nativojc/InternalNativoJavaCard.getELFState()B
+					ifeq L2;
+				L1:	sspush 27013;
+					invokestatic 10;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	getfield_a_this 2;		// reference org/globalplatform/upgrade/ElementClass.elementArray
+					arraylength;
+					getfield_s_this 4;		// short org/globalplatform/upgrade/ElementClass.elementArrayIndex
+					ssub;
+					sstore_1;
+					sload_1;
+					ifge L4;
+				L3:	sconst_0;
+					sreturn;
+				L4:	sload_1;
+					sreturn;
+		}
+
+		.method public canWriteShort()S 7 {
+			.stack 2;
+			.locals 1;
+
+				L0:	invokestatic 15;		// mmar/nativojc/InternalNativoJavaCard.getELFState()B
+					ifeq L2;
+				L1:	sspush 27013;
+					invokestatic 10;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	getfield_a_this 2;		// reference org/globalplatform/upgrade/ElementClass.elementArray
+					arraylength;
+					getfield_s_this 4;		// short org/globalplatform/upgrade/ElementClass.elementArrayIndex
+					ssub;
+					sconst_2;
+					sdiv;
+					sstore_1;
+					sload_1;
+					ifge L4;
+				L3:	sconst_0;
+					sreturn;
+				L4:	sload_1;
+					sreturn;
+		}
+
+		.method public canWriteObject()S 8 {
+			.stack 2;
+			.locals 1;
+
+				L0:	invokestatic 15;		// mmar/nativojc/InternalNativoJavaCard.getELFState()B
+					ifeq L2;
+				L1:	sspush 27013;
+					invokestatic 10;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	getfield_a_this 3;		// reference org/globalplatform/upgrade/ElementClass.elementArrayObj
+					arraylength;
+					getfield_s_this 5;		// short org/globalplatform/upgrade/ElementClass.elementArrayObjIndex
+					ssub;
+					sstore_1;
+					sload_1;
+					ifge L4;
+				L3:	sconst_0;
+					sreturn;
+				L4:	sload_1;
+					sreturn;
+		}
+
+		.method public initRead()V 9 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					sconst_0;
+					putfield_s 4;		// short org/globalplatform/upgrade/ElementClass.elementArrayIndex
+					aload_0;
+					sconst_0;
+					putfield_s 5;		// short org/globalplatform/upgrade/ElementClass.elementArrayObjIndex
+					return;
+		}
+
+		.method public readBoolean()Z 10 {
+			.stack 3;
+			.locals 1;
+
+				L0:	aload_0;
+					invokevirtual 16;		// canReadBoolean()S
+					ifgt L2;
+				L1:	sspush 27013;
+					invokestatic 10;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	getfield_a_this 2;		// reference org/globalplatform/upgrade/ElementClass.elementArray
+					getfield_s_this 4;		// short org/globalplatform/upgrade/ElementClass.elementArrayIndex
+					baload;
+					sconst_1;
+					if_scmpne L4;
+				L3:	sconst_1;
+					goto L5;
+				L4:	sconst_0;
+				L5:	sstore_1;
+					aload_0;
+					dup;
+					getfield_s 4;		// short org/globalplatform/upgrade/ElementClass.elementArrayIndex
+					sconst_1;
+					sadd;
+					putfield_s 4;		// short org/globalplatform/upgrade/ElementClass.elementArrayIndex
+					sload_1;
+					sreturn;
+		}
+
+		.method public readByte()B 11 {
+			.stack 3;
+			.locals 1;
+
+				L0:	aload_0;
+					invokevirtual 17;		// canReadByte()S
+					ifgt L2;
+				L1:	sspush 27013;
+					invokestatic 10;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	getfield_a_this 2;		// reference org/globalplatform/upgrade/ElementClass.elementArray
+					getfield_s_this 4;		// short org/globalplatform/upgrade/ElementClass.elementArrayIndex
+					baload;
+					sstore_1;
+					aload_0;
+					dup;
+					getfield_s 4;		// short org/globalplatform/upgrade/ElementClass.elementArrayIndex
+					sconst_1;
+					sadd;
+					putfield_s 4;		// short org/globalplatform/upgrade/ElementClass.elementArrayIndex
+					sload_1;
+					sreturn;
+		}
+
+		.method public readShort()S 12 {
+			.stack 4;
+			.locals 1;
+
+				L0:	aload_0;
+					invokevirtual 18;		// canReadShort()S
+					ifgt L2;
+				L1:	sspush 27013;
+					invokestatic 10;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	getfield_a_this 2;		// reference org/globalplatform/upgrade/ElementClass.elementArray
+					getfield_s_this 4;		// short org/globalplatform/upgrade/ElementClass.elementArrayIndex
+					baload;
+					sspush 255;
+					sand;
+					bspush 8;
+					sshl;
+					getfield_a_this 2;		// reference org/globalplatform/upgrade/ElementClass.elementArray
+					getfield_s_this 4;		// short org/globalplatform/upgrade/ElementClass.elementArrayIndex
+					sconst_1;
+					sadd;
+					s2b;
+					baload;
+					sspush 255;
+					sand;
+					sadd;
+					sstore_1;
+					aload_0;
+					dup;
+					getfield_s 4;		// short org/globalplatform/upgrade/ElementClass.elementArrayIndex
+					sconst_2;
+					sadd;
+					putfield_s 4;		// short org/globalplatform/upgrade/ElementClass.elementArrayIndex
+					sload_1;
+					sreturn;
+		}
+
+		.method public readObject()Ljava/lang/Object; 13 {
+			.stack 3;
+			.locals 1;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aload_0;
+					invokevirtual 19;		// canReadObject()S
+					ifgt L2;
+				L1:	sspush 27013;
+					invokestatic 10;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	getfield_a_this 3;		// reference org/globalplatform/upgrade/ElementClass.elementArrayObj
+					getfield_s_this 5;		// short org/globalplatform/upgrade/ElementClass.elementArrayObjIndex
+					aaload;
+					astore_1;
+					aload_0;
+					dup;
+					getfield_s 5;		// short org/globalplatform/upgrade/ElementClass.elementArrayObjIndex
+					sconst_1;
+					sadd;
+					putfield_s 5;		// short org/globalplatform/upgrade/ElementClass.elementArrayObjIndex
+					aload_1;
+					bspush 106;
+					invokestatic 8;		// mmar/nativojc/InternalNativoJavaCard.markObjectELF(Ljava/lang/Object;B)V
+					aload_1;
+					areturn;
+		}
+
+		.method public canReadBoolean()S 14 {
+			.stack 2;
+			.locals 1;
+
+				L0:	invokestatic 15;		// mmar/nativojc/InternalNativoJavaCard.getELFState()B
+					sconst_1;
+					if_scmpeq L2;
+				L1:	sspush 27013;
+					invokestatic 10;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	getfield_a_this 2;		// reference org/globalplatform/upgrade/ElementClass.elementArray
+					arraylength;
+					getfield_s_this 4;		// short org/globalplatform/upgrade/ElementClass.elementArrayIndex
+					ssub;
+					sstore_1;
+					sload_1;
+					ifge L4;
+				L3:	sconst_0;
+					sreturn;
+				L4:	sload_1;
+					sreturn;
+		}
+
+		.method public canReadByte()S 15 {
+			.stack 2;
+			.locals 1;
+
+				L0:	invokestatic 15;		// mmar/nativojc/InternalNativoJavaCard.getELFState()B
+					sconst_1;
+					if_scmpeq L2;
+				L1:	sspush 27013;
+					invokestatic 10;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	getfield_a_this 2;		// reference org/globalplatform/upgrade/ElementClass.elementArray
+					arraylength;
+					getfield_s_this 4;		// short org/globalplatform/upgrade/ElementClass.elementArrayIndex
+					ssub;
+					sstore_1;
+					sload_1;
+					ifge L4;
+				L3:	sconst_0;
+					sreturn;
+				L4:	sload_1;
+					sreturn;
+		}
+
+		.method public canReadShort()S 16 {
+			.stack 2;
+			.locals 1;
+
+				L0:	invokestatic 15;		// mmar/nativojc/InternalNativoJavaCard.getELFState()B
+					sconst_1;
+					if_scmpeq L2;
+				L1:	sspush 27013;
+					invokestatic 10;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	getfield_a_this 2;		// reference org/globalplatform/upgrade/ElementClass.elementArray
+					arraylength;
+					getfield_s_this 4;		// short org/globalplatform/upgrade/ElementClass.elementArrayIndex
+					ssub;
+					sconst_2;
+					sdiv;
+					sstore_1;
+					sload_1;
+					ifge L4;
+				L3:	sconst_0;
+					sreturn;
+				L4:	sload_1;
+					sreturn;
+		}
+
+		.method public canReadObject()S 17 {
+			.stack 2;
+			.locals 1;
+
+				L0:	invokestatic 15;		// mmar/nativojc/InternalNativoJavaCard.getELFState()B
+					sconst_1;
+					if_scmpeq L2;
+				L1:	sspush 27013;
+					invokestatic 10;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	getfield_a_this 3;		// reference org/globalplatform/upgrade/ElementClass.elementArrayObj
+					arraylength;
+					getfield_s_this 5;		// short org/globalplatform/upgrade/ElementClass.elementArrayObjIndex
+					ssub;
+					sstore_1;
+					sload_1;
+					ifge L4;
+				L3:	sconst_0;
+					sreturn;
+				L4:	sload_1;
+					sreturn;
+		}
+
+	}
+
+	.class public final UpgradeManager 3 extends 0.0 {		// extends java/lang/Object
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method private <init>()V {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 7;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public static isUpgrading()Z 0 {
+			.stack 2;
+			.locals 1;
+
+				L0:	invokestatic 20;		// mmar/nativojc/InternalNativoJavaCard.getCurrentFrameContext()S
+					sstore_0;
+					sspush 165;
+					sload_0;
+					invokestatic 21;		// mmar/nativojc/InternalNativoJavaCard.isPkgToUpgrade(S)B
+					if_scmpeq L2;
+				L1:	sconst_0;
+					sreturn;
+				L2:	sconst_1;
+					sreturn;
+		}
+
+		.method public static getPreviousPackageVersion()S 1 {
+			.stack 1;
+			.locals 1;
+
+				L0:	invokestatic 22;		// org/globalplatform/upgrade/UpgradeManager.isUpgrading()Z
+					ifne L2;
+				L1:	sspush 27013;
+					invokestatic 10;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	invokestatic 23;		// mmar/nativojc/InternalNativoJavaCard.getPreviuosELFVersion()S
+					sstore_0;
+					sload_0;
+					ifeq L4;
+				L3:	sload_0;
+					sreturn;
+				L4:	sconst_0;
+					sreturn;
+		}
+
+		.method public static checkPreviousPackageAID([BSB)Z 2 {
+			.stack 4;
+			.locals 0;
+
+				L0:	invokestatic 22;		// org/globalplatform/upgrade/UpgradeManager.isUpgrading()Z
+					ifne L2;
+				L1:	sspush 27013;
+					invokestatic 10;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	aload_0;
+					ifnull L5;
+				L3:	sspush 165;
+					aload_0;
+					sload_1;
+					sload_2;
+					invokestatic 24;		// mmar/nativojc/InternalNativoJavaCard.checkPreviousPackageAIDNative([BSB)B
+					if_scmpne L5;
+				L4:	sconst_1;
+					sreturn;
+				L5:	sconst_0;
+					sreturn;
+		}
+
+		.method public static createElement(BSS)Lorg/globalplatform/upgrade/Element; 3 {
+			.stack 4;
+			.locals 1;
+
+				L0:	invokestatic 22;		// org/globalplatform/upgrade/UpgradeManager.isUpgrading()Z
+					ifne L2;
+				L1:	sspush 27013;
+					invokestatic 10;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	sload_0;
+					sconst_1;
+					if_scmpne L4;
+				L3:	new 25;		// org/globalplatform/upgrade/ElementClass
+					dup;
+					sload_1;
+					sload_2;
+					invokespecial 26;		// org/globalplatform/upgrade/ElementClass.<init>(SS)V
+					astore_3;
+					aload_3;
+					areturn;
+				L4:	sload_0;
+					sconst_2;
+					if_scmpne L6;
+				L5:	new 27;		// org/globalplatform/upgrade/MappedElementClass
+					dup;
+					sload_1;
+					sload_2;
+					invokespecial 28;		// org/globalplatform/upgrade/MappedElementClass.<init>(SS)V
+					astore_3;
+					aload_3;
+					areturn;
+				L6:	aconst_null;
+					areturn;
+		}
+
+		.method public static matchMappedElement(Ljava/lang/Object;)Lorg/globalplatform/upgrade/MappedElement; 4 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	invokestatic 22;		// org/globalplatform/upgrade/UpgradeManager.isUpgrading()Z
+					ifne L2;
+				L1:	sspush 27013;
+					invokestatic 10;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	aconst_null;
+					areturn;
+		}
+
+		.method public static nonNullReference()Ljava/lang/Object; 5 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+	}
+
+}

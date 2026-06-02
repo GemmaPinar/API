@@ -1,0 +1,8 @@
+-classdir c:\Api301
+-exportmap
+-exportpath c:\Api301
+-out CAP EXP JCA
+-useproxyclass
+java.io 0xA0:0x00:0x00:0x00:0x62:0x00:0x02 1.0
+
+

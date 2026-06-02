@@ -1,0 +1,383 @@
+// converted by version  [v3.0.2]
+// on Tue Jun 02 08:37:35 CEST 2026
+
+.package uicc/access/fileadministration {
+	.aid 0xA0:0x0:0x0:0x0:0x9:0x0:0x5:0xFF:0xFF:0xFF:0xFF:0x89:0x11:0x1:0x0:0x0;
+	.version 1.0;
+
+	.imports {
+		0xA0:0x0:0x0:0x0:0x62:0x0:0x1 1.0;		//java/lang
+		0xA0:0x0:0x0:0x0:0x62:0x1:0x1 1.6;		//javacard/framework
+		0xA0:0x0:0x0:0x0:0x9:0x0:0x5:0xFF:0xFF:0xFF:0xFF:0x89:0x11:0x0:0x0:0x0 1.2;		//uicc/access
+		0xA0:0x0:0x0:0x0:0x9:0x0:0x5:0xFF:0xFF:0xFF:0xFF:0x89:0x12:0x0:0x0:0x0 1.12;		//uicc/toolkit
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x0:0x2 1.0;		//mmar/nativo
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x1:0x1 1.0;		//uicc/cat_re
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x0:0x3 1.0;		//mmar/nativojc
+	}
+
+	.constantPool {
+		// 0
+		staticMethodRef 1.5.0(S)V;		// javacard/framework/CardRuntimeException.<init>(S)V
+		// 1
+		staticFieldRef AdminException AdminException/systemInstance;
+		// 2
+		virtualMethodRef 1.5.2(S)V;		// setReason(S)V
+		// 3
+		staticMethodRef 0.0.0()V;		// java/lang/Object.<init>()V
+		// 4
+		staticMethodRef 4.0.64()S;		// mmar/nativo/InternalNativo.registerOK()S
+		// 5
+		staticMethodRef 1.13.1(S)V;		// javacard/framework/SystemException.throwIt(S)V
+		// 6
+		staticMethodRef 4.0.1([BSS)B;		// mmar/nativo/InternalNativo.getTipoAplicacion([BSS)B
+		// 7
+		staticMethodRef 4.0.2([BSS[BB)B;		// mmar/nativo/InternalNativo.setAccessRight([BSS[BB)B
+		// 8
+		.classRef 5.22;		// uicc/cat_re/AdminFileView_Class
+		// 9
+		staticMethodRef 5.22.0(BB[B)V;		// uicc/cat_re/AdminFileView_Class.<init>(BB[B)V
+		// 10
+		staticMethodRef 6.0.81(Ljava/lang/Object;BB)S;		// mmar/nativojc/InternalNativoJavaCard.setAsJCREEntryPoint(Ljava/lang/Object;BB)S
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 11
+		staticMethodRef 6.0.25(B)Ljava/lang/Object;;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 12
+		.classRef 0.7;		// java/lang/NullPointerException
+		// 13
+		staticMethodRef 6.0.117(Ljava/lang/Object;)V;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 14
+		staticMethodRef 4.0.4(Ljavacard/framework/AID;[B)S;		// mmar/nativo/InternalNativo.convertToBuffer(Ljavacard/framework/AID;[B)S
+			.descriptor	Ljavacard/framework/AID;	1.6;
+
+		// 15
+		staticMethodRef 6.0.18([BSS)V;		// mmar/nativojc/InternalNativoJavaCard.verificaArray([BSS)V
+	}
+
+	.interface public abstract AdminFileView 0 {
+
+		.shareable;
+
+		.superInterfaces {
+			1.2;		// javacard/framework/Shareable
+			2.0;		// uicc/access/FileView
+		}
+
+		.method public abstract select(S[BSS)S 0 {
+		}
+
+		.method public abstract select(S)V 1 {
+		}
+
+		.method public abstract select(B)V 2 {
+		}
+
+		.method public abstract status([BSS)S 3 {
+		}
+
+		.method public abstract readBinary(S[BSS)S 4 {
+		}
+
+		.method public abstract updateBinary(S[BSS)V 5 {
+		}
+
+		.method public abstract readRecord(SBS[BSS)S 6 {
+		}
+
+		.method public abstract updateRecord(SBS[BSS)V 7 {
+		}
+
+		.method public abstract searchRecord(BSS[BSS[SSS)S 8 {
+		}
+
+		.method public abstract increase([BSS[BS)S 9 {
+		}
+
+		.method public abstract deactivateFile()V 10 {
+		}
+
+		.method public abstract activateFile()V 11 {
+		}
+
+		.method public abstract deleteFile(S)V 12 {
+		}
+
+		.method public abstract createFile(Luicc/toolkit/ViewHandler;)V 13 {
+			.descriptor	Luicc/toolkit/ViewHandler;	3.0;
+
+		}
+
+		.method public abstract resizeFile(Luicc/toolkit/ViewHandler;)V 14 {
+			.descriptor	Luicc/toolkit/ViewHandler;	3.0;
+
+		}
+
+	}
+
+	.class public AdminException 1 extends 1.5 {		// extends javacard/framework/CardRuntimeException
+
+		.fields {
+			public static final short INCORRECT_PARAMETERS = 1;		// S
+			public static final short FILE_ALREADY_EXISTS = 2;		// S
+			public static final short CONDITIONS_OF_USE_NOT_SATISFIED = 3;		// S
+			public static final short NOT_ENOUGH_MEMORY_SPACE = 4;		// S
+			public static final short DF_NAME_ALREADY_EXISTS = 5;		// S
+			private static AdminException systemInstance;		// Luicc/access/fileadministration/AdminException;
+		}
+
+		.publicMethodTable 3 {
+			equals(Ljava/lang/Object;)Z;
+			getReason()S;
+			setReason(S)V;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method public <init>(S)V 0 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					sload_1;
+					invokespecial 0;		// javacard/framework/CardRuntimeException.<init>(S)V
+					return;
+		}
+
+		.method public static throwIt(S)V 1 {
+			.stack 2;
+			.locals 0;
+
+				L0:	getstatic_a 1;		// reference uicc/access/fileadministration/AdminException.systemInstance
+					sload_0;
+					invokevirtual 2;		// setReason(S)V
+					getstatic_a 1;		// reference uicc/access/fileadministration/AdminException.systemInstance
+					athrow;
+		}
+
+	}
+
+	.class public AdminFileViewBuilder 2 extends 0.0 {		// extends java/lang/Object
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method private <init>()V {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 3;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public static getTheUICCAdminFileView(B)Luicc/access/fileadministration/AdminFileView; 0 {
+			.stack 5;
+			.locals 3;
+
+				L0:	invokestatic 4;		// mmar/nativo/InternalNativo.registerOK()S
+					sconst_1;
+					if_scmpne L2;
+				L1:	aconst_null;
+					areturn;
+				L2:	sload_0;
+					iflt L4;
+				L3:	sload_0;
+					sconst_2;
+					if_scmple L5;
+				L4:	sconst_1;
+					invokestatic 5;		// javacard/framework/SystemException.throwIt(S)V
+				L5:	sconst_4;
+					newarray 11;
+					astore_3;
+					aconst_null;
+					sconst_0;
+					sconst_0;
+					invokestatic 6;		// mmar/nativo/InternalNativo.getTipoAplicacion([BSS)B
+					sstore_2;
+					sload_2;
+					sconst_m1;
+					if_scmpne L7;
+				L6:	aconst_null;
+					areturn;
+				L7:	aconst_null;
+					sconst_0;
+					sconst_0;
+					aload_3;
+					sconst_1;
+					invokestatic 7;		// mmar/nativo/InternalNativo.setAccessRight([BSS[BB)B
+					ifne L9;
+				L8:	aconst_null;
+					areturn;
+				L9:	new 8;		// uicc/cat_re/AdminFileView_Class
+					dup;
+					sload_0;
+					sload_2;
+					aload_3;
+					invokespecial 9;		// uicc/cat_re/AdminFileView_Class.<init>(BB[B)V
+					astore_1;
+					aload_1;
+					sconst_1;
+					sconst_1;
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.setAsJCREEntryPoint(Ljava/lang/Object;BB)S
+					ifne L11;
+				L10:	aconst_null;
+					areturn;
+				L11:	aload_1;
+					areturn;
+		}
+
+		.method public static getTheAdminFileView(Ljavacard/framework/AID;B)Luicc/access/fileadministration/AdminFileView; 1 {
+			.stack 5;
+			.locals 5;
+
+			.descriptor	Ljavacard/framework/AID;	1.6;
+
+				L0:	invokestatic 4;		// mmar/nativo/InternalNativo.registerOK()S
+					sconst_1;
+					if_scmpne L2;
+				L1:	aconst_null;
+					areturn;
+				L2:	aload_0;
+					ifnonnull L4;
+				L3:	sconst_5;
+					invokestatic 11;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 12;		// T_CLASSORINTERFACE java/lang/NullPointerException
+					athrow;
+				L4:	sload_1;
+					iflt L6;
+				L5:	sload_1;
+					sconst_2;
+					if_scmple L7;
+				L6:	sconst_1;
+					invokestatic 5;		// javacard/framework/SystemException.throwIt(S)V
+				L7:	aload_0;
+					invokestatic 13;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					sconst_4;
+					newarray 11;
+					astore 5;
+					bspush 16;
+					newarray 11;
+					astore 6;
+					aload_0;
+					aload 6;
+					invokestatic 14;		// mmar/nativo/InternalNativo.convertToBuffer(Ljavacard/framework/AID;[B)S
+					sstore_3;
+					aload 6;
+					sconst_0;
+					sload_3;
+					invokestatic 6;		// mmar/nativo/InternalNativo.getTipoAplicacion([BSS)B
+					sstore 4;
+					sload 4;
+					sconst_m1;
+					if_scmpne L9;
+				L8:	aconst_null;
+					areturn;
+				L9:	aload 6;
+					sconst_0;
+					sload_3;
+					aload 5;
+					sconst_1;
+					invokestatic 7;		// mmar/nativo/InternalNativo.setAccessRight([BSS[BB)B
+					ifne L11;
+				L10:	aconst_null;
+					areturn;
+				L11:	new 8;		// uicc/cat_re/AdminFileView_Class
+					dup;
+					sload_1;
+					sload 4;
+					aload 5;
+					invokespecial 9;		// uicc/cat_re/AdminFileView_Class.<init>(BB[B)V
+					astore_2;
+					aload_2;
+					sconst_1;
+					sconst_1;
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.setAsJCREEntryPoint(Ljava/lang/Object;BB)S
+					ifne L13;
+				L12:	aconst_null;
+					areturn;
+				L13:	aload_2;
+					areturn;
+		}
+
+		.method public static getTheAdminFileView([BSBB)Luicc/access/fileadministration/AdminFileView; 2 {
+			.stack 5;
+			.locals 3;
+
+				L0:	invokestatic 4;		// mmar/nativo/InternalNativo.registerOK()S
+					sconst_1;
+					if_scmpne L2;
+				L1:	aconst_null;
+					areturn;
+				L2:	aload_0;
+					sload_1;
+					sload_2;
+					invokestatic 15;		// mmar/nativojc/InternalNativoJavaCard.verificaArray([BSS)V
+					sload_2;
+					sconst_5;
+					if_scmplt L4;
+				L3:	sload_2;
+					bspush 16;
+					if_scmple L5;
+				L4:	sconst_1;
+					invokestatic 5;		// javacard/framework/SystemException.throwIt(S)V
+				L5:	sload_3;
+					iflt L7;
+				L6:	sload_3;
+					sconst_2;
+					if_scmple L8;
+				L7:	sconst_1;
+					invokestatic 5;		// javacard/framework/SystemException.throwIt(S)V
+				L8:	aload_0;
+					invokestatic 13;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					sconst_4;
+					newarray 11;
+					astore 6;
+					aload_0;
+					sload_1;
+					sload_2;
+					invokestatic 6;		// mmar/nativo/InternalNativo.getTipoAplicacion([BSS)B
+					sstore 5;
+					sload 5;
+					sconst_m1;
+					if_scmpne L10;
+				L9:	aconst_null;
+					areturn;
+				L10:	aload_0;
+					sload_1;
+					sload_2;
+					aload 6;
+					sconst_1;
+					invokestatic 7;		// mmar/nativo/InternalNativo.setAccessRight([BSS[BB)B
+					ifne L12;
+				L11:	aconst_null;
+					areturn;
+				L12:	new 8;		// uicc/cat_re/AdminFileView_Class
+					dup;
+					sload_3;
+					sload 5;
+					aload 6;
+					invokespecial 9;		// uicc/cat_re/AdminFileView_Class.<init>(BB[B)V
+					astore 4;
+					aload 4;
+					sconst_1;
+					sconst_1;
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.setAsJCREEntryPoint(Ljava/lang/Object;BB)S
+					ifne L14;
+				L13:	aconst_null;
+					areturn;
+				L14:	aload 4;
+					areturn;
+		}
+
+	}
+
+}

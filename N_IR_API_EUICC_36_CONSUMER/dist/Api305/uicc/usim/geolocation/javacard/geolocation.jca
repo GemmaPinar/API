@@ -1,0 +1,254 @@
+// converted by version  [v3.0.2]
+// on Tue Jun 02 08:37:39 CEST 2026
+
+.package uicc/usim/geolocation {
+	.aid 0xA0:0x0:0x0:0x0:0x87:0x10:0x5:0xFF:0xFF:0xFF:0xFF:0x89:0x13:0x30:0x0:0x0;
+	.version 2.0;
+
+	.imports {
+		0xA0:0x0:0x0:0x0:0x62:0x0:0x1 1.0;		//java/lang
+		0xA0:0x0:0x0:0x0:0x62:0x1:0x1 1.6;		//javacard/framework
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x0:0x3 1.0;		//mmar/nativojc
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x0:0x2 1.0;		//mmar/nativo
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x1:0x1 1.0;		//uicc/cat_re
+	}
+
+	.constantPool {
+		// 0
+		staticMethodRef 1.5.0(S)V;		// javacard/framework/CardRuntimeException.<init>(S)V
+		// 1
+		staticFieldRef GeoLocationException GeoLocationException/_geolocationException;
+		// 2
+		.classRef GeoLocationException;
+		// 3
+		staticMethodRef GeoLocationException/<init>(S)V;
+		// 4
+		staticMethodRef 2.0.35(Ljava/lang/Object;S)V;		// mmar/nativojc/InternalNativoJavaCard.setContext(Ljava/lang/Object;S)V
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 5
+		virtualMethodRef 1.5.2(S)V;		// setReason(S)V
+		// 6
+		staticMethodRef 0.0.0()V;		// java/lang/Object.<init>()V
+		// 7
+		staticMethodRef 3.0.212(BLjava/lang/Object;)Ljava/lang/Object;;		// mmar/nativo/InternalNativo.GEO_API_get_set_GeoLocationObject(BLjava/lang/Object;)Ljava/lang/Object;
+			.descriptor	Ljava/lang/Object;	0.0;
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 8
+		.classRef GeoLocation;
+		// 9
+		.classRef 4.11;		// uicc/cat_re/ClassGeoLocation
+		// 10
+		staticMethodRef 4.11.0()V;		// uicc/cat_re/ClassGeoLocation.<init>()V
+	}
+
+	.interface public abstract GeoLocation 0 {
+
+		.fields {
+			public static final byte HORIZONTAL_ACCURACY_BEST_EFFORT = -127;		// B
+			public static final byte VERTICAL_COORDINATE_NOT_REQUESTED = -128;		// B
+			public static final byte VERTICAL_COORDINATE_REQUESTED_BEST_EFFORT = -127;		// B
+			public static final byte HORIZONTAL_VELOCITY_REQUESTED = 1;		// B
+			public static final byte VERTICAL_AND_HORIZONTAL_VELOCITY_REQUESTED = 3;		// B
+			public static final byte HORIZONTAL_VELOCITY_REQUESTED_WITH_UNCERTAINTY = 5;		// B
+			public static final byte VERTICAL_AND_HORIZONTAL_VELOCITY_REQUESTED_WITH_UNCERTAINTY = 15;		// B
+			public static final byte GET_HORIZONTAL_VELOCITY = 0;		// B
+			public static final byte GET_VERTICAL_VELOCITY = 1;		// B
+			public static final byte GET_HORIZONTAL_UNCERTAINTY_VELOCITY = 2;		// B
+			public static final byte GET_VERTICAL_UNCERTAINTY_VELOCITY = 3;		// B
+			public static final byte GAD_SHAPES_ELLIPSOID_POINT = 1;		// B
+			public static final byte GAD_SHAPES_ELLIPSOID_POINT_WITH_UNCERTAINTY_CIRCLE = 2;		// B
+			public static final byte GAD_SHAPES_ELLIPSOID_POINT_WITH_UNCERTAINTY_ELLIPSE = 4;		// B
+			public static final byte GAD_SHAPES_ELLIPSOID_POINT_WITH_ALTITUDE = 8;		// B
+			public static final byte GAD_SHAPES_POLYGON = 16;		// B
+			public static final byte GAD_SHAPES_ELLIPSOID_POINT_WITH_ALTITUDE_AND_UNCERTAINTY_ELLIPSOID = 32;		// B
+			public static final byte GAD_SHAPES_ELLIPSOID_ARC = 64;		// B
+			public static final byte PREFERRED_NMEA_SENTENCE_RMC = 1;		// B
+			public static final byte PREFERRED_NMEA_SENTENCE_GGA = 2;		// B
+			public static final byte PREFERRED_NMEA_SENTENCE_GLL = 4;		// B
+			public static final byte PREFERRED_NMEA_SENTENCE_GNS = 8;		// B
+		}
+
+		.method public abstract setAlphaIdentifier([B)V 0 {
+		}
+
+		.method public abstract setIconIdentifier(S)V 1 {
+		}
+
+		.method public abstract setHorizontalAccuracy(B)V 2 {
+		}
+
+		.method public abstract setVerticalCoordinate(B)V 3 {
+		}
+
+		.method public abstract setVelocity(B)V 4 {
+		}
+
+		.method public abstract setAcceptedGADShapes(B)V 5 {
+		}
+
+		.method public abstract setPreferredNMEASentences(B)V 6 {
+		}
+
+		.method public abstract setPreferredMaximumResponseTime(B)V 7 {
+		}
+
+		.method public abstract performGeoLocationRequest(Luicc/usim/geolocation/GeoLocationEventListener;)V 8 {
+		}
+
+	}
+
+	.interface public abstract GeoLocationEventListener 1 {
+
+		.shareable;
+
+		.superInterfaces {
+			1.2;		// javacard/framework/Shareable
+		}
+
+		.method public abstract processGeoLocationEventListener(Luicc/usim/geolocation/GeoLocationInfo;)V 0 {
+		}
+
+	}
+
+	.interface public abstract GeoLocationInfo 2 {
+
+		.method public abstract getLatitude()I 0 {
+		}
+
+		.method public abstract getLongitude()I 1 {
+		}
+
+		.method public abstract getAltitude()I 2 {
+		}
+
+		.method public abstract getVelocity(B)I 3 {
+		}
+
+		.method public abstract getResponseBuffer([BSS)S 4 {
+		}
+
+	}
+
+	.class public GeoLocationException 3 extends 1.5 {		// extends javacard/framework/CardRuntimeException
+
+		.fields {
+			public static final short INCORRECT_PARAMETERS = 1;		// S
+			public static final short FUNCTION_DISABLED = 2;		// S
+			public static final short UNABLE_TO_PROCESS_COMMAND = 3;		// S
+			public static final short INCORRECT_INFORMATION = 5;		// S
+			public static final short LOCATION_REQUEST_PROCESSING = 6;		// S
+			private static GeoLocationException _geolocationException;		// Luicc/usim/geolocation/GeoLocationException;
+		}
+
+		.publicMethodTable 3 {
+			equals(Ljava/lang/Object;)Z;
+			getReason()S;
+			setReason(S)V;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method public <init>(S)V 0 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					sload_1;
+					invokespecial 0;		// javacard/framework/CardRuntimeException.<init>(S)V
+					return;
+		}
+
+		.method public static throwIt(S)V 1 {
+			.stack 3;
+			.locals 0;
+
+				L0:	getstatic_a 1;		// reference uicc/usim/geolocation/GeoLocationException._geolocationException
+					ifnonnull L2;
+				L1:	new 2;		// uicc/usim/geolocation/GeoLocationException
+					dup;
+					sload_0;
+					invokespecial 3;		// uicc/usim/geolocation/GeoLocationException.<init>(S)V
+					putstatic_a 1;		// reference uicc/usim/geolocation/GeoLocationException._geolocationException
+					getstatic_a 1;		// reference uicc/usim/geolocation/GeoLocationException._geolocationException
+					sspush 898;
+					invokestatic 4;		// mmar/nativojc/InternalNativoJavaCard.setContext(Ljava/lang/Object;S)V
+				L2:	getstatic_a 1;		// reference uicc/usim/geolocation/GeoLocationException._geolocationException
+					sload_0;
+					invokevirtual 5;		// setReason(S)V
+					getstatic_a 1;		// reference uicc/usim/geolocation/GeoLocationException._geolocationException
+					athrow;
+		}
+
+	}
+
+	.class public GeoLocationBuilder 4 extends 0.0 {		// extends java/lang/Object
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method public <init>()V 0 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 6;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public static buildGeoLocation()Luicc/usim/geolocation/GeoLocation; 1 {
+			.stack 2;
+			.locals 1;
+
+				L0:	sconst_0;
+					aconst_null;
+					invokestatic 7;		// mmar/nativo/InternalNativo.GEO_API_get_set_GeoLocationObject(BLjava/lang/Object;)Ljava/lang/Object;
+					checkcast 0 8;		// T_CLASSORINTERFACE uicc/usim/geolocation/GeoLocation
+					astore_0;
+					aload_0;
+					ifnonnull L2;
+				L1:	new 9;		// uicc/cat_re/ClassGeoLocation
+					dup;
+					invokespecial 10;		// uicc/cat_re/ClassGeoLocation.<init>()V
+					astore_0;
+					sconst_1;
+					aload_0;
+					invokestatic 7;		// mmar/nativo/InternalNativo.GEO_API_get_set_GeoLocationObject(BLjava/lang/Object;)Ljava/lang/Object;
+					pop;
+				L2:	aload_0;
+					sconst_0;
+					invokeinterface 2 8 2;		// uicc/usim/geolocation/GeoLocation
+					aload_0;
+					bspush -128;
+					invokeinterface 2 8 3;		// uicc/usim/geolocation/GeoLocation
+					aload_0;
+					sconst_0;
+					invokeinterface 2 8 4;		// uicc/usim/geolocation/GeoLocation
+					aload_0;
+					sconst_0;
+					invokeinterface 2 8 5;		// uicc/usim/geolocation/GeoLocation
+					aload_0;
+					aconst_null;
+					invokeinterface 2 8 0;		// uicc/usim/geolocation/GeoLocation
+					aload_0;
+					sconst_0;
+					invokeinterface 2 8 1;		// uicc/usim/geolocation/GeoLocation
+					aload_0;
+					sconst_2;
+					invokeinterface 2 8 7;		// uicc/usim/geolocation/GeoLocation
+					aload_0;
+					sconst_0;
+					invokeinterface 2 8 6;		// uicc/usim/geolocation/GeoLocation
+					aload_0;
+					areturn;
+		}
+
+	}
+
+}

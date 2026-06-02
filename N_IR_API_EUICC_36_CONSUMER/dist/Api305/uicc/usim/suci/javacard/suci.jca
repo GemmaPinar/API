@@ -1,0 +1,201 @@
+// converted by version  [v3.0.2]
+// on Tue Jun 02 08:37:40 CEST 2026
+
+.package uicc/usim/suci {
+	.aid 0xA0:0x0:0x0:0x0:0x87:0x10:0x5:0xFF:0xFF:0xFF:0xFF:0x89:0x13:0x40:0x0:0x0;
+	.version 1.0;
+
+	.imports {
+		0xA0:0x0:0x0:0x0:0x62:0x0:0x1 1.0;		//java/lang
+		0xA0:0x0:0x0:0x0:0x62:0x1:0x1 1.6;		//javacard/framework
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x0:0x3 1.0;		//mmar/nativojc
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x0:0x2 1.0;		//mmar/nativo
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x1:0x1 1.0;		//uicc/cat_re
+	}
+
+	.constantPool {
+		// 0
+		staticMethodRef 1.5.0(S)V;		// javacard/framework/CardRuntimeException.<init>(S)V
+		// 1
+		staticFieldRef SUCIException SUCIException/_suciException;
+		// 2
+		staticMethodRef 2.0.22()S;		// mmar/nativojc/InternalNativoJavaCard.getCurrentFrameContext()S
+		// 3
+		staticMethodRef 2.0.15(S)V;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+		// 4
+		.classRef SUCIException;
+		// 5
+		staticMethodRef SUCIException/<init>(S)V;
+		// 6
+		staticMethodRef 2.0.35(Ljava/lang/Object;S)V;		// mmar/nativojc/InternalNativoJavaCard.setContext(Ljava/lang/Object;S)V
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 7
+		virtualMethodRef 1.5.2(S)V;		// setReason(S)V
+		// 8
+		staticMethodRef 0.0.0()V;		// java/lang/Object.<init>()V
+		// 9
+		staticMethodRef 3.0.238(Ljavacard/framework/AID;Ljava/lang/Object;)S;		// mmar/nativo/InternalNativo.SUCI_API_registerSUCICalculator(Ljavacard/framework/AID;Ljava/lang/Object;)S
+			.descriptor	Ljavacard/framework/AID;	1.6;
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 10
+		staticMethodRef 4.20.12(S)S;		// uicc/cat_re/Dispatcher.lanzaExceptionSUCI(S)S
+		// 11
+		staticMethodRef 3.0.239(Ljava/lang/Object;)S;		// mmar/nativo/InternalNativo.SUCI_API_registerSUCICalculator_2(Ljava/lang/Object;)S
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 12
+		staticMethodRef 3.0.240(Ljavacard/framework/AID;Ljava/lang/Object;)S;		// mmar/nativo/InternalNativo.SUCI_API_deregisterSUCICalculator(Ljavacard/framework/AID;Ljava/lang/Object;)S
+			.descriptor	Ljavacard/framework/AID;	1.6;
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 13
+		staticMethodRef 3.0.241(Ljava/lang/Object;)S;		// mmar/nativo/InternalNativo.SUCI_API_deregisterSUCICalculator_2(Ljava/lang/Object;)S
+			.descriptor	Ljava/lang/Object;	0.0;
+
+	}
+
+	.interface public abstract SUCICalculator 0 {
+
+		.shareable;
+
+		.superInterfaces {
+			1.2;		// javacard/framework/Shareable
+		}
+
+		.method public abstract getSUCI([BSS)S 0 {
+		}
+
+	}
+
+	.class public SUCIException 1 extends 1.5 {		// extends javacard/framework/CardRuntimeException
+
+		.fields {
+			public static final short NO_USIM = 1;		// S
+			public static final short ALREADY_REGISTERED = 2;		// S
+			public static final short NOT_REGISTERED = 3;		// S
+			public static final short WRONG_INTERFACE = 4;		// S
+			public static final short WRONG_OWNERSHIP = 5;		// S
+			private static SUCIException _suciException;		// Luicc/usim/suci/SUCIException;
+		}
+
+		.publicMethodTable 3 {
+			equals(Ljava/lang/Object;)Z;
+			getReason()S;
+			setReason(S)V;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method public <init>(S)V 0 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					sload_1;
+					invokespecial 0;		// javacard/framework/CardRuntimeException.<init>(S)V
+					return;
+		}
+
+		.method public static throwIt(S)V 1 {
+			.stack 3;
+			.locals 1;
+
+				L0:	getstatic_a 1;		// reference uicc/usim/suci/SUCIException._suciException
+					ifnonnull L2;
+				L1:	invokestatic 2;		// mmar/nativojc/InternalNativoJavaCard.getCurrentFrameContext()S
+					sstore_1;
+					sspush 768;
+					invokestatic 3;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					new 4;		// uicc/usim/suci/SUCIException
+					dup;
+					sload_0;
+					invokespecial 5;		// uicc/usim/suci/SUCIException.<init>(S)V
+					putstatic_a 1;		// reference uicc/usim/suci/SUCIException._suciException
+					sload_1;
+					invokestatic 3;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					getstatic_a 1;		// reference uicc/usim/suci/SUCIException._suciException
+					sspush 898;
+					invokestatic 6;		// mmar/nativojc/InternalNativoJavaCard.setContext(Ljava/lang/Object;S)V
+				L2:	getstatic_a 1;		// reference uicc/usim/suci/SUCIException._suciException
+					sload_0;
+					invokevirtual 7;		// setReason(S)V
+					getstatic_a 1;		// reference uicc/usim/suci/SUCIException._suciException
+					athrow;
+		}
+
+	}
+
+	.class public SUCIRegistry 2 extends 0.0 {		// extends java/lang/Object
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method private <init>()V {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 8;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public static registerSUCICalculator(Ljavacard/framework/AID;Luicc/usim/suci/SUCICalculator;)V 0 {
+			.stack 2;
+			.locals 0;
+
+			.descriptor	Ljavacard/framework/AID;	1.6;
+
+				L0:	aload_0;
+					aload_1;
+					invokestatic 9;		// mmar/nativo/InternalNativo.SUCI_API_registerSUCICalculator(Ljavacard/framework/AID;Ljava/lang/Object;)S
+					invokestatic 10;		// uicc/cat_re/Dispatcher.lanzaExceptionSUCI(S)S
+					pop;
+					return;
+		}
+
+		.method public static registerSUCICalculator(Luicc/usim/suci/SUCICalculator;)V 1 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokestatic 11;		// mmar/nativo/InternalNativo.SUCI_API_registerSUCICalculator_2(Ljava/lang/Object;)S
+					invokestatic 10;		// uicc/cat_re/Dispatcher.lanzaExceptionSUCI(S)S
+					pop;
+					return;
+		}
+
+		.method public static deregisterSUCICalculator(Ljavacard/framework/AID;Luicc/usim/suci/SUCICalculator;)V 2 {
+			.stack 2;
+			.locals 0;
+
+			.descriptor	Ljavacard/framework/AID;	1.6;
+
+				L0:	aload_0;
+					aload_1;
+					invokestatic 12;		// mmar/nativo/InternalNativo.SUCI_API_deregisterSUCICalculator(Ljavacard/framework/AID;Ljava/lang/Object;)S
+					invokestatic 10;		// uicc/cat_re/Dispatcher.lanzaExceptionSUCI(S)S
+					pop;
+					return;
+		}
+
+		.method public static deregisterSUCICalculator(Luicc/usim/suci/SUCICalculator;)V 3 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokestatic 13;		// mmar/nativo/InternalNativo.SUCI_API_deregisterSUCICalculator_2(Ljava/lang/Object;)S
+					invokestatic 10;		// uicc/cat_re/Dispatcher.lanzaExceptionSUCI(S)S
+					pop;
+					return;
+		}
+
+	}
+
+}

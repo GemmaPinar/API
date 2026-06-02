@@ -1,0 +1,141 @@
+// converted by version  [v3.0.2]
+// on Tue Jun 02 08:37:31 CEST 2026
+
+.package uicc/utilremoto {
+	.aid 0x4D:0x2E:0x4D:0x41:0x52:0x0:0x1:0x2;
+	.version 1.3;
+
+	.imports {
+		0xA0:0x0:0x0:0x0:0x62:0x0:0x1 1.0;		//java/lang
+		0xA0:0x0:0x0:0x0:0x62:0x1:0x1 1.6;		//javacard/framework
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x0:0x2 1.0;		//mmar/nativo
+	}
+
+	.constantPool {
+		// 0
+		staticMethodRef 0.0.0()V;		// java/lang/Object.<init>()V
+		// 1
+		staticMethodRef 2.0.219(BBB)S;		// mmar/nativo/InternalNativo.SystemAlgorithmChange(BBB)S
+		// 2
+		staticMethodRef 2.0.220(B)S;		// mmar/nativo/InternalNativo.OTASMSResposenByFile(B)S
+		// 3
+		staticMethodRef 2.0.112(B)V;		// mmar/nativo/InternalNativo.respondeBusy(B)V
+		// 4
+		staticMethodRef 2.0.222(S)V;		// mmar/nativo/InternalNativo.setFlagToBlockAllCmds(S)V
+	}
+
+	.interface public abstract PlugInInterface 0 {
+
+		.shareable;
+
+		.superInterfaces {
+			1.2;		// javacard/framework/Shareable
+		}
+
+		.method public abstract executePlugIn([B)V 0 {
+		}
+
+	}
+
+	.interface public abstract SecureRemoteInterface 1 {
+
+		.shareable;
+
+		.superInterfaces {
+			1.2;		// javacard/framework/Shareable
+		}
+
+		.method public abstract processRemoteSecurity([BSS)B 0 {
+		}
+
+	}
+
+	.class public InternalServices 2 extends 0.0 {		// extends java/lang/Object
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method public <init>()V 0 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 0;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public static SystemAlgorithmChange(BBB)Z 1 {
+			.stack 3;
+			.locals 0;
+
+				L0:	sload_0;
+					sload_1;
+					sload_2;
+					invokestatic 1;		// mmar/nativo/InternalNativo.SystemAlgorithmChange(BBB)S
+					sconst_1;
+					if_scmpne L2;
+				L1:	sconst_1;
+					sreturn;
+				L2:	sconst_0;
+					sreturn;
+		}
+
+		.method public static OTASMSResposenByFile(B)Z 2 {
+			.stack 2;
+			.locals 0;
+
+				L0:	sload_0;
+					invokestatic 2;		// mmar/nativo/InternalNativo.OTASMSResposenByFile(B)S
+					sconst_1;
+					if_scmpne L2;
+				L1:	sconst_1;
+					sreturn;
+				L2:	sconst_0;
+					sreturn;
+		}
+
+	}
+
+	.class public ToolkitFrameworkUtil 3 extends 0.0 {		// extends java/lang/Object
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method public <init>()V 0 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 0;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public static respondeBusy(B)V 1 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sload_0;
+					invokestatic 3;		// mmar/nativo/InternalNativo.respondeBusy(B)V
+					return;
+		}
+
+		.method public static setFlagToBlockAllCmds(S)V 2 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sload_0;
+					invokestatic 4;		// mmar/nativo/InternalNativo.setFlagToBlockAllCmds(S)V
+					return;
+		}
+
+	}
+
+}

@@ -1,0 +1,435 @@
+// converted by version  [v3.0.2]
+// on Tue Jun 02 08:37:34 CEST 2026
+
+.package uicc/access {
+	.aid 0xA0:0x0:0x0:0x0:0x9:0x0:0x5:0xFF:0xFF:0xFF:0xFF:0x89:0x11:0x0:0x0:0x0;
+	.version 1.2;
+
+	.imports {
+		0xA0:0x0:0x0:0x0:0x62:0x0:0x1 1.0;		//java/lang
+		0xA0:0x0:0x0:0x0:0x62:0x1:0x1 1.6;		//javacard/framework
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x0:0x2 1.0;		//mmar/nativo
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x1:0x1 1.0;		//uicc/cat_re
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x0:0x3 1.0;		//mmar/nativojc
+	}
+
+	.constantPool {
+		// 0
+		staticMethodRef 1.5.0(S)V;		// javacard/framework/CardRuntimeException.<init>(S)V
+		// 1
+		staticFieldRef UICCException UICCException/systemInstance;
+		// 2
+		virtualMethodRef 1.5.2(S)V;		// setReason(S)V
+		// 3
+		staticMethodRef 0.0.0()V;		// java/lang/Object.<init>()V
+		// 4
+		staticMethodRef 2.0.64()S;		// mmar/nativo/InternalNativo.registerOK()S
+		// 5
+		staticMethodRef 1.13.1(S)V;		// javacard/framework/SystemException.throwIt(S)V
+		// 6
+		staticMethodRef 2.0.1([BSS)B;		// mmar/nativo/InternalNativo.getTipoAplicacion([BSS)B
+		// 7
+		staticMethodRef 2.0.2([BSS[BB)B;		// mmar/nativo/InternalNativo.setAccessRight([BSS[BB)B
+		// 8
+		.classRef 3.0;		// uicc/cat_re/FileView_Class
+		// 9
+		staticMethodRef 3.0.1(BB[B)V;		// uicc/cat_re/FileView_Class.<init>(BB[B)V
+		// 10
+		staticMethodRef 4.0.81(Ljava/lang/Object;BB)S;		// mmar/nativojc/InternalNativoJavaCard.setAsJCREEntryPoint(Ljava/lang/Object;BB)S
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 11
+		staticMethodRef 4.0.25(B)Ljava/lang/Object;;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 12
+		.classRef 0.7;		// java/lang/NullPointerException
+		// 13
+		staticMethodRef 4.0.117(Ljava/lang/Object;)V;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 14
+		staticMethodRef 2.0.4(Ljavacard/framework/AID;[B)S;		// mmar/nativo/InternalNativo.convertToBuffer(Ljavacard/framework/AID;[B)S
+			.descriptor	Ljavacard/framework/AID;	1.6;
+
+		// 15
+		staticMethodRef 4.0.18([BSS)V;		// mmar/nativojc/InternalNativoJavaCard.verificaArray([BSS)V
+	}
+
+	.interface public abstract FileView 0 {
+
+		.shareable;
+
+		.superInterfaces {
+			1.2;		// javacard/framework/Shareable
+		}
+
+		.method public abstract select(S[BSS)S 0 {
+		}
+
+		.method public abstract select(S)V 1 {
+		}
+
+		.method public abstract select(B)V 2 {
+		}
+
+		.method public abstract status([BSS)S 3 {
+		}
+
+		.method public abstract readBinary(S[BSS)S 4 {
+		}
+
+		.method public abstract updateBinary(S[BSS)V 5 {
+		}
+
+		.method public abstract readRecord(SBS[BSS)S 6 {
+		}
+
+		.method public abstract updateRecord(SBS[BSS)V 7 {
+		}
+
+		.method public abstract searchRecord(BSS[BSS[SSS)S 8 {
+		}
+
+		.method public abstract increase([BSS[BS)S 9 {
+		}
+
+		.method public abstract deactivateFile()V 10 {
+		}
+
+		.method public abstract activateFile()V 11 {
+		}
+
+	}
+
+	.interface public abstract UICCConstants 1 {
+
+		.fields {
+			public static final short FID_EF_DIR = 12032;		// S
+			public static final short FID_EF_ICCID = 12258;		// S
+			public static final short FID_EF_ARR = 12038;		// S
+			public static final short FID_EF_PL = 12037;		// S
+			public static final short FID_DF_TELECOM = 32528;		// S
+			public static final short FID_DF_GRAPHICS = 24400;		// S
+			public static final short FID_EF_ADN = 28474;		// S
+			public static final short FID_EF_FDN = 28475;		// S
+			public static final short FID_EF_SMS = 28476;		// S
+			public static final short FID_EF_CCP = 28477;		// S
+			public static final short FID_EF_MSISDN = 28480;		// S
+			public static final short FID_EF_SMSP = 28482;		// S
+			public static final short FID_EF_SMSS = 28483;		// S
+			public static final short FID_EF_LND = 28484;		// S
+			public static final short FID_EF_SDN = 28489;		// S
+			public static final short FID_EF_EXT1 = 28490;		// S
+			public static final short FID_EF_EXT2 = 28491;		// S
+			public static final short FID_EF_EXT3 = 28492;		// S
+			public static final short FID_EF_BDN = 28493;		// S
+			public static final short FID_EF_EXT4 = 28494;		// S
+			public static final short FID_EF_SMSR = 28487;		// S
+			public static final short FID_EF_IMG = 20256;		// S
+			public static final byte SIMPLE_SEARCH_START_FORWARD = 4;		// B
+			public static final byte SIMPLE_SEARCH_START_BACKWARD = 5;		// B
+			public static final byte ENHANCED_SEARCH = 6;		// B
+			public static final short SEARCH_INDICATION_START_FORWARD_FROM_NEXT_GR = 1024;		// S
+			public static final short SEARCH_INDICATION_START_BACKWARD_FROM_PREVIOUS_GR = 1280;		// S
+			public static final short SEARCH_INDICATION_START_FORWARD_FROM_NEXT = 1536;		// S
+			public static final short SEARCH_INDICATION_START_BACKWARD_FROM_PREVIOUS = 1792;		// S
+			public static final byte REC_ACC_MODE_CURRENT = 4;		// B
+			public static final byte REC_ACC_MODE_ABSOLUTE = 4;		// B
+			public static final byte REC_ACC_MODE_NEXT = 2;		// B
+			public static final byte REC_ACC_MODE_PREVIOUS = 3;		// B
+			public static final byte BER_TLV_ACC_MODE_FIRST = -128;		// B
+			public static final byte BER_TLV_ACC_MODE_NEXT = 0;		// B
+			public static final byte TAG_FCP_FILE_DESCRIPTOR = -126;		// B
+			public static final byte TAG_FCP_FILE_IDENTIFIER = -125;		// B
+			public static final byte TAG_FCP_FILE_AID = -124;		// B
+			public static final byte TAG_FCP_FILE_PROPRIETARY_INFO = -91;		// B
+			public static final byte TAG_FCP_LCS_INTEGER = -118;		// B
+			public static final byte TAG_FCP_PIN_STATUS_TEMPLATE_DO = -58;		// B
+			public static final byte TAG_FCP_FILE_SIZE = -128;		// B
+			public static final byte TAG_FCP_TOTAL_FILE_SIZE = -127;		// B
+			public static final byte TAG_FCP_SHORT_FILE_IDENTIFIER = -120;		// B
+			public static final byte TAG_FCP_SECURITY_ATTRIBUTE_CF = -116;		// B
+			public static final byte TAG_FCP_SECURITY_ATTRIBUTE_EF = -85;		// B
+			public static final byte TAG_FCP_SECURITY_ATTRIBUTE_REF_EF = -85;		// B
+			public static final byte TAG_FCP_SECURITY_ATTRIBUTE_REFERENCED_EF = -117;		// B
+		}
+
+	}
+
+	.class public UICCException 2 extends 1.5 {		// extends javacard/framework/CardRuntimeException
+
+		.fields {
+			public static final short NO_EF_SELECTED = 1;		// S
+			public static final short FILE_NOT_FOUND = 4;		// S
+			public static final short RECORD_NOT_FOUND = 9;		// S
+			public static final short INTERNAL_ERROR = 5;		// S
+			public static final short INVALID_MODE = 10;		// S
+			public static final short OUT_OF_FILE_BOUNDARIES = 7;		// S
+			public static final short MAX_VALUE_REACHED = 12;		// S
+			public static final short MEMORY_PROBLEM = 13;		// S
+			public static final short SECURITY_STATUS_NOT_SATISFIED = 3;		// S
+			public static final short COMMAND_INCOMPATIBLE = 2;		// S
+			public static final short OUT_OF_RECORD_BOUNDARIES = 8;		// S
+			public static final short REF_DATA_INVALIDATED = 6;		// S
+			public static final short COMMAND_NOT_ALLOWED = 11;		// S
+			public static final short CONDITIONS_OF_USE_NOT_SATISFIED = 14;		// S
+			public static final short REFERENCED_DATA_NOT_FOUND = 15;		// S
+			public static final short OUT_OF_DATA_BOUNDARIES = 16;		// S
+			public static final short NOT_ENOUGH_MEMORY_SPACE = 17;		// S
+			public static final short INVALID_TAG_VALUE = 18;		// S
+			private static UICCException systemInstance;		// Luicc/access/UICCException;
+		}
+
+		.publicMethodTable 3 {
+			equals(Ljava/lang/Object;)Z;
+			getReason()S;
+			setReason(S)V;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method public <init>(S)V 0 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					sload_1;
+					invokespecial 0;		// javacard/framework/CardRuntimeException.<init>(S)V
+					return;
+		}
+
+		.method public static throwIt(S)V 1 {
+			.stack 2;
+			.locals 0;
+
+				L0:	getstatic_a 1;		// reference uicc/access/UICCException.systemInstance
+					sload_0;
+					invokevirtual 2;		// setReason(S)V
+					getstatic_a 1;		// reference uicc/access/UICCException.systemInstance
+					athrow;
+		}
+
+	}
+
+	.class public UICCSystem 3 extends 0.0 {		// extends java/lang/Object
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method private <init>()V {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 3;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public static getTheUICCView(B)Luicc/access/FileView; 0 {
+			.stack 5;
+			.locals 3;
+
+				L0:	invokestatic 4;		// mmar/nativo/InternalNativo.registerOK()S
+					sconst_1;
+					if_scmpne L2;
+				L1:	aconst_null;
+					areturn;
+				L2:	sload_0;
+					iflt L4;
+				L3:	sload_0;
+					sconst_2;
+					if_scmple L5;
+				L4:	sconst_1;
+					invokestatic 5;		// javacard/framework/SystemException.throwIt(S)V
+				L5:	sconst_4;
+					newarray 11;
+					astore_3;
+					aconst_null;
+					sconst_0;
+					sconst_0;
+					invokestatic 6;		// mmar/nativo/InternalNativo.getTipoAplicacion([BSS)B
+					sstore_2;
+					sload_2;
+					sconst_m1;
+					if_scmpne L7;
+				L6:	aconst_null;
+					areturn;
+				L7:	aconst_null;
+					sconst_0;
+					sconst_0;
+					aload_3;
+					sconst_0;
+					invokestatic 7;		// mmar/nativo/InternalNativo.setAccessRight([BSS[BB)B
+					ifne L9;
+				L8:	aconst_null;
+					areturn;
+				L9:	new 8;		// uicc/cat_re/FileView_Class
+					dup;
+					sload_0;
+					sload_2;
+					aload_3;
+					invokespecial 9;		// uicc/cat_re/FileView_Class.<init>(BB[B)V
+					astore_1;
+					aload_1;
+					sconst_1;
+					sconst_1;
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.setAsJCREEntryPoint(Ljava/lang/Object;BB)S
+					ifne L11;
+				L10:	aconst_null;
+					areturn;
+				L11:	aload_1;
+					areturn;
+		}
+
+		.method public static getTheFileView(Ljavacard/framework/AID;B)Luicc/access/FileView; 1 {
+			.stack 5;
+			.locals 5;
+
+			.descriptor	Ljavacard/framework/AID;	1.6;
+
+				L0:	invokestatic 4;		// mmar/nativo/InternalNativo.registerOK()S
+					sconst_1;
+					if_scmpne L2;
+				L1:	aconst_null;
+					areturn;
+				L2:	aload_0;
+					ifnonnull L4;
+				L3:	sconst_5;
+					invokestatic 11;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 12;		// T_CLASSORINTERFACE java/lang/NullPointerException
+					athrow;
+				L4:	sload_1;
+					iflt L6;
+				L5:	sload_1;
+					sconst_2;
+					if_scmple L7;
+				L6:	sconst_1;
+					invokestatic 5;		// javacard/framework/SystemException.throwIt(S)V
+				L7:	aload_0;
+					invokestatic 13;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					sconst_4;
+					newarray 11;
+					astore 5;
+					bspush 16;
+					newarray 11;
+					astore 6;
+					aload_0;
+					aload 6;
+					invokestatic 14;		// mmar/nativo/InternalNativo.convertToBuffer(Ljavacard/framework/AID;[B)S
+					sstore_3;
+					aload 6;
+					sconst_0;
+					sload_3;
+					invokestatic 6;		// mmar/nativo/InternalNativo.getTipoAplicacion([BSS)B
+					sstore 4;
+					sload 4;
+					sconst_m1;
+					if_scmpne L9;
+				L8:	aconst_null;
+					areturn;
+				L9:	aload 6;
+					sconst_0;
+					sload_3;
+					aload 5;
+					sconst_0;
+					invokestatic 7;		// mmar/nativo/InternalNativo.setAccessRight([BSS[BB)B
+					ifne L11;
+				L10:	aconst_null;
+					areturn;
+				L11:	new 8;		// uicc/cat_re/FileView_Class
+					dup;
+					sload_1;
+					sload 4;
+					aload 5;
+					invokespecial 9;		// uicc/cat_re/FileView_Class.<init>(BB[B)V
+					astore_2;
+					aload_2;
+					sconst_1;
+					sconst_1;
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.setAsJCREEntryPoint(Ljava/lang/Object;BB)S
+					ifne L13;
+				L12:	aconst_null;
+					areturn;
+				L13:	aload_2;
+					areturn;
+		}
+
+		.method public static getTheFileView([BSBB)Luicc/access/FileView; 2 {
+			.stack 5;
+			.locals 3;
+
+				L0:	invokestatic 4;		// mmar/nativo/InternalNativo.registerOK()S
+					sconst_1;
+					if_scmpne L2;
+				L1:	aconst_null;
+					areturn;
+				L2:	aload_0;
+					sload_1;
+					sload_2;
+					invokestatic 15;		// mmar/nativojc/InternalNativoJavaCard.verificaArray([BSS)V
+					sload_2;
+					sconst_5;
+					if_scmplt L4;
+				L3:	sload_2;
+					bspush 16;
+					if_scmple L5;
+				L4:	sconst_1;
+					invokestatic 5;		// javacard/framework/SystemException.throwIt(S)V
+				L5:	sload_3;
+					iflt L7;
+				L6:	sload_3;
+					sconst_2;
+					if_scmple L8;
+				L7:	sconst_1;
+					invokestatic 5;		// javacard/framework/SystemException.throwIt(S)V
+				L8:	aload_0;
+					invokestatic 13;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					sconst_4;
+					newarray 11;
+					astore 6;
+					aload_0;
+					sload_1;
+					sload_2;
+					invokestatic 6;		// mmar/nativo/InternalNativo.getTipoAplicacion([BSS)B
+					sstore 5;
+					sload 5;
+					sconst_m1;
+					if_scmpne L10;
+				L9:	aconst_null;
+					areturn;
+				L10:	aload_0;
+					sload_1;
+					sload_2;
+					aload 6;
+					sconst_0;
+					invokestatic 7;		// mmar/nativo/InternalNativo.setAccessRight([BSS[BB)B
+					ifne L12;
+				L11:	aconst_null;
+					areturn;
+				L12:	new 8;		// uicc/cat_re/FileView_Class
+					dup;
+					sload_3;
+					sload 5;
+					aload 6;
+					invokespecial 9;		// uicc/cat_re/FileView_Class.<init>(BB[B)V
+					astore 4;
+					aload 4;
+					sconst_1;
+					sconst_1;
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.setAsJCREEntryPoint(Ljava/lang/Object;BB)S
+					ifne L14;
+				L13:	aconst_null;
+					areturn;
+				L14:	aload 4;
+					areturn;
+		}
+
+	}
+
+}

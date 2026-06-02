@@ -1,0 +1,56 @@
+Manifest-Version: 1.0
+Ant-Version: Apache Ant 1.6.2
+Created-By: 1.5.0_02-b09 (Sun Microsystems Inc.)
+Built-By: java_re
+
+Name: common
+Specification-Title: Java Card(TM) Application Programming Interface
+Specification-Version: 2.2 Revision 1.1
+Specification-Vendor: Sun Microsystems Inc
+Implementation-Vendor: Sun Microsystems Inc
+
+Name: com/sun/javacard/impl
+Sealed: false
+
+Name: java/lang
+Sealed: false
+
+Name: java/io
+Sealed: false
+
+Name: java/rmi
+Sealed: false
+
+Name: javacard/framework
+Sealed: false
+
+Name: javacard/framework/service
+Sealed: false
+
+Name: javacard/security
+Sealed: false
+
+Name: javacardx/crypto
+Sealed: false
+
+Name: javacardx/framework/tlv
+Sealed: false
+
+Name: javacardx/external
+Sealed: false
+
+Name: javacardx/biometry
+Sealed: false
+
+Name: javacardx/framework/math
+Sealed: false
+
+Name: javacardx/framework/util
+Sealed: false
+
+Name: javacardx/framework/util/intx
+Sealed: false
+
+Name: javacardx/apdu
+Sealed: false
+

@@ -1,0 +1,344 @@
+// converted by version  [v3.0.2]
+// on Tue Jun 02 08:37:33 CEST 2026
+
+.package sim/access {
+	.aid 0xA0:0x0:0x0:0x0:0x9:0x0:0x3:0xFF:0xFF:0xFF:0xFF:0x89:0x10:0x71:0x0:0x1;
+	.version 2.2;
+
+	.imports {
+		0xA0:0x0:0x0:0x0:0x62:0x0:0x1 1.0;		//java/lang
+		0xA0:0x0:0x0:0x0:0x62:0x1:0x1 1.6;		//javacard/framework
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x0:0x3 1.0;		//mmar/nativojc
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x0:0x2 1.0;		//mmar/nativo
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x1:0x1 1.0;		//uicc/cat_re
+	}
+
+	.constantPool {
+		// 0
+		staticMethodRef 0.0.0()V;		// java/lang/Object.<init>()V
+		// 1
+		staticMethodRef 2.0.22()S;		// mmar/nativojc/InternalNativoJavaCard.getCurrentFrameContext()S
+		// 2
+		staticMethodRef 2.0.23(S)S;		// mmar/nativojc/InternalNativoJavaCard.findAppletByContext(S)S
+		// 3
+		staticMethodRef 2.0.15(S)V;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+		// 4
+		staticMethodRef 3.0.32(SB)Ljava/lang/Object;;		// mmar/nativo/InternalNativo.obtenerEntradaRegistro(SB)Ljava/lang/Object;
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 5
+		.classRef 4.21;		// uicc/cat_re/FileSystem
+		// 6
+		staticMethodRef 3.0.1([BSS)B;		// mmar/nativo/InternalNativo.getTipoAplicacion([BSS)B
+		// 7
+		staticMethodRef 3.0.2([BSS[BB)B;		// mmar/nativo/InternalNativo.setAccessRight([BSS[BB)B
+		// 8
+		staticMethodRef 4.21.1(B[B)V;		// uicc/cat_re/FileSystem.<init>(B[B)V
+		// 9
+		staticMethodRef 3.0.33(Ljava/lang/Object;SB)V;		// mmar/nativo/InternalNativo.almacenaEntradaRegistro(Ljava/lang/Object;SB)V
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 10
+		staticMethodRef 1.5.0(S)V;		// javacard/framework/CardRuntimeException.<init>(S)V
+		// 11
+		staticFieldRef SIMViewException SIMViewException/systemInstance;
+		// 12
+		virtualMethodRef 1.5.2(S)V;		// setReason(S)V
+	}
+
+	.interface public abstract SIMView 0 {
+
+		.shareable;
+
+		.superInterfaces {
+			1.2;		// javacard/framework/Shareable
+		}
+
+		.fields {
+			public static final short FID_MF = 16128;		// S
+			public static final short FID_DF_TELECOM = 32528;		// S
+			public static final short FID_DF_GSM = 32544;		// S
+			public static final short FID_DF_DCS_1800 = 32545;		// S
+			public static final short FID_DF_IS_41 = 32546;		// S
+			public static final short FID_DF_FP_CTS = 32547;		// S
+			public static final short FID_DF_PDC = 32640;		// S
+			public static final short FID_DF_TETRA = 32656;		// S
+			public static final short FID_DF_TIA_EIA_136 = 32548;		// S
+			public static final short FID_DF_TIA_EIA_95 = 32549;		// S
+			public static final short FID_DF_Graphics = 24400;		// S
+			public static final short FID_DF_GRAPHICS = 24400;		// S
+			public static final short FID_DF_IRIDIUM = 24368;		// S
+			public static final short FID_DF_GLOBALSTAR = 24369;		// S
+			public static final short FID_DF_ICO = 24370;		// S
+			public static final short FID_DF_ACES = 24371;		// S
+			public static final short FID_DF_PCS_1900 = 24384;		// S
+			public static final short FID_DF_CTS = 24416;		// S
+			public static final short FID_DF_SOLSA = 24432;		// S
+			public static final short FID_DF_TIA_EIA_553 = 24384;		// S
+			public static final short FID_DF_MEXE = 24380;		// S
+			public static final short FID_EF_ICCID = 12258;		// S
+			public static final short FID_EF_ELP = 12037;		// S
+			public static final short FID_EF_ADN = 28474;		// S
+			public static final short FID_EF_FDN = 28475;		// S
+			public static final short FID_EF_SMS = 28476;		// S
+			public static final short FID_EF_CCP = 28477;		// S
+			public static final short FID_EF_MSISDN = 28480;		// S
+			public static final short FID_EF_SMSP = 28482;		// S
+			public static final short FID_EF_SMSS = 28483;		// S
+			public static final short FID_EF_LND = 28484;		// S
+			public static final short FID_EF_SDN = 28489;		// S
+			public static final short FID_EF_EXT1 = 28490;		// S
+			public static final short FID_EF_EXT2 = 28491;		// S
+			public static final short FID_EF_EXT3 = 28492;		// S
+			public static final short FID_EF_BDN = 28493;		// S
+			public static final short FID_EF_EXT4 = 28494;		// S
+			public static final short FID_EF_SMSR = 28487;		// S
+			public static final short FID_EF_ECCP = 28495;		// S
+			public static final short FID_EF_CMI = 28504;		// S
+			public static final short FID_EF_IMG = 20256;		// S
+			public static final short FID_EF_LP = 28421;		// S
+			public static final short FID_EF_IMSI = 28423;		// S
+			public static final short FID_EF_KC = 28448;		// S
+			public static final short FID_EF_PLMNSEL = 28464;		// S
+			public static final short FID_EF_HPLMN = 28465;		// S
+			public static final short FID_EF_ACMMAX = 28471;		// S
+			public static final short FID_EF_SST = 28472;		// S
+			public static final short FID_EF_ACM = 28473;		// S
+			public static final short FID_EF_GID1 = 28478;		// S
+			public static final short FID_EF_GID2 = 28479;		// S
+			public static final short FID_EF_SPN = 28486;		// S
+			public static final short FID_EF_PUCT = 28481;		// S
+			public static final short FID_EF_CBMI = 28485;		// S
+			public static final short FID_EF_BCCH = 28532;		// S
+			public static final short FID_EF_ACC = 28536;		// S
+			public static final short FID_EF_FPLMN = 28539;		// S
+			public static final short FID_EF_LOCI = 28542;		// S
+			public static final short FID_EF_AD = 28589;		// S
+			public static final short FID_EF_PHASE = 28590;		// S
+			public static final short FID_EF_VGCS = 28593;		// S
+			public static final short FID_EF_VGCSS = 28594;		// S
+			public static final short FID_EF_VBS = 28595;		// S
+			public static final short FID_EF_VBSS = 28596;		// S
+			public static final short FID_EF_EMLPP = 28597;		// S
+			public static final short FID_EF_AAEM = 28598;		// S
+			public static final short FID_EF_CBMID = 28488;		// S
+			public static final short FID_EF_ECC = 28599;		// S
+			public static final short FID_EF_CBMIR = 28496;		// S
+			public static final short FID_EF_DCK = 28460;		// S
+			public static final short FID_EF_CNL = 28466;		// S
+			public static final short FID_EF_NIA = 28497;		// S
+			public static final short FID_EF_KCGPRS = 28498;		// S
+			public static final short FID_EF_LOCIGPRS = 28499;		// S
+			public static final short FID_EF_SUME = 28500;		// S
+			public static final short FID_EF_PLMNWACT = 28512;		// S
+			public static final short FID_EF_OPLMNWACT = 28513;		// S
+			public static final short FID_EF_HPLMNWACT = 28514;		// S
+			public static final short FID_EF_CPBCCH = 28515;		// S
+			public static final short FID_EF_INVSCAN = 28516;		// S
+			public static final short FID_EF_SAI = 20272;		// S
+			public static final short FID_EF_SLL = 20273;		// S
+			public static final short FID_EF_SID = 20352;		// S
+			public static final short FID_EF_GPI = 20353;		// S
+			public static final short FID_EF_IPC = 20354;		// S
+			public static final short FID_EF_COUNT = 20355;		// S
+			public static final short FID_EF_NSID = 20356;		// S
+			public static final short FID_EF_PSID = 20357;		// S
+			public static final short FID_EF_NETSEL = 20358;		// S
+			public static final short FID_EF_SPL = 20359;		// S
+			public static final short FID_EF_MIN = 20360;		// S
+			public static final short FID_EF_ACCOLC = 20361;		// S
+			public static final short FID_EF_FC1 = 20362;		// S
+			public static final short FID_EF_S_ESN = 20363;		// S
+			public static final short FID_EF_CSID = 20364;		// S
+			public static final short FID_EF_REG_THRESH = 20365;		// S
+			public static final short FID_EF_CCCH = 20366;		// S
+			public static final short FID_EF_LDCC = 20367;		// S
+			public static final short FID_EF_GSM_RECON = 20368;		// S
+			public static final short FID_EF_AMPS_2_GSM = 20369;		// S
+			public static final short FID_EF_AMPS_UI = 20371;		// S
+			public static final short FID_EF_MEXE_ST = 20288;		// S
+			public static final short FID_EF_ORPK = 20289;		// S
+			public static final short FID_EF_ARPK = 20290;		// S
+			public static final short FID_EF_TPRPK = 20291;		// S
+			public static final byte REC_ACC_MODE_NEXT = 2;		// B
+			public static final byte REC_ACC_MODE_PREVIOUS = 3;		// B
+			public static final byte REC_ACC_MODE_ABSOLUTE_CURRENT = 4;		// B
+			public static final byte SEEK_FROM_BEGINNING_FORWARD = 0;		// B
+			public static final byte SEEK_FROM_END_BACKWARD = 1;		// B
+			public static final byte SEEK_FROM_NEXT_FORWARD = 2;		// B
+			public static final byte SEEK_FROM_PREVIOUS_BACKWARD = 3;		// B
+		}
+
+		.method public abstract status([BSS)S 0 {
+		}
+
+		.method public abstract increase([BS[BS)S 1 {
+		}
+
+		.method public abstract invalidate()V 2 {
+		}
+
+		.method public abstract rehabilitate()V 3 {
+		}
+
+		.method public abstract readRecord(SBS[BSS)S 4 {
+		}
+
+		.method public abstract updateRecord(SBS[BSS)V 5 {
+		}
+
+		.method public abstract select(S[BSS)S 6 {
+		}
+
+		.method public abstract select(S)V 7 {
+		}
+
+		.method public abstract seek(B[BSS)S 8 {
+		}
+
+		.method public abstract readBinary(S[BSS)S 9 {
+		}
+
+		.method public abstract updateBinary(S[BSS)V 10 {
+		}
+
+	}
+
+	.class public SIMSystem 1 extends 0.0 {		// extends java/lang/Object
+
+		.fields {
+			private static final short JCRE_CONTEXT = 768;		// S
+		}
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method private <init>()V {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 0;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public static getTheSIMView()Lsim/access/SIMView; 0 {
+			.stack 5;
+			.locals 5;
+
+				L0:	invokestatic 1;		// mmar/nativojc/InternalNativoJavaCard.getCurrentFrameContext()S
+					sstore_1;
+					sload_1;
+					invokestatic 2;		// mmar/nativojc/InternalNativoJavaCard.findAppletByContext(S)S
+					sstore_0;
+					sload_0;
+					ifne L2;
+				L1:	aconst_null;
+					areturn;
+				L2:	sspush 768;
+					invokestatic 3;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					sload_0;
+					bspush 28;
+					invokestatic 4;		// mmar/nativo/InternalNativo.obtenerEntradaRegistro(SB)Ljava/lang/Object;
+					checkcast 0 5;		// T_CLASSORINTERFACE uicc/cat_re/FileSystem
+					astore_3;
+					aload_3;
+					ifnonnull L8;
+				L3:	sload_1;
+					invokestatic 3;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					sconst_4;
+					newarray 11;
+					astore 4;
+					aconst_null;
+					sconst_0;
+					sconst_1;
+					invokestatic 6;		// mmar/nativo/InternalNativo.getTipoAplicacion([BSS)B
+					sstore_2;
+					sload_2;
+					sconst_m1;
+					if_scmpne L5;
+				L4:	aconst_null;
+					areturn;
+				L5:	aconst_null;
+					sconst_0;
+					sconst_1;
+					aload 4;
+					sconst_0;
+					invokestatic 7;		// mmar/nativo/InternalNativo.setAccessRight([BSS[BB)B
+					ifne L7;
+				L6:	aconst_null;
+					areturn;
+				L7:	new 5;		// uicc/cat_re/FileSystem
+					dup;
+					sload_2;
+					aload 4;
+					invokespecial 8;		// uicc/cat_re/FileSystem.<init>(B[B)V
+					astore_3;
+					sspush 768;
+					invokestatic 3;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					aload_3;
+					sload_0;
+					bspush 28;
+					invokestatic 9;		// mmar/nativo/InternalNativo.almacenaEntradaRegistro(Ljava/lang/Object;SB)V
+				L8:	aload_3;
+					areturn;
+		}
+
+	}
+
+	.class public SIMViewException 2 extends 1.5 {		// extends javacard/framework/CardRuntimeException
+
+		.fields {
+			public static final short NO_EF_SELECTED = 1;		// S
+			public static final short FILE_INCONSISTENT = 2;		// S
+			public static final short AC_NOT_FULFILLED = 3;		// S
+			public static final short FILE_NOT_FOUND = 4;		// S
+			public static final short INTERNAL_ERROR = 5;		// S
+			public static final short INVALIDATION_STATUS_CONTRADICTION = 6;		// S
+			public static final short OUT_OF_FILE_BOUNDARIES = 7;		// S
+			public static final short OUT_OF_RECORD_BOUNDARIES = 8;		// S
+			public static final short RECORD_NUMBER_NOT_AVAILABLE = 9;		// S
+			public static final short INVALID_MODE = 10;		// S
+			public static final short PATTERN_NOT_FOUND = 11;		// S
+			public static final short MAX_VALUE_REACHED = 12;		// S
+			public static final short MEMORY_PROBLEM = 13;		// S
+			private static SIMViewException systemInstance;		// Lsim/access/SIMViewException;
+		}
+
+		.publicMethodTable 3 {
+			equals(Ljava/lang/Object;)Z;
+			getReason()S;
+			setReason(S)V;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method public <init>(S)V 0 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					sload_1;
+					invokespecial 10;		// javacard/framework/CardRuntimeException.<init>(S)V
+					return;
+		}
+
+		.method public static throwIt(S)V 1 {
+			.stack 2;
+			.locals 0;
+
+				L0:	getstatic_a 11;		// reference sim/access/SIMViewException.systemInstance
+					sload_0;
+					invokevirtual 12;		// setReason(S)V
+					getstatic_a 11;		// reference sim/access/SIMViewException.systemInstance
+					athrow;
+		}
+
+	}
+
+}

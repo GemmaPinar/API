@@ -1,0 +1,268 @@
+// converted by version  [v3.0.2]
+// on Tue Jun 02 08:37:38 CEST 2026
+
+.package uicc/system {
+	.aid 0xA0:0x0:0x0:0x0:0x9:0x0:0x5:0xFF:0xFF:0xFF:0xFF:0x89:0x13:0x0:0x0:0x0;
+	.version 1.2;
+
+	.imports {
+		0xA0:0x0:0x0:0x0:0x62:0x0:0x1 1.0;		//java/lang
+		0xA0:0x0:0x0:0x0:0x9:0x0:0x5:0xFF:0xFF:0xFF:0xFF:0x89:0x12:0x0:0x0:0x0 1.12;		//uicc/toolkit
+		0xA0:0x0:0x0:0x0:0x62:0x1:0x1 1.6;		//javacard/framework
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x1:0x1 1.0;		//uicc/cat_re
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x0:0x2 1.0;		//mmar/nativo
+	}
+
+	.constantPool {
+		// 0
+		staticMethodRef 0.0.0()V;		// java/lang/Object.<init>()V
+		// 1
+		staticMethodRef 2.13.1(S)V;		// javacard/framework/SystemException.throwIt(S)V
+		// 2
+		.classRef 3.7;		// uicc/cat_re/ClassEditHandler
+		// 3
+		staticMethodRef 3.7.1(S)V;		// uicc/cat_re/ClassEditHandler.<init>(S)V
+		// 4
+		.classRef 3.9;		// uicc/cat_re/ClassBERTLVEditHandler
+		// 5
+		staticMethodRef 3.9.1(S)V;		// uicc/cat_re/ClassBERTLVEditHandler.<init>(S)V
+		// 6
+		staticMethodRef 1.13.1(S)V;		// uicc/toolkit/ToolkitException.throwIt(S)V
+		// 7
+		staticMethodRef HandlerBuilder/buildTLVHandler(BS)Luicc/toolkit/ViewHandler;;
+			.descriptor	Luicc/toolkit/ViewHandler;	1.0;
+
+		// 8
+		.classRef 1.2;		// uicc/toolkit/EditHandler
+		// 9
+		.classRef 1.10;		// uicc/toolkit/BERTLVEditHandler
+		// 10
+		staticMethodRef 4.0.129()[B;		// mmar/nativo/InternalNativo.getTheReferenceArrayGlobal()[B
+		// 11
+		staticMethodRef 2.5.0(S)V;		// javacard/framework/CardRuntimeException.<init>(S)V
+	}
+
+	.interface public abstract ServiceConstants 2 {
+
+		.fields {
+			public static final short SERVICE_ID_HIGH_UPDATE_ARRAY_BUILDER = -24319;		// S
+		}
+
+	}
+
+	.class public final HandlerBuilder 0 extends 0.0 {		// extends java/lang/Object
+
+		.fields {
+			public static final byte EDIT_HANDLER = 1;		// B
+			public static final byte BER_EDIT_HANDLER = 2;		// B
+		}
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method private <init>()V {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 0;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public static buildTLVHandler(BS)Luicc/toolkit/ViewHandler; 0 {
+			.stack 3;
+			.locals 1;
+
+			.descriptor	Luicc/toolkit/ViewHandler;	1.0;
+
+				L0:	sload_1;
+					ifge L2;
+				L1:	sconst_1;
+					invokestatic 1;		// javacard/framework/SystemException.throwIt(S)V
+				L2:	sload_1;
+					bspush 7;
+					sadd;
+					ifge L4;
+				L3:	sconst_5;
+					invokestatic 1;		// javacard/framework/SystemException.throwIt(S)V
+				L4:	sload_0;
+					sconst_1;
+					if_scmpne L6;
+				L5:	new 2;		// uicc/cat_re/ClassEditHandler
+					dup;
+					sload_1;
+					invokespecial 3;		// uicc/cat_re/ClassEditHandler.<init>(S)V
+					astore_2;
+					aload_2;
+					areturn;
+				L6:	sload_0;
+					sconst_2;
+					if_scmpne L8;
+				L7:	new 4;		// uicc/cat_re/ClassBERTLVEditHandler
+					dup;
+					sload_1;
+					invokespecial 5;		// uicc/cat_re/ClassBERTLVEditHandler.<init>(S)V
+					astore_2;
+					aload_2;
+					areturn;
+				L8:	sconst_1;
+					invokestatic 1;		// javacard/framework/SystemException.throwIt(S)V
+					aconst_null;
+					areturn;
+		}
+
+		.method public static buildTLVHandler(BS[BSS)Luicc/toolkit/ViewHandler; 1 {
+			.stack 4;
+			.locals 1;
+
+			.descriptor	Luicc/toolkit/ViewHandler;	1.0;
+
+				L0:	sload_1;
+					iflt L3;
+				L1:	sload 4;
+					sload_1;
+					if_scmple L3;
+				L2:	bspush 14;
+					invokestatic 6;		// uicc/toolkit/ToolkitException.throwIt(S)V
+				L3:	sload_0;
+					sconst_1;
+					if_scmpne L5;
+				L4:	sload_0;
+					sload_1;
+					invokestatic 7;		// uicc/system/HandlerBuilder.buildTLVHandler(BS)Luicc/toolkit/ViewHandler;
+					checkcast 0 8;		// T_CLASSORINTERFACE uicc/toolkit/EditHandler
+					astore 5;
+					aload 5;
+					aload_2;
+					sload_3;
+					sload 4;
+					invokeinterface 4 8 14;		// uicc/toolkit/EditHandler
+					aload 5;
+					areturn;
+				L5:	sload_0;
+					sconst_2;
+					if_scmpne L7;
+				L6:	sload_0;
+					sload_1;
+					invokestatic 7;		// uicc/system/HandlerBuilder.buildTLVHandler(BS)Luicc/toolkit/ViewHandler;
+					checkcast 0 9;		// T_CLASSORINTERFACE uicc/toolkit/BERTLVEditHandler
+					astore 5;
+					aload 5;
+					aload_2;
+					sload_3;
+					sload 4;
+					invokeinterface 4 9 14;		// uicc/toolkit/BERTLVEditHandler
+					aload 5;
+					areturn;
+				L7:	sconst_1;
+					invokestatic 1;		// javacard/framework/SystemException.throwIt(S)V
+					aconst_null;
+					areturn;
+		}
+
+	}
+
+	.class public final TerminalCapabilityHandler 3 extends 0.0 {		// extends java/lang/Object
+
+		.fields {
+			public static final byte TAG_TERMINAL_POWER_SUPPLY = -128;		// B
+			public static final byte TAG_EXTENDED_LOGICAL_CHANNELS_TERMINAL_SUPPORT = -127;		// B
+			public static final byte TAG_ADDITIONAL_INTERFACE_SUPPORT = -126;		// B
+			public static final byte TAG_EUICC_RELATED_CAPABILITIES = -125;		// B
+		}
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method private <init>()V {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 0;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public static getTheHandler()Luicc/toolkit/BERTLVViewHandler; 0 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Luicc/toolkit/BERTLVViewHandler;	1.1;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+	}
+
+	.class public final UICCPlatform 1 extends 0.0 {		// extends java/lang/Object
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method private <init>()V {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 0;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public static getTheVolatileByteArray()[B 0 {
+			.stack 1;
+			.locals 0;
+
+				L0:	invokestatic 10;		// mmar/nativo/InternalNativo.getTheReferenceArrayGlobal()[B
+					areturn;
+		}
+
+	}
+
+	.class public UICCSystemException 4 extends 2.5 {		// extends javacard/framework/CardRuntimeException
+
+		.fields {
+			public static final short TERMINAL_CAPABILITY_NOT_AVAILABLE = 1;		// S
+		}
+
+		.publicMethodTable 3 {
+			equals(Ljava/lang/Object;)Z;
+			getReason()S;
+			setReason(S)V;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method public <init>(S)V 0 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					sload_1;
+					invokespecial 11;		// javacard/framework/CardRuntimeException.<init>(S)V
+					return;
+		}
+
+		.method public static throwIt(S)V 1 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+	}
+
+}

@@ -1,0 +1,1298 @@
+/* Informacion del API:   C:\ACCUREV_GP\Workspace\EUICC\VAL_API_EUICC\N_IR_API_EUICC_36_CONSUMER\dist\Api305
+
+
+*******************************************************
+           PAQUETE:   internal
+*******************************************************
+
+
+------- CLASES ---------
+
+CommonSD
+           TOKEN: 0
+           OFFSET: 0
+
+ISDx
+           TOKEN: 1
+           OFFSET: 0
+
+ISDP
+           TOKEN: 2
+           OFFSET: 69
+
+ISDR
+           TOKEN: 3
+           OFFSET: 79
+
+ECASD
+           TOKEN: 4
+           OFFSET: 93
+
+MNOSD
+           TOKEN: 5
+           OFFSET: 135
+
+
+--------- INTERFACES ---------
+
+
+------- APPLET ---------
+
+ISDx
+           AID: 0xA0:0x0:0x0:0x5:0x59:0x10:0x10:0xFF:0xFF:0xFF:0xFF:0x89:0x0:0x0:0xE:0x0
+           OFFSET Metodo Install: 200
+
+
+*******************************************************
+           PAQUETE:   java/io
+*******************************************************
+
+
+------- CLASES ---------
+
+IOException
+           TOKEN: 0
+           OFFSET: 0
+
+
+--------- INTERFACES ---------
+
+
+*******************************************************
+           PAQUETE:   java/lang
+*******************************************************
+
+
+------- CLASES ---------
+
+Object
+           TOKEN: 0
+           OFFSET: 0
+
+Throwable
+           TOKEN: 1
+           OFFSET: 12
+
+Exception
+           TOKEN: 2
+           OFFSET: 22
+
+RuntimeException
+           TOKEN: 3
+           OFFSET: 32
+
+IndexOutOfBoundsException
+           TOKEN: 4
+           OFFSET: 42
+
+ArrayIndexOutOfBoundsException
+           TOKEN: 5
+           OFFSET: 52
+
+NegativeArraySizeException
+           TOKEN: 6
+           OFFSET: 62
+
+NullPointerException
+           TOKEN: 7
+           OFFSET: 72
+
+ClassCastException
+           TOKEN: 8
+           OFFSET: 82
+
+ArithmeticException
+           TOKEN: 9
+           OFFSET: 92
+
+SecurityException
+           TOKEN: 10
+           OFFSET: 102
+
+ArrayStoreException
+           TOKEN: 11
+           OFFSET: 112
+
+
+--------- INTERFACES ---------
+
+
+*******************************************************
+           PAQUETE:   javacard/framework
+*******************************************************
+
+
+------- CLASES ---------
+
+APDU
+           TOKEN: 10
+           OFFSET: 13
+
+CardRuntimeException
+           TOKEN: 5
+           OFFSET: 57
+
+JCSystem
+           TOKEN: 8
+           OFFSET: 71
+
+APDUException
+           TOKEN: 12
+           OFFSET: 81
+
+NormalGPRegistryEntry
+           TOKEN: -1
+           OFFSET: 91
+
+OwnerPIN
+           TOKEN: 9
+           OFFSET: 131
+
+OwnerPINBuilder
+           TOKEN: 21
+           OFFSET: 164
+
+Applet
+           TOKEN: 3
+           OFFSET: 174
+
+AID
+           TOKEN: 6
+           OFFSET: 198
+
+CardException
+           TOKEN: 4
+           OFFSET: 220
+
+PINException
+           TOKEN: 11
+           OFFSET: 234
+
+SensitiveArrays
+           TOKEN: 22
+           OFFSET: 244
+
+ISOException
+           TOKEN: 7
+           OFFSET: 254
+
+SystemException
+           TOKEN: 13
+           OFFSET: 264
+
+TransactionException
+           TOKEN: 14
+           OFFSET: 274
+
+UserException
+           TOKEN: 15
+           OFFSET: 284
+
+Util
+           TOKEN: 16
+           OFFSET: 294
+
+
+--------- INTERFACES ---------
+
+AppletEvent
+           TOKEN: 18
+           OFFSET: 0
+
+ISO7816
+           TOKEN: 0
+           OFFSET: 1
+
+MultiSelectable
+           TOKEN: 17
+           OFFSET: 2
+
+PIN
+           TOKEN: 1
+           OFFSET: 3
+
+OwnerPINx
+           TOKEN: 19
+           OFFSET: 4
+
+OwnerPINxWithPredecrement
+           TOKEN: 20
+           OFFSET: 7
+
+Shareable
+           TOKEN: 2
+           OFFSET: 12
+
+
+*******************************************************
+           PAQUETE:   javacard/security
+*******************************************************
+
+
+------- CLASES ---------
+
+KeyAgreement
+           TOKEN: 22
+           OFFSET: 91
+
+ECKeyAgreement
+           TOKEN: -1
+           OFFSET: 0
+
+EC_SVDP_DH_KDF
+           TOKEN: -1
+           OFFSET: 125
+
+EC_SVDP_DH_PLAIN
+           TOKEN: -1
+           OFFSET: 135
+
+EC_SVDP_DH_PLAIN_XY
+           TOKEN: -1
+           OFFSET: 145
+
+HMAC
+           TOKEN: -1
+           OFFSET: 155
+
+CryptoException
+           TOKEN: 12
+           OFFSET: 209
+
+MessageDigest
+           TOKEN: 11
+           OFFSET: 219
+
+InitializedMessageDigest
+           TOKEN: 26
+           OFFSET: 239
+
+DES
+           TOKEN: -1
+           OFFSET: 251
+
+EC_SVDP_DHC_PLAIN
+           TOKEN: -1
+           OFFSET: 305
+
+KeyBuilder
+           TOKEN: 13
+           OFFSET: 315
+
+KeyPair
+           TOKEN: 16
+           OFFSET: 325
+
+EC_SVDP_DHC_KDF
+           TOKEN: -1
+           OFFSET: 341
+
+MessageDigest$OneShot
+           TOKEN: 30
+           OFFSET: 351
+
+InitializedMessageDigest$OneShot
+           TOKEN: 31
+           OFFSET: 373
+
+Checksum
+           TOKEN: 21
+           OFFSET: 397
+
+NormalMessageDigest
+           TOKEN: -1
+           OFFSET: 415
+
+Signature
+           TOKEN: 15
+           OFFSET: 439
+
+NormalSignatureDES
+           TOKEN: -1
+           OFFSET: 475
+
+NormalSignatureECDSA
+           TOKEN: -1
+           OFFSET: 511
+
+NormalSignatureHMAC
+           TOKEN: -1
+           OFFSET: 549
+
+NormalSignatureRSA
+           TOKEN: -1
+           OFFSET: 585
+
+NormalSignatureRSA_PSS
+           TOKEN: -1
+           OFFSET: 625
+
+ECKeyParameters
+           TOKEN: -1
+           OFFSET: 661
+
+ECPrivate
+           TOKEN: -1
+           OFFSET: 745
+
+RSAPrivate
+           TOKEN: -1
+           OFFSET: 864
+
+RSAPrivateCRT
+           TOKEN: -1
+           OFFSET: 924
+
+AES
+           TOKEN: -1
+           OFFSET: 1002
+
+ECPublic
+           TOKEN: -1
+           OFFSET: 1056
+
+RSAPublic
+           TOKEN: -1
+           OFFSET: 1177
+
+NormalChecksum
+           TOKEN: -1
+           OFFSET: 1237
+
+RSA_SHA_ISO9796_MR
+           TOKEN: -1
+           OFFSET: 1255
+
+RandomData
+           TOKEN: 14
+           OFFSET: 1305
+
+RandomData$OneShot
+           TOKEN: 32
+           OFFSET: 1323
+
+Random
+           TOKEN: -1
+           OFFSET: 1343
+
+EC_DH_PLAIN
+           TOKEN: -1
+           OFFSET: 1361
+
+Signature$OneShot
+           TOKEN: 33
+           OFFSET: 1371
+
+NormalSignatureAES
+           TOKEN: -1
+           OFFSET: 1409
+
+EC_PACE_GM
+           TOKEN: -1
+           OFFSET: 1445
+
+
+--------- INTERFACES ---------
+
+Key
+           TOKEN: 0
+           OFFSET: 0
+
+SecretKey
+           TOKEN: 4
+           OFFSET: 1
+
+DHKey
+           TOKEN: 27
+           OFFSET: 4
+
+PrivateKey
+           TOKEN: 2
+           OFFSET: 5
+
+PublicKey
+           TOKEN: 3
+           OFFSET: 8
+
+DSAKey
+           TOKEN: 1
+           OFFSET: 11
+
+DSAPrivateKey
+           TOKEN: 5
+           OFFSET: 12
+
+DSAPublicKey
+           TOKEN: 6
+           OFFSET: 19
+
+ECKey
+           TOKEN: 17
+           OFFSET: 26
+
+ECPrivateKey
+           TOKEN: 18
+           OFFSET: 27
+
+ECPublicKey
+           TOKEN: 19
+           OFFSET: 34
+
+HMACKey
+           TOKEN: 23
+           OFFSET: 41
+
+DESKey
+           TOKEN: 10
+           OFFSET: 46
+
+KoreanSEEDKey
+           TOKEN: 24
+           OFFSET: 51
+
+DHPrivateKey
+           TOKEN: 28
+           OFFSET: 56
+
+DHPublicKey
+           TOKEN: 29
+           OFFSET: 63
+
+RSAPrivateCrtKey
+           TOKEN: 7
+           OFFSET: 70
+
+RSAPrivateKey
+           TOKEN: 8
+           OFFSET: 75
+
+RSAPublicKey
+           TOKEN: 9
+           OFFSET: 80
+
+AESKey
+           TOKEN: 20
+           OFFSET: 85
+
+SignatureMessageRecovery
+           TOKEN: 25
+           OFFSET: 90
+
+
+*******************************************************
+           PAQUETE:   javacardx/crypto
+*******************************************************
+
+
+------- CLASES ---------
+
+Cipher
+           TOKEN: 1
+           OFFSET: 1
+
+Cipher$OneShot
+           TOKEN: 2
+           OFFSET: 25
+
+AEADCipher
+           TOKEN: 3
+           OFFSET: 51
+
+NormalCipherAES
+           TOKEN: -1
+           OFFSET: 83
+
+NormalCipherDES
+           TOKEN: -1
+           OFFSET: 107
+
+NormalCipherRSA
+           TOKEN: -1
+           OFFSET: 131
+
+
+--------- INTERFACES ---------
+
+KeyEncryption
+           TOKEN: 0
+           OFFSET: 0
+
+
+*******************************************************
+           PAQUETE:   javacardx/framework/util/intx
+*******************************************************
+
+
+------- CLASES ---------
+
+JCint
+           TOKEN: 0
+           OFFSET: 0
+
+
+--------- INTERFACES ---------
+
+
+*******************************************************
+           PAQUETE:   mmar/applets
+*******************************************************
+
+
+------- CLASES ---------
+
+CatTpTimer
+           TOKEN: 0
+           OFFSET: 0
+
+GestionRemota
+           TOKEN: 1
+           OFFSET: 21
+
+
+--------- INTERFACES ---------
+
+
+------- APPLET ---------
+
+CatTpTimer
+           AID: 0xA0:0x0:0x0:0x0:0x9:0x0:0x2:0xFF:0x34:0x0:0x0:0x89:0xBF:0xFF:0x89:0x1
+           OFFSET Metodo Install: 17
+
+GestionRemota
+           AID: 0xA0:0x0:0x0:0x0:0x9:0x0:0x2:0xFF:0x34:0x0:0x0:0x89:0xB0:0x0:0x10:0x1
+           OFFSET Metodo Install: 84
+
+
+*******************************************************
+           PAQUETE:   mmar/nativo
+*******************************************************
+
+
+------- CLASES ---------
+
+InternalNativo
+           TOKEN: 0
+           OFFSET: 0
+
+
+--------- INTERFACES ---------
+
+
+*******************************************************
+           PAQUETE:   mmar/nativojc
+*******************************************************
+
+
+------- CLASES ---------
+
+InternalNativoJavaCard
+           TOKEN: 0
+           OFFSET: 0
+
+
+--------- INTERFACES ---------
+
+
+*******************************************************
+           PAQUETE:   org/globalplatform
+*******************************************************
+
+
+------- CLASES ---------
+
+GPSystem
+           TOKEN: 3
+           OFFSET: 37
+
+
+--------- INTERFACES ---------
+
+Application
+           TOKEN: 0
+           OFFSET: 0
+
+Authority
+           TOKEN: 7
+           OFFSET: 3
+
+CVM
+           TOKEN: 1
+           OFFSET: 6
+
+GPRegistryEntry
+           TOKEN: 4
+           OFFSET: 9
+
+GlobalService
+           TOKEN: 5
+           OFFSET: 12
+
+HTTPAdministration
+           TOKEN: 9
+           OFFSET: 15
+
+HTTPReportListener
+           TOKEN: 10
+           OFFSET: 18
+
+Personalization
+           TOKEN: 8
+           OFFSET: 21
+
+SecureChannel
+           TOKEN: 2
+           OFFSET: 24
+
+SecureChannelx
+           TOKEN: 6
+           OFFSET: 27
+
+SecureChannelx2
+           TOKEN: 11
+           OFFSET: 32
+
+
+*******************************************************
+           PAQUETE:   org/globalplatform/openprocessor
+*******************************************************
+
+
+------- CLASES ---------
+
+OpenSystem
+           TOKEN: 0
+           OFFSET: 0
+
+
+--------- INTERFACES ---------
+
+
+*******************************************************
+           PAQUETE:   org/globalplatform/upgrade
+*******************************************************
+
+
+------- CLASES ---------
+
+MappedElementClass
+           TOKEN: -1
+           OFFSET: 5
+
+ElementClass
+           TOKEN: -1
+           OFFSET: 95
+
+UpgradeManager
+           TOKEN: 3
+           OFFSET: 159
+
+
+--------- INTERFACES ---------
+
+Element
+           TOKEN: 0
+           OFFSET: 0
+
+MappedElement
+           TOKEN: 1
+           OFFSET: 1
+
+OnUpgradeListener
+           TOKEN: 2
+           OFFSET: 4
+
+
+*******************************************************
+           PAQUETE:   sd_am
+*******************************************************
+
+
+------- CLASES ---------
+
+SDx
+           TOKEN: 0
+           OFFSET: 0
+
+CASD
+           TOKEN: 1
+           OFFSET: 112
+
+
+--------- INTERFACES ---------
+
+
+------- APPLET ---------
+
+SDx
+           AID: 0xA0:0x0:0x0:0x1:0x51:0x53:0x50:0x41
+           OFFSET Metodo Install: 86
+
+CASD
+           AID: 0xA0:0x0:0x0:0x1:0x51:0x53:0x50:0x43:0x41:0x53:0x44:0x0
+           OFFSET Metodo Install: 1536
+
+
+*******************************************************
+           PAQUETE:   sim/access
+*******************************************************
+
+
+------- CLASES ---------
+
+SIMSystem
+           TOKEN: 1
+           OFFSET: 3
+
+SIMViewException
+           TOKEN: 2
+           OFFSET: 13
+
+
+--------- INTERFACES ---------
+
+SIMView
+           TOKEN: 0
+           OFFSET: 0
+
+
+*******************************************************
+           PAQUETE:   sim/toolkit
+*******************************************************
+
+
+------- CLASES ---------
+
+ViewHandler
+           TOKEN: 2
+           OFFSET: 4
+
+MEProfile
+           TOKEN: 3
+           OFFSET: 36
+
+EditHandler
+           TOKEN: 4
+           OFFSET: 46
+
+ProactiveResponseHandler
+           TOKEN: 5
+           OFFSET: 70
+
+EnvelopeResponseHandler
+           TOKEN: 6
+           OFFSET: 100
+
+ToolkitException
+           TOKEN: 7
+           OFFSET: 116
+
+EnvelopeHandler
+           TOKEN: 8
+           OFFSET: 126
+
+ToolkitRegistry
+           TOKEN: 9
+           OFFSET: 152
+
+ProactiveHandler
+           TOKEN: 10
+           OFFSET: 186
+
+
+--------- INTERFACES ---------
+
+ToolkitConstants
+           TOKEN: 0
+           OFFSET: 0
+
+ToolkitInterface
+           TOKEN: 1
+           OFFSET: 1
+
+
+*******************************************************
+           PAQUETE:   uicc/access/bertlvfile
+*******************************************************
+
+
+------- CLASES ---------
+
+
+--------- INTERFACES ---------
+
+BERTLVFileView
+           TOKEN: 0
+           OFFSET: 0
+
+AdminBERTLVFileView
+           TOKEN: 1
+           OFFSET: 5
+
+
+*******************************************************
+           PAQUETE:   uicc/access/fileadministration
+*******************************************************
+
+
+------- CLASES ---------
+
+AdminException
+           TOKEN: 1
+           OFFSET: 5
+
+AdminFileViewBuilder
+           TOKEN: 2
+           OFFSET: 15
+
+
+--------- INTERFACES ---------
+
+AdminFileView
+           TOKEN: 0
+           OFFSET: 0
+
+
+*******************************************************
+           PAQUETE:   uicc/access
+*******************************************************
+
+
+------- CLASES ---------
+
+UICCException
+           TOKEN: 2
+           OFFSET: 4
+
+UICCSystem
+           TOKEN: 3
+           OFFSET: 14
+
+
+--------- INTERFACES ---------
+
+FileView
+           TOKEN: 0
+           OFFSET: 0
+
+UICCConstants
+           TOKEN: 1
+           OFFSET: 3
+
+
+*******************************************************
+           PAQUETE:   uicc/cat_re
+*******************************************************
+
+
+------- CLASES ---------
+
+FileView_Class
+           TOKEN: 0
+           OFFSET: 0
+
+ClassViewHandler
+           TOKEN: 1
+           OFFSET: 81
+
+ClassBERTLVViewHandler
+           TOKEN: 2
+           OFFSET: 133
+
+ClassBIPLink
+           TOKEN: 3
+           OFFSET: 181
+
+ClassConnection
+           TOKEN: 4
+           OFFSET: 206
+
+ClassEvent
+           TOKEN: 5
+           OFFSET: 225
+
+ClassDataReceived
+           TOKEN: 6
+           OFFSET: 241
+
+ClassEditHandler
+           TOKEN: 7
+           OFFSET: 265
+
+ClassEnvelopeHandler
+           TOKEN: 8
+           OFFSET: 339
+
+ClassBERTLVEditHandler
+           TOKEN: 9
+           OFFSET: 410
+
+ClassConnectionClosed
+           TOKEN: 10
+           OFFSET: 515
+
+ClassGeoLocation
+           TOKEN: 11
+           OFFSET: 533
+
+ClassGeoLocationInfo
+           TOKEN: 12
+           OFFSET: 573
+
+ClassProactiveHandler
+           TOKEN: 13
+           OFFSET: 601
+
+ClassProactiveResponseHandler
+           TOKEN: 14
+           OFFSET: 700
+
+ClassToolkitRegistry
+           TOKEN: 15
+           OFFSET: 772
+
+ClassUICCTransportLink
+           TOKEN: 16
+           OFFSET: 842
+
+ClassUICCTransportLinkDisconnected
+           TOKEN: 17
+           OFFSET: 879
+
+ClassUSATEnvelopeHandler
+           TOKEN: 18
+           OFFSET: 900
+
+ClassEnvelopeResponseHandler
+           TOKEN: 19
+           OFFSET: 1004
+
+Dispatcher
+           TOKEN: 20
+           OFFSET: 1088
+
+FileSystem
+           TOKEN: 21
+           OFFSET: 1098
+
+AdminFileView_Class
+           TOKEN: 22
+           OFFSET: 1147
+
+
+--------- INTERFACES ---------
+
+
+*******************************************************
+           PAQUETE:   uicc/connection
+*******************************************************
+
+
+------- CLASES ---------
+
+ConnectionException
+           TOKEN: 10
+           OFFSET: 20
+
+ConnectionServer
+           TOKEN: 11
+           OFFSET: 30
+
+
+--------- INTERFACES ---------
+
+Observable
+           TOKEN: 0
+           OFFSET: 0
+
+Connection
+           TOKEN: 1
+           OFFSET: 1
+
+Event
+           TOKEN: 2
+           OFFSET: 2
+
+ConnectionConstants
+           TOKEN: 3
+           OFFSET: 3
+
+DataReceived
+           TOKEN: 4
+           OFFSET: 4
+
+ConnectionClosed
+           TOKEN: 5
+           OFFSET: 7
+
+BIPLink
+           TOKEN: 6
+           OFFSET: 10
+
+Observer
+           TOKEN: 7
+           OFFSET: 13
+
+UICCTransportLink
+           TOKEN: 8
+           OFFSET: 14
+
+UICCTransportLinkDisconnected
+           TOKEN: 9
+           OFFSET: 17
+
+
+*******************************************************
+           PAQUETE:   uicc/isim/access
+*******************************************************
+
+
+------- CLASES ---------
+
+
+--------- INTERFACES ---------
+
+ISIMConstants
+           TOKEN: 0
+           OFFSET: 0
+
+
+*******************************************************
+           PAQUETE:   uicc/system
+*******************************************************
+
+
+------- CLASES ---------
+
+HandlerBuilder
+           TOKEN: 0
+           OFFSET: 1
+
+TerminalCapabilityHandler
+           TOKEN: 3
+           OFFSET: 11
+
+UICCPlatform
+           TOKEN: 1
+           OFFSET: 21
+
+UICCSystemException
+           TOKEN: 4
+           OFFSET: 31
+
+
+--------- INTERFACES ---------
+
+ServiceConstants
+           TOKEN: 2
+           OFFSET: 0
+
+
+*******************************************************
+           PAQUETE:   uicc/toolkit
+*******************************************************
+
+
+------- CLASES ---------
+
+TerminalProfile
+           TOKEN: 11
+           OFFSET: 37
+
+EnvelopeHandlerSystem
+           TOKEN: 12
+           OFFSET: 47
+
+ToolkitException
+           TOKEN: 13
+           OFFSET: 57
+
+ProactiveHandlerSystem
+           TOKEN: 14
+           OFFSET: 67
+
+EnvelopeResponseHandlerSystem
+           TOKEN: 15
+           OFFSET: 77
+
+ToolkitRegistrySystem
+           TOKEN: 16
+           OFFSET: 87
+
+ProactiveResponseHandlerSystem
+           TOKEN: 17
+           OFFSET: 97
+
+
+--------- INTERFACES ---------
+
+ViewHandler
+           TOKEN: 0
+           OFFSET: 0
+
+BERTLVViewHandler
+           TOKEN: 1
+           OFFSET: 1
+
+EditHandler
+           TOKEN: 2
+           OFFSET: 4
+
+EnvelopeHandler
+           TOKEN: 3
+           OFFSET: 7
+
+EnvelopeResponseHandler
+           TOKEN: 4
+           OFFSET: 12
+
+ProactiveHandler
+           TOKEN: 5
+           OFFSET: 17
+
+ProactiveResponseHandler
+           TOKEN: 6
+           OFFSET: 22
+
+ToolkitConstants
+           TOKEN: 7
+           OFFSET: 25
+
+ToolkitInterface
+           TOKEN: 8
+           OFFSET: 26
+
+ToolkitRegistry
+           TOKEN: 9
+           OFFSET: 29
+
+BERTLVEditHandler
+           TOKEN: 10
+           OFFSET: 30
+
+
+*******************************************************
+           PAQUETE:   uicc/usim/access
+*******************************************************
+
+
+------- CLASES ---------
+
+
+--------- INTERFACES ---------
+
+SIMConstants
+           TOKEN: 0
+           OFFSET: 0
+
+USIMConstants
+           TOKEN: 1
+           OFFSET: 1
+
+
+*******************************************************
+           PAQUETE:   uicc/usim/geolocation
+*******************************************************
+
+
+------- CLASES ---------
+
+GeoLocationException
+           TOKEN: 3
+           OFFSET: 5
+
+GeoLocationBuilder
+           TOKEN: 4
+           OFFSET: 15
+
+
+--------- INTERFACES ---------
+
+GeoLocation
+           TOKEN: 0
+           OFFSET: 0
+
+GeoLocationEventListener
+           TOKEN: 1
+           OFFSET: 1
+
+GeoLocationInfo
+           TOKEN: 2
+           OFFSET: 4
+
+
+*******************************************************
+           PAQUETE:   uicc/usim/suci
+*******************************************************
+
+
+------- CLASES ---------
+
+SUCIException
+           TOKEN: 1
+           OFFSET: 3
+
+SUCIRegistry
+           TOKEN: 2
+           OFFSET: 13
+
+
+--------- INTERFACES ---------
+
+SUCICalculator
+           TOKEN: 0
+           OFFSET: 0
+
+
+*******************************************************
+           PAQUETE:   uicc/usim/toolkit
+*******************************************************
+
+
+------- CLASES ---------
+
+USATEnvelopeHandlerSystem
+           TOKEN: 3
+           OFFSET: 11
+
+
+--------- INTERFACES ---------
+
+ToolkitConstants
+           TOKEN: 0
+           OFFSET: 0
+
+USATEnvelopeHandler
+           TOKEN: 1
+           OFFSET: 3
+
+USATTerminalProfile
+           TOKEN: 2
+           OFFSET: 10
+
+
+*******************************************************
+           PAQUETE:   uicc/utilremoto
+*******************************************************
+
+
+------- CLASES ---------
+
+InternalServices
+           TOKEN: 2
+           OFFSET: 6
+
+ToolkitFrameworkUtil
+           TOKEN: 3
+           OFFSET: 16
+
+
+--------- INTERFACES ---------
+
+PlugInInterface
+           TOKEN: 0
+           OFFSET: 0
+
+SecureRemoteInterface
+           TOKEN: 1
+           OFFSET: 3
+

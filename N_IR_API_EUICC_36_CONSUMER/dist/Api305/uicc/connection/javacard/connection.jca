@@ -1,0 +1,491 @@
+// converted by version  [v3.0.2]
+// on Tue Jun 02 08:37:36 CEST 2026
+
+.package uicc/connection {
+	.aid 0xA0:0x0:0x0:0x0:0x9:0x0:0x5:0xFF:0xFF:0xFF:0xFF:0x89:0x15:0x0:0x0:0x0;
+	.version 1.0;
+
+	.imports {
+		0xA0:0x0:0x0:0x0:0x62:0x0:0x1 1.0;		//java/lang
+		0xA0:0x0:0x0:0x0:0x62:0x1:0x1 1.6;		//javacard/framework
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x0:0x3 1.0;		//mmar/nativojc
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x0:0x2 1.0;		//mmar/nativo
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x1:0x1 1.0;		//uicc/cat_re
+	}
+
+	.constantPool {
+		// 0
+		staticMethodRef 1.5.0(S)V;		// javacard/framework/CardRuntimeException.<init>(S)V
+		// 1
+		staticFieldRef ConnectionException ConnectionException/excp;
+		// 2
+		.classRef ConnectionException;
+		// 3
+		staticMethodRef ConnectionException/<init>(S)V;
+		// 4
+		staticMethodRef 2.0.35(Ljava/lang/Object;S)V;		// mmar/nativojc/InternalNativoJavaCard.setContext(Ljava/lang/Object;S)V
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 5
+		virtualMethodRef 1.5.2(S)V;		// setReason(S)V
+		// 6
+		staticMethodRef 0.0.0()V;		// java/lang/Object.<init>()V
+		// 7
+		staticMethodRef 3.0.160(B)Ljava/lang/Object;;		// mmar/nativo/InternalNativo.getCatTpObject(B)Ljava/lang/Object;
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 8
+		.classRef Connection;
+		// 9
+		.classRef 4.4;		// uicc/cat_re/ClassConnection
+		// 10
+		staticMethodRef 4.4.0()V;		// uicc/cat_re/ClassConnection.<init>()V
+		// 11
+		staticMethodRef 3.0.161(Ljava/lang/Object;B)V;		// mmar/nativo/InternalNativo.setCatTpObjectAsJCREEntryPoint(Ljava/lang/Object;B)V
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 12
+		.classRef BIPLink;
+		// 13
+		.classRef 4.3;		// uicc/cat_re/ClassBIPLink
+		// 14
+		staticMethodRef 4.3.0()V;		// uicc/cat_re/ClassBIPLink.<init>()V
+		// 15
+		.classRef UICCTransportLink;
+		// 16
+		.classRef 4.16;		// uicc/cat_re/ClassUICCTransportLink
+		// 17
+		staticMethodRef 4.16.0()V;		// uicc/cat_re/ClassUICCTransportLink.<init>()V
+		// 18
+		.classRef Event;
+		// 19
+		.classRef 4.5;		// uicc/cat_re/ClassEvent
+		// 20
+		staticMethodRef 4.5.0()V;		// uicc/cat_re/ClassEvent.<init>()V
+		// 21
+		.classRef ConnectionClosed;
+		// 22
+		.classRef 4.10;		// uicc/cat_re/ClassConnectionClosed
+		// 23
+		staticMethodRef 4.10.0()V;		// uicc/cat_re/ClassConnectionClosed.<init>()V
+		// 24
+		.classRef DataReceived;
+		// 25
+		.classRef 4.6;		// uicc/cat_re/ClassDataReceived
+		// 26
+		staticMethodRef 4.6.0()V;		// uicc/cat_re/ClassDataReceived.<init>()V
+		// 27
+		.classRef UICCTransportLinkDisconnected;
+		// 28
+		.classRef 4.17;		// uicc/cat_re/ClassUICCTransportLinkDisconnected
+		// 29
+		staticMethodRef 4.17.0()V;		// uicc/cat_re/ClassUICCTransportLinkDisconnected.<init>()V
+		// 30
+		staticMethodRef 3.0.162()Ljava/lang/Object;;		// mmar/nativo/InternalNativo.catTpAPI_getConnection()Ljava/lang/Object;
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 31
+		staticMethodRef 2.0.18([BSS)V;		// mmar/nativojc/InternalNativoJavaCard.verificaArray([BSS)V
+		// 32
+		staticMethodRef ConnectionServer/getConnection()Luicc/connection/Connection;;
+		// 33
+		staticMethodRef 2.0.25(B)Ljava/lang/Object;;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 34
+		.classRef 0.7;		// java/lang/NullPointerException
+		// 35
+		staticMethodRef ConnectionException/throwIt(S)V;
+		// 36
+		staticMethodRef 3.0.164()Ljava/lang/Object;;		// mmar/nativo/InternalNativo.catTpAPI_createUICCTransportLink()Ljava/lang/Object;
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 37
+		staticMethodRef 3.0.165()Ljava/lang/Object;;		// mmar/nativo/InternalNativo.catTpAPI_createBIPLink()Ljava/lang/Object;
+			.descriptor	Ljava/lang/Object;	0.0;
+
+	}
+
+	.interface public abstract Observable 0 {
+
+	}
+
+	.interface public abstract Connection 1 {
+
+		.method public abstract updateConnectionParameters([BSS)V 0 {
+		}
+
+		.method public abstract isConnected()Z 1 {
+		}
+
+	}
+
+	.interface public abstract Event 2 {
+
+		.method public abstract getObservable()Luicc/connection/Observable; 0 {
+		}
+
+	}
+
+	.interface public abstract ConnectionConstants 3 {
+
+		.fields {
+			public static final short CONNECT_OPERATION_FAILED = 0;		// S
+			public static final short CONNECT_OPERATION_PERFORMED_SUCCESSFULLY = 1;		// S
+			public static final short CONNECT_OPERATION_PERFORMED_WITH_MODIFICATIONS = 2;		// S
+		}
+
+	}
+
+	.interface public abstract DataReceived 4 {
+
+		.superInterfaces {
+			Event;
+		}
+
+		.method public abstract getObservable()Luicc/connection/Observable; 0 {
+		}
+
+		.method public abstract getReceivedDataLength()I 1 {
+		}
+
+		.method public abstract copyReceivedData(I[BSS)S 2 {
+		}
+
+	}
+
+	.interface public abstract ConnectionClosed 5 {
+
+		.superInterfaces {
+			Event;
+		}
+
+		.method public abstract getObservable()Luicc/connection/Observable; 0 {
+		}
+
+	}
+
+	.interface public abstract BIPLink 6 {
+
+		.superInterfaces {
+			Observable;
+		}
+
+		.method public abstract open()S 0 {
+		}
+
+		.method public abstract close()Z 1 {
+		}
+
+		.method public abstract send([BSS)Z 2 {
+		}
+
+	}
+
+	.interface public abstract Observer 7 {
+
+		.method public abstract eventObserved(Luicc/connection/Event;)V 0 {
+		}
+
+	}
+
+	.interface public abstract UICCTransportLink 8 {
+
+		.superInterfaces {
+			Observable;
+		}
+
+		.method public abstract connect(IIS[BSS)S 0 {
+		}
+
+		.method public abstract disconnect()Z 1 {
+		}
+
+		.method public abstract closeConnection()Z 2 {
+		}
+
+		.method public abstract sendSDU([BSS)Z 3 {
+		}
+
+		.method public abstract getInSDUSize()I 4 {
+		}
+
+		.method public abstract getOutSDUSize()I 5 {
+		}
+
+		.method public abstract isAlive()Z 6 {
+		}
+
+	}
+
+	.interface public abstract UICCTransportLinkDisconnected 9 {
+
+		.superInterfaces {
+			Event;
+		}
+
+		.method public abstract getObservable()Luicc/connection/Observable; 0 {
+		}
+
+		.method public abstract getReason()S 1 {
+		}
+
+	}
+
+	.class public ConnectionException 10 extends 1.5 {		// extends javacard/framework/CardRuntimeException
+
+		.fields {
+			public static final short TRANSPORT_PROTOCOL_NOT_SUPPORTED = 0;		// S
+			public static final short TOOLKIT_RESOURCE_NOT_AVAILABLE = 1;		// S
+			public static final short INVALID_STATE = 2;		// S
+			public static final short TIME_OUT = 3;		// S
+			public static final short USER_CANCELLATION = 4;		// S
+			public static final short OUT_OF_DATA_BOUNDARIES = 5;		// S
+			public static final short OPERATION_NOT_ALLOWED = 6;		// S
+			public static final short CONNECTION_REFUSED = 7;		// S
+			public static final short INVALID_PARAMETERS = 8;		// S
+			public static final short UNSUPPORTED_OPERATION = 9;		// S
+			public static final short RESOURCE_NOT_AVAILABLE = 10;		// S
+			private static ConnectionException excp;		// Luicc/connection/ConnectionException;
+		}
+
+		.publicMethodTable 3 {
+			equals(Ljava/lang/Object;)Z;
+			getReason()S;
+			setReason(S)V;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method public <init>(S)V 0 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					sload_1;
+					invokespecial 0;		// javacard/framework/CardRuntimeException.<init>(S)V
+					return;
+		}
+
+		.method public static throwIt(S)V 1 {
+			.stack 3;
+			.locals 0;
+
+				L0:	getstatic_a 1;		// reference uicc/connection/ConnectionException.excp
+					ifnonnull L2;
+				L1:	new 2;		// uicc/connection/ConnectionException
+					dup;
+					sload_0;
+					invokespecial 3;		// uicc/connection/ConnectionException.<init>(S)V
+					putstatic_a 1;		// reference uicc/connection/ConnectionException.excp
+					getstatic_a 1;		// reference uicc/connection/ConnectionException.excp
+					sspush 898;
+					invokestatic 4;		// mmar/nativojc/InternalNativoJavaCard.setContext(Ljava/lang/Object;S)V
+				L2:	getstatic_a 1;		// reference uicc/connection/ConnectionException.excp
+					sload_0;
+					invokevirtual 5;		// setReason(S)V
+					getstatic_a 1;		// reference uicc/connection/ConnectionException.excp
+					athrow;
+		}
+
+	}
+
+	.class public ConnectionServer 11 extends 0.0 {		// extends java/lang/Object
+
+		.fields {
+			public static final byte CAT_TP = 0;		// B
+		}
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method private <init>()V {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 6;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public static getConnection()Luicc/connection/Connection; 0 {
+			.stack 2;
+			.locals 7;
+
+				L0:	sconst_0;
+					invokestatic 7;		// mmar/nativo/InternalNativo.getCatTpObject(B)Ljava/lang/Object;
+					checkcast 0 8;		// T_CLASSORINTERFACE uicc/connection/Connection
+					astore_0;
+					aload_0;
+					ifnonnull L2;
+				L1:	new 9;		// uicc/cat_re/ClassConnection
+					dup;
+					invokespecial 10;		// uicc/cat_re/ClassConnection.<init>()V
+					astore_0;
+					aload_0;
+					sconst_0;
+					invokestatic 11;		// mmar/nativo/InternalNativo.setCatTpObjectAsJCREEntryPoint(Ljava/lang/Object;B)V
+				L2:	sconst_1;
+					invokestatic 7;		// mmar/nativo/InternalNativo.getCatTpObject(B)Ljava/lang/Object;
+					checkcast 0 12;		// T_CLASSORINTERFACE uicc/connection/BIPLink
+					astore_1;
+					aload_1;
+					ifnonnull L4;
+				L3:	new 13;		// uicc/cat_re/ClassBIPLink
+					dup;
+					invokespecial 14;		// uicc/cat_re/ClassBIPLink.<init>()V
+					astore_1;
+					aload_1;
+					sconst_1;
+					invokestatic 11;		// mmar/nativo/InternalNativo.setCatTpObjectAsJCREEntryPoint(Ljava/lang/Object;B)V
+				L4:	sconst_2;
+					invokestatic 7;		// mmar/nativo/InternalNativo.getCatTpObject(B)Ljava/lang/Object;
+					checkcast 0 15;		// T_CLASSORINTERFACE uicc/connection/UICCTransportLink
+					astore_2;
+					aload_2;
+					ifnonnull L6;
+				L5:	new 16;		// uicc/cat_re/ClassUICCTransportLink
+					dup;
+					invokespecial 17;		// uicc/cat_re/ClassUICCTransportLink.<init>()V
+					astore_2;
+					aload_2;
+					sconst_2;
+					invokestatic 11;		// mmar/nativo/InternalNativo.setCatTpObjectAsJCREEntryPoint(Ljava/lang/Object;B)V
+				L6:	sconst_3;
+					invokestatic 7;		// mmar/nativo/InternalNativo.getCatTpObject(B)Ljava/lang/Object;
+					checkcast 0 18;		// T_CLASSORINTERFACE uicc/connection/Event
+					astore_3;
+					aload_3;
+					ifnonnull L8;
+				L7:	new 19;		// uicc/cat_re/ClassEvent
+					dup;
+					invokespecial 20;		// uicc/cat_re/ClassEvent.<init>()V
+					astore_3;
+					aload_3;
+					sconst_3;
+					invokestatic 11;		// mmar/nativo/InternalNativo.setCatTpObjectAsJCREEntryPoint(Ljava/lang/Object;B)V
+				L8:	sconst_4;
+					invokestatic 7;		// mmar/nativo/InternalNativo.getCatTpObject(B)Ljava/lang/Object;
+					checkcast 0 21;		// T_CLASSORINTERFACE uicc/connection/ConnectionClosed
+					astore 4;
+					aload 4;
+					ifnonnull L10;
+				L9:	new 22;		// uicc/cat_re/ClassConnectionClosed
+					dup;
+					invokespecial 23;		// uicc/cat_re/ClassConnectionClosed.<init>()V
+					astore 4;
+					aload 4;
+					sconst_4;
+					invokestatic 11;		// mmar/nativo/InternalNativo.setCatTpObjectAsJCREEntryPoint(Ljava/lang/Object;B)V
+				L10:	sconst_5;
+					invokestatic 7;		// mmar/nativo/InternalNativo.getCatTpObject(B)Ljava/lang/Object;
+					checkcast 0 24;		// T_CLASSORINTERFACE uicc/connection/DataReceived
+					astore 5;
+					aload 5;
+					ifnonnull L12;
+				L11:	new 25;		// uicc/cat_re/ClassDataReceived
+					dup;
+					invokespecial 26;		// uicc/cat_re/ClassDataReceived.<init>()V
+					astore 5;
+					aload 5;
+					sconst_5;
+					invokestatic 11;		// mmar/nativo/InternalNativo.setCatTpObjectAsJCREEntryPoint(Ljava/lang/Object;B)V
+				L12:	bspush 6;
+					invokestatic 7;		// mmar/nativo/InternalNativo.getCatTpObject(B)Ljava/lang/Object;
+					checkcast 0 27;		// T_CLASSORINTERFACE uicc/connection/UICCTransportLinkDisconnected
+					astore 6;
+					aload 6;
+					ifnonnull L14;
+				L13:	new 28;		// uicc/cat_re/ClassUICCTransportLinkDisconnected
+					dup;
+					invokespecial 29;		// uicc/cat_re/ClassUICCTransportLinkDisconnected.<init>()V
+					astore 6;
+					aload 6;
+					bspush 6;
+					invokestatic 11;		// mmar/nativo/InternalNativo.setCatTpObjectAsJCREEntryPoint(Ljava/lang/Object;B)V
+				L14:	invokestatic 30;		// mmar/nativo/InternalNativo.catTpAPI_getConnection()Ljava/lang/Object;
+					checkcast 0 8;		// T_CLASSORINTERFACE uicc/connection/Connection
+					areturn;
+		}
+
+		.method public static getConnection([BSSZ)Luicc/connection/Connection; 1 {
+			.stack 4;
+			.locals 1;
+
+				L0:	aload_0;
+					sload_1;
+					sload_2;
+					invokestatic 31;		// mmar/nativojc/InternalNativoJavaCard.verificaArray([BSS)V
+					invokestatic 32;		// uicc/connection/ConnectionServer.getConnection()Luicc/connection/Connection;
+					astore 4;
+					aload 4;
+					ifnonnull L2;
+				L1:	aconst_null;
+					areturn;
+				L2:	aload 4;
+					aload_0;
+					sload_1;
+					sload_2;
+					invokeinterface 4 8 0;		// uicc/connection/Connection
+					aload 4;
+					areturn;
+		}
+
+		.method public static createUICCTransportLink(BLuicc/connection/Connection;Luicc/connection/Observer;)Luicc/connection/UICCTransportLink; 2 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_1;
+					ifnull L2;
+				L1:	aload_2;
+					ifnonnull L3;
+				L2:	sconst_5;
+					invokestatic 33;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 34;		// T_CLASSORINTERFACE java/lang/NullPointerException
+					athrow;
+				L3:	aload_1;
+					invokeinterface 1 8 1;		// uicc/connection/Connection
+					sconst_1;
+					if_scmpne L5;
+				L4:	bspush 8;
+					invokestatic 35;		// uicc/connection/ConnectionException.throwIt(S)V
+				L5:	sload_0;
+					ifeq L7;
+				L6:	sconst_0;
+					invokestatic 35;		// uicc/connection/ConnectionException.throwIt(S)V
+				L7:	invokestatic 36;		// mmar/nativo/InternalNativo.catTpAPI_createUICCTransportLink()Ljava/lang/Object;
+					checkcast 0 15;		// T_CLASSORINTERFACE uicc/connection/UICCTransportLink
+					areturn;
+		}
+
+		.method public static createBIPLink(Luicc/connection/Connection;Luicc/connection/Observer;)Luicc/connection/BIPLink; 3 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					ifnull L2;
+				L1:	aload_1;
+					ifnonnull L3;
+				L2:	sconst_5;
+					invokestatic 33;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 34;		// T_CLASSORINTERFACE java/lang/NullPointerException
+					athrow;
+				L3:	aload_0;
+					invokeinterface 1 8 1;		// uicc/connection/Connection
+					sconst_1;
+					if_scmpne L5;
+				L4:	bspush 8;
+					invokestatic 35;		// uicc/connection/ConnectionException.throwIt(S)V
+				L5:	invokestatic 37;		// mmar/nativo/InternalNativo.catTpAPI_createBIPLink()Ljava/lang/Object;
+					checkcast 0 12;		// T_CLASSORINTERFACE uicc/connection/BIPLink
+					areturn;
+		}
+
+	}
+
+}

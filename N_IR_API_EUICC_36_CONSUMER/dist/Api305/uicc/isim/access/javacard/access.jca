@@ -1,0 +1,30 @@
+// converted by version  [v3.0.2]
+// on Tue Jun 02 08:37:37 CEST 2026
+
+.package uicc/isim/access {
+	.aid 0xA0:0x0:0x0:0x0:0x87:0x10:0x5:0xFF:0xFF:0xFF:0xFF:0x89:0x14:0x10:0x0:0x0;
+	.version 1.1;
+
+	.imports {
+		0xA0:0x0:0x0:0x0:0x62:0x0:0x1 1.0;		//java/lang
+	}
+
+	.interface public abstract ISIMConstants 0 {
+
+		.fields {
+			public static final short FID_ADF = 32767;		// S
+			public static final short FID_EF_IMPI = 28418;		// S
+			public static final short FID_EF_DOMAIN = 28419;		// S
+			public static final short FID_EF_IMPU = 28420;		// S
+			public static final short FID_EF_AD = 28589;		// S
+			public static final short FID_EF_ARR = 28422;		// S
+			public static final short FID_EF_IST = 28423;		// S
+			public static final short FID_EF_PCSCF = 28425;		// S
+			public static final short FID_EF_GBABP = 28629;		// S
+			public static final short FID_EF_GBANL = 28631;		// S
+			public static final short FID_EF_NAFKCA = 28637;		// S
+		}
+
+	}
+
+}

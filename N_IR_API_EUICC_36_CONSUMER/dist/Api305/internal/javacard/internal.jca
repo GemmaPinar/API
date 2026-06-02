@@ -1,0 +1,2137 @@
+// converted by version  [v3.0.2]
+// on Tue Jun 02 08:37:32 CEST 2026
+
+.package internal {
+	.aid 0xA0:0x0:0x0:0x5:0x59:0x10:0x10:0xFF:0xFF:0xFF:0xFF:0x89:0x0:0x0:0xD:0x0;
+	.version 1.0;
+
+	.imports {
+		0xA0:0x0:0x0:0x0:0x62:0x1:0x1 1.6;		//javacard/framework
+		0xA0:0x0:0x0:0x0:0x9:0x0:0x3:0xFF:0xFF:0xFF:0xFF:0x89:0x10:0x71:0x0:0x2 2.6;		//sim/toolkit
+		0xA0:0x0:0x0:0x1:0x51:0x0 1.6;		//org/globalplatform
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x0:0x3 1.0;		//mmar/nativojc
+		0xA0:0x0:0x0:0x0:0x62:0x0:0x1 1.0;		//java/lang
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x0:0x2 1.0;		//mmar/nativo
+		0xA0:0x0:0x0:0x0:0x9:0x0:0x5:0xFF:0xFF:0xFF:0xFF:0x89:0x12:0x0:0x0:0x0 1.12;		//uicc/toolkit
+		0xA0:0x0:0x0:0x0:0x62:0x1:0x2 1.6;		//javacard/security
+	}
+
+	.applet {
+		0xA0:0x0:0x0:0x5:0x59:0x10:0x10:0xFF:0xFF:0xFF:0xFF:0x89:0x0:0x0:0xE:0x0 ISDx;
+	}
+
+	.constantPool {
+		// 0
+		instanceFieldRef byte CommonSD/EVENT_PROCESA_OPEN_COMMAND;
+		// 1
+		instanceFieldRef byte CommonSD/EVENT_PROCESA_SCP03T;
+		// 2
+		instanceFieldRef short CommonSD/GLOBAL_PIN_IDENTIFIER;
+		// 3
+		instanceFieldRef 2.7 ISDx/CASD;
+		// 4
+		instanceFieldRef 2.5 ISDx/GS;
+		// 5
+		instanceFieldRef byte ISDx/tryLimit;
+		// 6
+		instanceFieldRef byte[] ISDx/pin;
+		// 7
+		instanceFieldRef byte ISDx/ISDtype;
+		// 8
+		instanceFieldRef byte[] ISDx/pin;
+		// 9
+		instanceFieldRef 1.9 ISDx/reg;
+		// 10
+		instanceFieldRef 1.9 ISDx/reg;
+		// 11
+		instanceFieldRef 1.9 ISDx/reg;
+		// 12
+		instanceFieldRef byte[] ISDP/ProfileMetaData;
+		// 13
+		instanceFieldRef byte[] ISDP/Nickname;
+		// 14
+		instanceFieldRef byte ISDP/CINumber;
+		// 15
+		instanceFieldRef byte[] ISDR/SM_DP_Address;
+		// 16
+		instanceFieldRef byte[] ISDR/NotificationsList;
+		// 17
+		instanceFieldRef byte ECASD/mode_CA;
+		// 18
+		.classRef ISDP;
+		// 19
+		staticMethodRef ISDP/<init>()V;
+		// 20
+		.classRef MNOSD;
+		// 21
+		staticMethodRef MNOSD/<init>()V;
+		// 22
+		staticMethodRef 3.0.88(S[BSBB)B;		// mmar/nativojc/InternalNativoJavaCard.CVM_Aux(S[BSBB)B
+		// 23
+		staticMethodRef 0.3.0()V;		// javacard/framework/Applet.<init>()V
+		// 24
+		staticMethodRef 3.0.140()Z;		// mmar/nativojc/InternalNativoJavaCard.CompruebaParametrosToolkit()Z
+		// 25
+		staticMethodRef 1.9.0()Lsim/toolkit/ToolkitRegistry;;		// sim/toolkit/ToolkitRegistry.getEntry()Lsim/toolkit/ToolkitRegistry;
+			.descriptor	Lsim/toolkit/ToolkitRegistry;	1.9;
+
+		// 26
+		virtualMethodRef CommonSD/entryPointRemoto()S;
+		// 27
+		virtualMethodRef 1.9.9(B)V;		// setEvent(B)V
+		// 28
+		staticMethodRef 5.0.120(B)V;		// mmar/nativo/InternalNativo.inicializaAplicacionRemota(B)V
+		// 29
+		virtualMethodRef 0.3.2([BSB)V;		// register([BSB)V
+		// 30
+		staticMethodRef 0.7.1(S)V;		// javacard/framework/ISOException.throwIt(S)V
+		// 31
+		virtualMethodRef 0.3.2([BSB)V;		// register([BSB)V
+		// 32
+		staticMethodRef 3.0.174()S;		// mmar/nativojc/InternalNativoJavaCard.procesaSCP03T()S
+		// 33
+		virtualMethodRef 0.3.2([BSB)V;		// register([BSB)V
+		// 34
+		staticMethodRef 6.16.0()Luicc/toolkit/ToolkitRegistry;;		// uicc/toolkit/ToolkitRegistrySystem.getEntry()Luicc/toolkit/ToolkitRegistry;
+			.descriptor	Luicc/toolkit/ToolkitRegistry;	6.9;
+
+		// 35
+		.classRef 6.9;		// uicc/toolkit/ToolkitRegistry
+		// 36
+		staticMethodRef 3.0.97(B)S;		// mmar/nativojc/InternalNativoJavaCard.setCardState(B)S
+		// 37
+		staticMethodRef 0.10.5()[B;		// javacard/framework/APDU.getCurrentAPDUBuffer()[B
+		// 38
+		staticMethodRef 3.0.142()S;		// mmar/nativojc/InternalNativoJavaCard.procesaProtocolo80_81()S
+		// 39
+		staticMethodRef 3.0.134([B)S;		// mmar/nativojc/InternalNativoJavaCard.processSecurityGP22([B)S
+		// 40
+		staticMethodRef 3.0.139([BS)S;		// mmar/nativojc/InternalNativoJavaCard.procesaComando([BS)S
+		// 41
+		staticMethodRef 0.16.4([BS)S;		// javacard/framework/Util.getShort([BS)S
+		// 42
+		virtualMethodRef ISDx/procesaStoreDataCommand([B)S;
+		// 43
+		.classRef 0.7;		// javacard/framework/ISOException
+		// 44
+		.classRef 4.2;		// java/lang/Exception
+		// 45
+		staticMethodRef 3.0.96([B)S;		// mmar/nativojc/InternalNativoJavaCard.appletProcessaStoreData([B)S
+		// 46
+		staticMethodRef 3.0.49(S)Ljavacard/framework/Applet;;		// mmar/nativojc/InternalNativoJavaCard.getObjetoApplet(S)Ljavacard/framework/Applet;
+			.descriptor	Ljavacard/framework/Applet;	0.3;
+
+		// 47
+		.classRef 2.8;		// org/globalplatform/Personalization
+		// 48
+		staticMethodRef 3.0.98(B)[B;		// mmar/nativojc/InternalNativoJavaCard.getJCREObjects(B)[B
+		// 49
+		staticMethodRef 0.16.2([BS[BSS)S;		// javacard/framework/Util.arrayCopyNonAtomic([BS[BSS)S
+		// 50
+		staticMethodRef 0.16.3([BSSB)S;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
+		// 51
+		virtualMethodRef 0.7.1()S;		// getReason()S
+		// 52
+		staticMethodRef 0.16.6([BSS)S;		// javacard/framework/Util.setShort([BSS)S
+		// 53
+		staticMethodRef 3.0.75([BSS)S;		// mmar/nativojc/InternalNativoJavaCard.wrap([BSS)S
+		// 54
+		.classRef 2.0;		// org/globalplatform/Application
+		// 55
+		staticMethodRef 2.3.10(Ljavacard/framework/AID;S)Lorg/globalplatform/GlobalService;;		// org/globalplatform/GPSystem.getService(Ljavacard/framework/AID;S)Lorg/globalplatform/GlobalService;
+			.descriptor	Ljavacard/framework/AID;	0.6;
+			.descriptor	Lorg/globalplatform/GlobalService;	2.5;
+
+		// 56
+		staticMethodRef 0.8.3()Ljavacard/framework/AID;;		// javacard/framework/JCSystem.getAID()Ljavacard/framework/AID;
+			.descriptor	Ljavacard/framework/AID;	0.6;
+
+		// 57
+		staticMethodRef 2.3.9(Ljavacard/framework/AID;)Lorg/globalplatform/GPRegistryEntry;;		// org/globalplatform/GPSystem.getRegistryEntry(Ljavacard/framework/AID;)Lorg/globalplatform/GPRegistryEntry;
+			.descriptor	Ljavacard/framework/AID;	0.6;
+			.descriptor	Lorg/globalplatform/GPRegistryEntry;	2.4;
+
+		// 58
+		.classRef 2.5;		// org/globalplatform/GlobalService
+		// 59
+		.classRef 2.7;		// org/globalplatform/Authority
+		// 60
+		staticMethodRef 3.0.136([BLjava/lang/Object;)S;		// mmar/nativojc/InternalNativoJavaCard.procesaStoreData([BLjava/lang/Object;)S
+			.descriptor	Ljava/lang/Object;	4.0;
+
+		// 61
+		virtualMethodRef 0.10.1()[B;		// getBuffer()[B
+		// 62
+		staticMethodRef 3.0.137([B)S;		// mmar/nativojc/InternalNativoJavaCard.procesaCabeceraComando([B)S
+		// 63
+		virtualMethodRef 0.3.3()Z;		// selectingApplet()Z
+		// 64
+		staticMethodRef 3.0.138([B)S;		// mmar/nativojc/InternalNativoJavaCard.procesaSelectISD([B)S
+		// 65
+		virtualMethodRef 0.10.7()S;		// setOutgoing()S
+		// 66
+		virtualMethodRef 0.10.9(S)V;		// setOutgoingLength(S)V
+		// 67
+		virtualMethodRef 0.10.4(SS)V;		// sendBytes(SS)V
+		// 68
+		virtualMethodRef 0.10.5([BSS)V;		// sendBytesLong([BSS)V
+		// 69
+		staticMethodRef ISDx/<init>(B)V;
+		// 70
+		staticMethodRef CommonSD/<init>()V;
+		// 71
+		staticMethodRef 3.0.199()B;		// mmar/nativojc/InternalNativoJavaCard.sdToBeInstalled()B
+		// 72
+		.classRef ISDR;
+		// 73
+		staticMethodRef ISDR/<init>()V;
+		// 74
+		.classRef ECASD;
+		// 75
+		staticMethodRef ECASD/<init>()V;
+		// 76
+		staticMethodRef 7.12.1(S)V;		// javacard/security/CryptoException.throwIt(S)V
+		// 77
+		staticMethodRef 3.0.171([BSS[BSBLjava/lang/Object;)S;		// mmar/nativojc/InternalNativoJavaCard.signRecoveryAuthority([BSS[BSBLjava/lang/Object;)S
+			.descriptor	Ljava/lang/Object;	4.0;
+
+		// 78
+		virtualMethodRef ISDx/entryPointRemoto()S;
+		// 79
+		staticMethodRef 3.0.113([BSSSS)S;		// mmar/nativojc/InternalNativoJavaCard.requestHTTPsConnection([BSSSS)S
+		// 80
+		staticMethodRef 5.0.86([B)S;		// mmar/nativo/InternalNativo.handleT_a_short([B)S
+		// 81
+		staticMethodRef 3.0.200([BSSSS)S;		// mmar/nativojc/InternalNativoJavaCard.processSecurityX2GP([BSSSS)S
+		// 82
+		staticMethodRef 3.0.76([BSS)S;		// mmar/nativojc/InternalNativoJavaCard.unwrap([BSS)S
+		// 83
+		staticMethodRef 3.0.74([BSS)S;		// mmar/nativojc/InternalNativoJavaCard.decryptData([BSS)S
+		// 84
+		staticMethodRef 3.0.73([BSS)S;		// mmar/nativojc/InternalNativoJavaCard.encryptData([BSS)S
+		// 85
+		staticMethodRef 3.0.72()V;		// mmar/nativojc/InternalNativoJavaCard.resetSecurity()V
+		// 86
+		staticMethodRef 3.0.71()B;		// mmar/nativojc/InternalNativoJavaCard.getSecurityLevel()B
+		// 87
+		staticMethodRef 3.0.95(B)S;		// mmar/nativojc/InternalNativoJavaCard.setSecurityLevel(B)S
+		// 88
+		staticMethodRef 3.0.28()S;		// mmar/nativojc/InternalNativoJavaCard.getPreviousContext()S
+		// 89
+		staticMethodRef 3.0.22()S;		// mmar/nativojc/InternalNativoJavaCard.getCurrentFrameContext()S
+		// 90
+		staticMethodRef 3.0.15(S)V;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+		// 91
+		staticMethodRef 3.0.23(S)S;		// mmar/nativojc/InternalNativoJavaCard.findAppletByContext(S)S
+		// 92
+		staticMethodRef 3.0.18([BSS)V;		// mmar/nativojc/InternalNativoJavaCard.verificaArray([BSS)V
+		// 93
+		virtualMethodRef 0.3.5(Ljavacard/framework/AID;B)Ljavacard/framework/Shareable;;		// getShareableInterfaceObject(Ljavacard/framework/AID;B)Ljavacard/framework/Shareable;
+			.descriptor	Ljavacard/framework/AID;	0.6;
+			.descriptor	Ljavacard/framework/Shareable;	0.2;
+
+		// 94
+		.classRef 2.10;		// org/globalplatform/HTTPReportListener
+		// 95
+		staticMethodRef 3.0.173(Ljava/lang/Object;)V;		// mmar/nativojc/InternalNativoJavaCard.estableceHTTPReportListener(Ljava/lang/Object;)V
+			.descriptor	Ljava/lang/Object;	4.0;
+
+	}
+
+	.class public abstract CommonSD 0 extends 0.3 {		// extends javacard/framework/Applet
+
+		.shareable;
+
+		.fields {
+			public final byte EVENT_PROCESA_OPEN_COMMAND 0;		// B
+			public final byte EVENT_PROCESA_SCP03T 1;		// B
+			public final short GLOBAL_PIN_IDENTIFIER 2;		// S
+			public static final short CONTEXTO_JCRE = 768;		// S
+		}
+
+		.publicMethodTable 8 {
+			equals(Ljava/lang/Object;)Z;
+			register()V;
+			register([BSB)V;
+			selectingApplet()Z;
+			deselect()V;
+			getShareableInterfaceObject(Ljavacard/framework/AID;B)Ljavacard/framework/Shareable;;
+			select()Z;
+			process(Ljavacard/framework/APDU;)V;
+			processToolkit(B)V;
+			getServiceInterface(Lorg/globalplatform/GPRegistryEntry;S[BSS)Ljavacard/framework/Shareable;;
+			entryPointRemoto()S;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.implementedInterfaceInfoTable { 
+			.interface 0.2 { 		// javacard/framework/Shareable
+			}
+
+			.interface 1.1 { 		// sim/toolkit/ToolkitInterface
+				8;		// processToolkit(B)V
+			}
+
+			.interface 2.5 { 		// org/globalplatform/GlobalService
+				9;		// getServiceInterface(Lorg/globalplatform/GPRegistryEntry;S[BSS)Ljavacard/framework/Shareable;
+			}
+
+		}
+
+		.method public <init>()V 0 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 23;		// javacard/framework/Applet.<init>()V
+					aload_0;
+					bspush -4;
+					putfield_b 0;		// byte internal/CommonSD.EVENT_PROCESA_OPEN_COMMAND
+					aload_0;
+					bspush -7;
+					putfield_b 1;		// byte internal/CommonSD.EVENT_PROCESA_SCP03T
+					aload_0;
+					bspush 17;
+					putfield_s 2;		// short internal/CommonSD.GLOBAL_PIN_IDENTIFIER
+					return;
+		}
+
+		.method public processToolkit(B)V 8 {
+			.stack 2;
+			.locals 1;
+
+				L0:	sconst_0;
+					sstore_2;
+					sload_1;
+					bspush -4;
+					if_scmpne L2;
+				L1:	aload_0;
+					invokevirtual 26;		// entryPointRemoto()S
+					sstore_2;
+					sload_2;
+					invokestatic 30;		// javacard/framework/ISOException.throwIt(S)V
+					goto L4;
+				L2:	sload_1;
+					bspush -7;
+					if_scmpne L4;
+				L3:	invokestatic 32;		// mmar/nativojc/InternalNativoJavaCard.procesaSCP03T()S
+					sstore_2;
+					sload_2;
+					invokestatic 30;		// javacard/framework/ISOException.throwIt(S)V
+				L4:	return;
+		}
+
+		.method public getServiceInterface(Lorg/globalplatform/GPRegistryEntry;S[BSS)Ljavacard/framework/Shareable; 9 {
+			.stack 2;
+			.locals 0;
+
+			.descriptor	Lorg/globalplatform/GPRegistryEntry;	2.4;
+			.descriptor	Ljavacard/framework/Shareable;	0.2;
+
+				L0:	sload_2;
+					sspush -256;
+					sand;
+					sspush -256;
+					if_scmpeq L2;
+				L1:	sload_2;
+					sspush -256;
+					sand;
+					ifne L4;
+				L2:	sload_2;
+					bspush 8;
+					sshl;
+					sstore_2;
+					sload_2;
+					sspush -256;
+					sand;
+					bspush -126;
+					if_scmpne L4;
+				L3:	sinc 2 17;
+				L4:	sload_2;
+					bspush 8;
+					sushr;
+					s2b;
+					bspush -127;
+					if_scmpne L6;
+				L5:	aload_0;
+					areturn;
+				L6:	sload_2;
+					sspush -32239;
+					if_scmpne L8;
+				L7:	aload_0;
+					areturn;
+				L8:	aconst_null;
+					areturn;
+		}
+
+		.method public abstract entryPointRemoto()S 10 {
+		}
+
+	}
+
+	.class public ISDx 1 extends CommonSD {
+
+		.shareable;
+
+		.fields {
+			protected 1.9 reg 0;		// Lsim/toolkit/ToolkitRegistry;
+			 2.7 CASD 1;		// Lorg/globalplatform/Authority;
+			 2.5 GS 2;		// Lorg/globalplatform/GlobalService;
+			 byte[] pin 3;		// [B
+			 byte ISDtype 4;		// B
+			 byte tryLimit 5;		// B
+			static final byte STORE_DATA = -30;		// B
+			static final byte INITIALIZE = 80;		// B
+			static final byte EXTERNAL = -126;		// B
+			static final byte[] ISDR_AID = {-96,0,0,5,89,16,16,-1,-1,-1,-1,-119,0,0,1,0};		// [B
+			static final byte[] ECASD_AID = {-96,0,0,5,89,16,16,-1,-1,-1,-1,-119,0,0,2,0};		// [B
+			static final byte[] ISDP_ELF = {-96,0,0,5,89,16,16,-1,-1,-1,-1,-119,0,0,13,0};		// [B
+			static final byte[] ISDP_EM = {-96,0,0,5,89,16,16,-1,-1,-1,-1,-119,0,0,14,0};		// [B
+			static final byte isdr = 1;		// B
+			static final byte ecasd = 2;		// B
+			static final byte isdp = 3;		// B
+			static final byte mnosd = 4;		// B
+			static final byte OFFSET_ISDR = 2;		// B
+			static final byte OFFSET_ECASD = 4;		// B
+			static final byte OFFSET_ISDP = 8;		// B
+			static final byte OFFSET_MNOSD = 10;		// B
+			static final byte OK = 90;		// B
+			static final byte KO = -91;		// B
+		}
+
+		.publicMethodTable 5 {
+			equals(Ljava/lang/Object;)Z;
+			register()V;
+			register([BSB)V;
+			selectingApplet()Z;
+			deselect()V;
+			getShareableInterfaceObject(Ljavacard/framework/AID;B)Ljavacard/framework/Shareable;;
+			select()Z;
+			process(Ljavacard/framework/APDU;)V;
+			processToolkit(B)V;
+			getServiceInterface(Lorg/globalplatform/GPRegistryEntry;S[BSS)Ljavacard/framework/Shareable;;
+			entryPointRemoto()S;
+			processData([BSS[BS)S;
+			deselect(Z)V;
+			select(Z)Z;
+		}
+
+		.packageMethodTable 0 {
+			procesaStoreDataCommand([B)S;
+		}
+
+		.implementedInterfaceInfoTable { 
+			.interface 0.2 { 		// javacard/framework/Shareable
+			}
+
+			.interface 2.8 { 		// org/globalplatform/Personalization
+				11;		// processData([BSS[BS)S
+			}
+
+			.interface 0.17 { 		// javacard/framework/MultiSelectable
+				13;		// select(Z)Z
+				12;		// deselect(Z)V
+			}
+
+		}
+
+		.method  <init>(B)V {
+			.stack 5;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 70;		// internal/CommonSD.<init>()V
+					aload_0;
+					aconst_null;
+					putfield_a 3;		// reference internal/ISDx.CASD
+					aload_0;
+					aconst_null;
+					putfield_a 4;		// reference internal/ISDx.GS
+					aload_0;
+					sconst_3;
+					putfield_b 5;		// byte internal/ISDx.tryLimit
+					aload_0;
+					sconst_3;
+					newarray 11;
+					dup;
+					sconst_0;
+					bspush 18;
+					bastore;
+					dup;
+					sconst_1;
+					bspush 52;
+					bastore;
+					dup;
+					sconst_2;
+					bspush 95;
+					bastore;
+					putfield_a 6;		// reference internal/ISDx.pin
+					aload_0;
+					sload_1;
+					putfield_b 7;		// byte internal/ISDx.ISDtype
+					return;
+		}
+
+		.method public static install([BSB)V 0 {
+			.stack 5;
+			.locals 6;
+
+				L0:	aconst_null;
+					astore_3;
+					aconst_null;
+					astore 4;
+					aconst_null;
+					astore 5;
+					aconst_null;
+					astore 6;
+					invokestatic 71;		// mmar/nativojc/InternalNativoJavaCard.sdToBeInstalled()B
+					sstore 7;
+					sload 7;
+					sconst_2;
+					if_scmpne L2;
+				L1:	new 72;		// internal/ISDR
+					dup;
+					invokespecial 73;		// internal/ISDR.<init>()V
+					astore_3;
+					goto L9;
+				L2:	sload 7;
+					sconst_4;
+					if_scmpne L4;
+				L3:	new 74;		// internal/ECASD
+					dup;
+					invokespecial 75;		// internal/ECASD.<init>()V
+					astore 5;
+					goto L9;
+				L4:	sload 7;
+					bspush 8;
+					if_scmpne L6;
+				L5:	new 18;		// internal/ISDP
+					dup;
+					invokespecial 19;		// internal/ISDP.<init>()V
+					astore 4;
+					goto L9;
+				L6:	sload 7;
+					bspush 10;
+					if_scmpne L8;
+				L7:	new 20;		// internal/MNOSD
+					dup;
+					invokespecial 21;		// internal/MNOSD.<init>()V
+					astore 6;
+					sconst_3;
+					aconst_null;
+					sconst_0;
+					sconst_0;
+					sconst_0;
+					invokestatic 22;		// mmar/nativojc/InternalNativoJavaCard.CVM_Aux(S[BSBB)B
+					pop;
+					bspush -6;
+					aload 6;
+					getfield_a 8;		// reference internal/ISDx.pin
+					sconst_0;
+					sconst_3;
+					sconst_2;
+					invokestatic 22;		// mmar/nativojc/InternalNativoJavaCard.CVM_Aux(S[BSBB)B
+					pop;
+					goto L9;
+				L8:	return;
+				L9:	aload_3;
+					ifnull L13;
+				L10:	invokestatic 24;		// mmar/nativojc/InternalNativoJavaCard.CompruebaParametrosToolkit()Z
+					sconst_1;
+					if_scmpne L12;
+				L11:	aload_3;
+					invokestatic 25;		// sim/toolkit/ToolkitRegistry.getEntry()Lsim/toolkit/ToolkitRegistry;
+					putfield_a 9;		// reference internal/ISDx.reg
+					aload_3;
+					getfield_a 9;		// reference internal/ISDx.reg
+					sconst_1;
+					invokevirtual 27;		// setEvent(B)V
+					aload_3;
+					getfield_a 9;		// reference internal/ISDx.reg
+					sconst_2;
+					invokevirtual 27;		// setEvent(B)V
+					aload_3;
+					getfield_a 9;		// reference internal/ISDx.reg
+					sconst_3;
+					invokevirtual 27;		// setEvent(B)V
+					aload_3;
+					getfield_a 9;		// reference internal/ISDx.reg
+					bspush 24;
+					invokevirtual 27;		// setEvent(B)V
+					sconst_1;
+					invokestatic 28;		// mmar/nativo/InternalNativo.inicializaAplicacionRemota(B)V
+				L12:	aload_3;
+					aload_0;
+					sload_1;
+					sconst_1;
+					sadd;
+					bspush 16;
+					invokevirtual 29;		// register([BSB)V
+					goto_w L24;
+				L13:	aload 4;
+					ifnull L15;
+				L14:	aload 4;
+					invokestatic 25;		// sim/toolkit/ToolkitRegistry.getEntry()Lsim/toolkit/ToolkitRegistry;
+					putfield_a 9;		// reference internal/ISDx.reg
+					aload 4;
+					getfield_a 9;		// reference internal/ISDx.reg
+					sconst_1;
+					invokevirtual 27;		// setEvent(B)V
+					aload 4;
+					getfield_a 9;		// reference internal/ISDx.reg
+					sconst_2;
+					invokevirtual 27;		// setEvent(B)V
+					aload 4;
+					getfield_a 9;		// reference internal/ISDx.reg
+					sconst_3;
+					invokevirtual 27;		// setEvent(B)V
+					aload 4;
+					getfield_a 9;		// reference internal/ISDx.reg
+					bspush 24;
+					invokevirtual 27;		// setEvent(B)V
+					sconst_1;
+					invokestatic 28;		// mmar/nativo/InternalNativo.inicializaAplicacionRemota(B)V
+					aload 4;
+					aload_0;
+					sload_1;
+					sconst_1;
+					sadd;
+					bspush 16;
+					invokevirtual 29;		// register([BSB)V
+					goto_w L24;
+				L15:	aload 5;
+					ifnull L19;
+				L16:	invokestatic 24;		// mmar/nativojc/InternalNativoJavaCard.CompruebaParametrosToolkit()Z
+					sconst_1;
+					if_scmpne L18;
+				L17:	aload 5;
+					invokestatic 25;		// sim/toolkit/ToolkitRegistry.getEntry()Lsim/toolkit/ToolkitRegistry;
+					putfield_a 10;		// reference internal/ISDx.reg
+					aload 5;
+					getfield_a 10;		// reference internal/ISDx.reg
+					sconst_1;
+					invokevirtual 27;		// setEvent(B)V
+					aload 5;
+					getfield_a 10;		// reference internal/ISDx.reg
+					sconst_2;
+					invokevirtual 27;		// setEvent(B)V
+					aload 5;
+					getfield_a 10;		// reference internal/ISDx.reg
+					sconst_3;
+					invokevirtual 27;		// setEvent(B)V
+					aload 5;
+					getfield_a 10;		// reference internal/ISDx.reg
+					bspush 24;
+					invokevirtual 27;		// setEvent(B)V
+					sconst_1;
+					invokestatic 28;		// mmar/nativo/InternalNativo.inicializaAplicacionRemota(B)V
+				L18:	aload 5;
+					aload_0;
+					sload_1;
+					sconst_1;
+					sadd;
+					bspush 16;
+					invokevirtual 31;		// register([BSB)V
+					goto L24;
+				L19:	aload 6;
+					ifnull L23;
+				L20:	invokestatic 24;		// mmar/nativojc/InternalNativoJavaCard.CompruebaParametrosToolkit()Z
+					sconst_1;
+					if_scmpne L22;
+				L21:	aload 6;
+					invokestatic 25;		// sim/toolkit/ToolkitRegistry.getEntry()Lsim/toolkit/ToolkitRegistry;
+					putfield_a 11;		// reference internal/ISDx.reg
+					aload 6;
+					getfield_a 11;		// reference internal/ISDx.reg
+					sconst_1;
+					invokevirtual 27;		// setEvent(B)V
+					aload 6;
+					getfield_a 11;		// reference internal/ISDx.reg
+					sconst_2;
+					invokevirtual 27;		// setEvent(B)V
+					aload 6;
+					getfield_a 11;		// reference internal/ISDx.reg
+					sconst_3;
+					invokevirtual 27;		// setEvent(B)V
+					aload 6;
+					getfield_a 11;		// reference internal/ISDx.reg
+					bspush 24;
+					invokevirtual 27;		// setEvent(B)V
+					sconst_1;
+					invokestatic 28;		// mmar/nativo/InternalNativo.inicializaAplicacionRemota(B)V
+				L22:	aload 6;
+					aload_0;
+					sload_1;
+					sconst_1;
+					sadd;
+					aload_0;
+					sload_1;
+					baload;
+					invokevirtual 33;		// register([BSB)V
+					goto L24;
+				L23:	sspush 6400;
+					invokestatic 30;		// javacard/framework/ISOException.throwIt(S)V
+				L24:	invokestatic 34;		// uicc/toolkit/ToolkitRegistrySystem.getEntry()Luicc/toolkit/ToolkitRegistry;
+					astore 8;
+					aload 8;
+					bspush 121;
+					invokeinterface 2 35 0;		// uicc/toolkit/ToolkitRegistry
+					sconst_1;
+					invokestatic 36;		// mmar/nativojc/InternalNativoJavaCard.setCardState(B)S
+					pop;
+					return;
+		}
+
+		.method public entryPointRemoto()S 10 {
+			.stack 3;
+			.locals 2;
+
+				L0:	sconst_0;
+					sstore_1;
+					invokestatic 37;		// javacard/framework/APDU.getCurrentAPDUBuffer()[B
+					astore_2;
+					invokestatic 38;		// mmar/nativojc/InternalNativoJavaCard.procesaProtocolo80_81()S
+					dup;
+					sstore_1;
+					ifeq L2;
+				L1:	sload_1;
+					sreturn;
+				L2:	getfield_b_this 7;		// byte internal/ISDx.ISDtype
+					sconst_3;
+					if_scmpne L6;
+				L3:	aload_2;
+					sconst_1;
+					baload;
+					slookupswitch L5 2 -126 L4 80 L4;
+				L4:	aload_2;
+					invokestatic 39;		// mmar/nativojc/InternalNativoJavaCard.processSecurityGP22([B)S
+					sstore_1;
+				L5:	aconst_null;
+					sload_1;
+					invokestatic 40;		// mmar/nativojc/InternalNativoJavaCard.procesaComando([BS)S
+					sstore_1;
+					goto L7;
+				L6:	aconst_null;
+					sconst_0;
+					invokestatic 40;		// mmar/nativojc/InternalNativoJavaCard.procesaComando([BS)S
+					sstore_1;
+				L7:	aload_2;
+					sconst_1;
+					baload;
+					bspush -30;
+					if_scmpne L16;
+				L8:	sload_1;
+					ifeq L16;
+				L9:	sload_1;
+					aload_2;
+					sconst_2;
+					invokestatic 41;		// javacard/framework/Util.getShort([BS)S
+					if_scmpne L12;
+				L10:	sload_1;
+					sconst_1;
+					if_scmpne L16;
+				L11:	sload_1;
+					aload_2;
+					sconst_2;
+					invokestatic 41;		// javacard/framework/Util.getShort([BS)S
+					if_scmpne L16;
+				L12:	aload_0;
+					aload_2;
+					invokevirtual 42;		// procesaStoreDataCommand([B)S
+					sstore_1;
+					sload_1;
+					ifne L14;
+				L13:	aload_2;
+					sconst_2;
+					invokestatic 41;		// javacard/framework/Util.getShort([BS)S
+					sreturn;
+				L14:	sload_1;
+					sspush -256;
+					sand;
+					ifne L16;
+				L15:	sload_1;
+					sspush 24832;
+					sor;
+					sreturn;
+				L16:	sload_1;
+					sreturn;
+		}
+
+		.method  procesaStoreDataCommand([B)S 128 {
+			.stack 6;
+			.locals 8;
+
+				L0:	sconst_0;
+					sstore_2;
+					sspush -28672;
+					sstore_3;
+					sconst_1;
+					sstore 4;
+					aload_1;
+					sconst_2;
+					baload;
+					sconst_1;
+					sand;
+					sconst_1;
+					if_scmpeq L2;
+				L1:	sconst_0;
+					sstore 4;
+				L2:	aload_1;
+					invokestatic 45;		// mmar/nativojc/InternalNativoJavaCard.appletProcessaStoreData([B)S
+					sstore 5;
+					sload 5;
+					iflt_w L26;
+				L3:	sload 5;
+					invokestatic 46;		// mmar/nativojc/InternalNativoJavaCard.getObjetoApplet(S)Ljavacard/framework/Applet;
+					astore 6;
+					aload_1;
+					sconst_4;
+					baload;
+					sspush 255;
+					sand;
+					sconst_5;
+					sadd;
+					sstore 7;
+					aload 6;
+					instanceof 0 47;		// T_CLASSORINTERFACE org/globalplatform/Personalization
+					ifeq_w L21;
+				L4:	sload 5;
+					sconst_2;
+					if_scmpeq L16;
+				L5:	sload 5;
+					sconst_4;
+					if_scmpeq L16;
+				L6:	sload 5;
+					bspush 8;
+					if_scmpeq L16;
+				L7:	sload 5;
+					bspush 10;
+					if_scmpeq L16;
+				L8:	bspush 6;
+					invokestatic 48;		// mmar/nativojc/InternalNativoJavaCard.getJCREObjects(B)[B
+					astore 8;
+					aload_1;
+					sconst_0;
+					aload 8;
+					sconst_0;
+					aload 8;
+					arraylength;
+					invokestatic 49;		// javacard/framework/Util.arrayCopyNonAtomic([BS[BSS)S
+					pop;
+					aload_1;
+					sconst_0;
+					aload_1;
+					arraylength;
+					sconst_0;
+					invokestatic 50;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
+					pop;
+				L9:	aload 6;
+					checkcast 0 47;		// T_CLASSORINTERFACE org/globalplatform/Personalization
+					aload 8;
+					sconst_0;
+					sload 7;
+					aload_1;
+					sconst_5;
+					invokeinterface 6 47 0;		// org/globalplatform/Personalization
+					sstore_2;
+				L10:	goto L13;
+				L11:	astore 9;
+					aload 9;
+					invokevirtual 51;		// getReason()S
+					invokestatic 30;		// javacard/framework/ISOException.throwIt(S)V
+					goto L13;
+				L12:	astore 9;
+					sspush 28416;
+					invokestatic 30;		// javacard/framework/ISOException.throwIt(S)V
+				L13:	sload_2;
+					aload_1;
+					arraylength;
+					sconst_5;
+					ssub;
+					if_scmple L15;
+				L14:	sspush 28416;
+					invokestatic 30;		// javacard/framework/ISOException.throwIt(S)V
+				L15:	goto L17;
+				L16:	aload 6;
+					checkcast 0 47;		// T_CLASSORINTERFACE org/globalplatform/Personalization
+					aload_1;
+					sconst_0;
+					sload 7;
+					aload_1;
+					sconst_5;
+					invokeinterface 6 47 0;		// org/globalplatform/Personalization
+					sstore_2;
+				L17:	sload_2;
+					ifeq L20;
+				L18:	sload 4;
+					ifne L20;
+				L19:	sspush 27270;
+					invokestatic 30;		// javacard/framework/ISOException.throwIt(S)V
+				L20:	aload_1;
+					sconst_2;
+					sspush -28672;
+					invokestatic 52;		// javacard/framework/Util.setShort([BSS)S
+					pop;
+					aload_1;
+					sconst_0;
+					sload_2;
+					invokestatic 53;		// mmar/nativojc/InternalNativoJavaCard.wrap([BSS)S
+					sstore_2;
+					goto L24;
+				L21:	aload 6;
+					instanceof 0 54;		// T_CLASSORINTERFACE org/globalplatform/Application
+					ifeq L23;
+				L22:	aload 6;
+					checkcast 0 54;		// T_CLASSORINTERFACE org/globalplatform/Application
+					aload_1;
+					sconst_0;
+					sload 7;
+					invokeinterface 4 54 0;		// org/globalplatform/Application
+					aload_1;
+					sconst_2;
+					sspush -28672;
+					invokestatic 52;		// javacard/framework/Util.setShort([BSS)S
+					pop;
+					aload_1;
+					sconst_0;
+					sconst_0;
+					invokestatic 53;		// mmar/nativojc/InternalNativoJavaCard.wrap([BSS)S
+					sstore_2;
+					goto L24;
+				L23:	sspush 27013;
+					sstore_3;
+				L24:	sload_2;
+					sconst_m1;
+					if_scmpne L26;
+				L25:	aload_1;
+					sconst_2;
+					invokestatic 41;		// javacard/framework/Util.getShort([BS)S
+					sstore_2;
+					sload_2;
+					invokestatic 30;		// javacard/framework/ISOException.throwIt(S)V
+				L26:	sload_2;
+					sreturn;
+			.exceptionTable {
+				// start_block end_block handler_block catch_type_index
+				L9 L10 L11 43;
+				L9 L10 L12 44;
+			}
+		}
+
+		.method public processData([BSS[BS)S 11 {
+			.stack 7;
+			.locals 2;
+
+				L0:	getfield_b_this 7;		// byte internal/ISDx.ISDtype
+					sconst_2;
+					if_scmpeq_w L16;
+				L1:	aload_1;
+					sload_2;
+					sconst_2;
+					sadd;
+					s2b;
+					baload;
+					bspush 8;
+					sand;
+					bspush 8;
+					if_scmpne_w L16;
+				L2:	aload_1;
+					sload_2;
+					sconst_5;
+					sadd;
+					invokestatic 41;		// javacard/framework/Util.getShort([BS)S
+					sspush 14849;
+					if_scmpeq L5;
+				L3:	aload_1;
+					sload_2;
+					sconst_5;
+					sadd;
+					invokestatic 41;		// javacard/framework/Util.getShort([BS)S
+					sspush 14850;
+					if_scmpeq L5;
+				L4:	aload_1;
+					sload_2;
+					sconst_5;
+					sadd;
+					invokestatic 41;		// javacard/framework/Util.getShort([BS)S
+					sspush 166;
+					if_scmpne L16;
+				L5:	aload_0;
+					aconst_null;
+					sspush -32000;
+					invokestatic 55;		// org/globalplatform/GPSystem.getService(Ljavacard/framework/AID;S)Lorg/globalplatform/GlobalService;
+					putfield_a 4;		// reference internal/ISDx.GS
+				L6:	goto L8;
+				L7:	astore 7;
+					sspush 25600;
+					invokestatic 30;		// javacard/framework/ISOException.throwIt(S)V
+				L8:	getfield_a_this 4;		// reference internal/ISDx.GS
+					ifnonnull L10;
+				L9:	sspush 27013;
+					invokestatic 30;		// javacard/framework/ISOException.throwIt(S)V
+				L10:	aload_0;
+					getfield_a_this 4;		// reference internal/ISDx.GS
+					invokestatic 56;		// javacard/framework/JCSystem.getAID()Ljavacard/framework/AID;
+					invokestatic 57;		// org/globalplatform/GPSystem.getRegistryEntry(Ljavacard/framework/AID;)Lorg/globalplatform/GPRegistryEntry;
+					sspush -32000;
+					aconst_null;
+					sconst_0;
+					sconst_0;
+					invokeinterface 6 58 0;		// org/globalplatform/GlobalService
+					checkcast 0 59;		// T_CLASSORINTERFACE org/globalplatform/Authority
+					putfield_a 3;		// reference internal/ISDx.CASD
+				L11:	goto L13;
+				L12:	astore 7;
+					sspush 25600;
+					invokestatic 30;		// javacard/framework/ISOException.throwIt(S)V
+				L13:	getfield_a_this 3;		// reference internal/ISDx.CASD
+					ifnonnull L15;
+				L14:	sspush 27264;
+					invokestatic 30;		// javacard/framework/ISOException.throwIt(S)V
+				L15:	aload_1;
+					getfield_a_this 3;		// reference internal/ISDx.CASD
+					invokestatic 60;		// mmar/nativojc/InternalNativoJavaCard.procesaStoreData([BLjava/lang/Object;)S
+					sstore 6;
+					goto L17;
+				L16:	aload_1;
+					aconst_null;
+					invokestatic 60;		// mmar/nativojc/InternalNativoJavaCard.procesaStoreData([BLjava/lang/Object;)S
+					sstore 6;
+				L17:	aload_1;
+					sconst_0;
+					aload 4;
+					sconst_0;
+					aload_1;
+					arraylength;
+					invokestatic 49;		// javacard/framework/Util.arrayCopyNonAtomic([BS[BSS)S
+					pop;
+					sload 6;
+					s2i;
+					iipush 65280;
+					iand;
+					i2s;
+					ifeq L19;
+				L18:	sload 6;
+					s2i;
+					iipush 65280;
+					iand;
+					i2s;
+					sspush -28672;
+					if_scmpne L20;
+				L19:	sload 6;
+					sspush 255;
+					sand;
+					sreturn;
+				L20:	sload 6;
+					invokestatic 30;		// javacard/framework/ISOException.throwIt(S)V
+					sconst_0;
+					sreturn;
+			.exceptionTable {
+				// start_block end_block handler_block catch_type_index
+				L5 L6 L7 44;
+				L10 L11 L12 44;
+			}
+		}
+
+		.method public process(Ljavacard/framework/APDU;)V 7 {
+			.stack 4;
+			.locals 4;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	aload_1;
+					invokevirtual 61;		// getBuffer()[B
+					astore_2;
+					aload_2;
+					sconst_1;
+					baload;
+					sstore_3;
+					sconst_0;
+					sstore 4;
+					aload_2;
+					invokestatic 62;		// mmar/nativojc/InternalNativoJavaCard.procesaCabeceraComando([B)S
+					sstore 4;
+					sload 4;
+					ifeq L2;
+				L1:	sload 4;
+					invokestatic 30;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	aload_0;
+					invokevirtual 63;		// selectingApplet()Z
+					ifeq L6;
+				L3:	aload_2;
+					invokestatic 64;		// mmar/nativojc/InternalNativoJavaCard.procesaSelectISD([B)S
+					sstore 4;
+					sload 4;
+					ifne L5;
+				L4:	aload_2;
+					sconst_2;
+					invokestatic 41;		// javacard/framework/Util.getShort([BS)S
+					invokestatic 30;		// javacard/framework/ISOException.throwIt(S)V
+				L5:	aload_1;
+					invokevirtual 65;		// setOutgoing()S
+					pop;
+					aload_1;
+					sload 4;
+					sconst_5;
+					ssub;
+					invokevirtual 66;		// setOutgoingLength(S)V
+					aload_1;
+					sconst_5;
+					sload 4;
+					sconst_5;
+					ssub;
+					invokevirtual 67;		// sendBytes(SS)V
+					return;
+				L6:	aload_2;
+					sconst_0;
+					invokestatic 40;		// mmar/nativojc/InternalNativoJavaCard.procesaComando([BS)S
+					sstore 4;
+					sload_3;
+					bspush -30;
+					if_scmpne L9;
+				L7:	sload 4;
+					ifeq L9;
+				L8:	aload_0;
+					aload_2;
+					invokevirtual 42;		// procesaStoreDataCommand([B)S
+					sstore 4;
+				L9:	aload_2;
+					sconst_2;
+					invokestatic 41;		// javacard/framework/Util.getShort([BS)S
+					sstore 5;
+					sload 4;
+					ifeq L14;
+				L10:	aload_1;
+					invokevirtual 65;		// setOutgoing()S
+					pop;
+					aload_1;
+					sload 4;
+					invokevirtual 66;		// setOutgoingLength(S)V
+					aload_1;
+					aload_2;
+					sconst_5;
+					sload 4;
+					invokevirtual 68;		// sendBytesLong([BSS)V
+					sload 5;
+					sspush 25360;
+					if_scmpne L12;
+				L11:	sload 5;
+					invokestatic 30;		// javacard/framework/ISOException.throwIt(S)V
+				L12:	sload 5;
+					sspush 25600;
+					if_scmpne L15;
+				L13:	sload 5;
+					invokestatic 30;		// javacard/framework/ISOException.throwIt(S)V
+					goto L15;
+				L14:	sload 5;
+					invokestatic 30;		// javacard/framework/ISOException.throwIt(S)V
+				L15:	return;
+		}
+
+		.method public getShareableInterfaceObject(Ljavacard/framework/AID;B)Ljavacard/framework/Shareable; 5 {
+			.stack 2;
+			.locals 0;
+
+			.descriptor	Ljavacard/framework/AID;	0.6;
+			.descriptor	Ljavacard/framework/Shareable;	0.2;
+
+				L0:	sload_2;
+					bspush -128;
+					if_scmpne L2;
+				L1:	aload_0;
+					areturn;
+				L2:	aconst_null;
+					areturn;
+		}
+
+		.method public deselect(Z)V 12 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public select(Z)Z 13 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_1;
+					sreturn;
+		}
+
+	}
+
+	.class public ISDP 2 extends ISDx {
+
+		.shareable;
+
+		.fields {
+			private byte[] ProfileMetaData 0;		// [B
+			private byte[] Nickname 1;		// [B
+			private byte CINumber 2;		// B
+		}
+
+		.publicMethodTable 14 {
+			equals(Ljava/lang/Object;)Z;
+			register()V;
+			register([BSB)V;
+			selectingApplet()Z;
+			deselect()V;
+			getShareableInterfaceObject(Ljavacard/framework/AID;B)Ljavacard/framework/Shareable;;
+			select()Z;
+			process(Ljavacard/framework/APDU;)V;
+			processToolkit(B)V;
+			getServiceInterface(Lorg/globalplatform/GPRegistryEntry;S[BSS)Ljavacard/framework/Shareable;;
+			entryPointRemoto()S;
+			processData([BSS[BS)S;
+			deselect(Z)V;
+			select(Z)Z;
+		}
+
+		.packageMethodTable 1 {
+			procesaStoreDataCommand([B)S;
+		}
+
+		.method public <init>()V 0 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					sconst_3;
+					invokespecial 69;		// internal/ISDx.<init>(B)V
+					aload_0;
+					aconst_null;
+					putfield_a 12;		// reference internal/ISDP.ProfileMetaData
+					aload_0;
+					aconst_null;
+					putfield_a 13;		// reference internal/ISDP.Nickname
+					aload_0;
+					sconst_0;
+					putfield_b 14;		// byte internal/ISDP.CINumber
+					return;
+		}
+
+	}
+
+	.class public ISDR 3 extends ISDx {
+
+		.shareable;
+
+		.fields {
+			private byte[] SM_DP_Address 0;		// [B
+			private byte[] NotificationsList 1;		// [B
+		}
+
+		.publicMethodTable 12 {
+			equals(Ljava/lang/Object;)Z;
+			register()V;
+			register([BSB)V;
+			selectingApplet()Z;
+			deselect()V;
+			getShareableInterfaceObject(Ljavacard/framework/AID;B)Ljavacard/framework/Shareable;;
+			select()Z;
+			process(Ljavacard/framework/APDU;)V;
+			processToolkit(B)V;
+			getServiceInterface(Lorg/globalplatform/GPRegistryEntry;S[BSS)Ljavacard/framework/Shareable;;
+			entryPointRemoto()S;
+			processData([BSS[BS)S;
+			deselect(Z)V;
+			select(Z)Z;
+		}
+
+		.packageMethodTable 1 {
+			procesaStoreDataCommand([B)S;
+		}
+
+		.method public <init>()V 0 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					sconst_1;
+					invokespecial 69;		// internal/ISDx.<init>(B)V
+					aload_0;
+					aconst_null;
+					putfield_a 15;		// reference internal/ISDR.SM_DP_Address
+					aload_0;
+					aconst_null;
+					putfield_a 16;		// reference internal/ISDR.NotificationsList
+					return;
+		}
+
+		.method public deselect(Z)V 12 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public select(Z)Z 13 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_1;
+					sreturn;
+		}
+
+	}
+
+	.class public ECASD 4 extends ISDx {
+
+		.shareable;
+
+		.fields {
+			 byte mode_CA 0;		// B
+		}
+
+		.publicMethodTable 9 {
+			equals(Ljava/lang/Object;)Z;
+			register()V;
+			register([BSB)V;
+			selectingApplet()Z;
+			deselect()V;
+			getShareableInterfaceObject(Ljavacard/framework/AID;B)Ljavacard/framework/Shareable;;
+			select()Z;
+			process(Ljavacard/framework/APDU;)V;
+			processToolkit(B)V;
+			getServiceInterface(Lorg/globalplatform/GPRegistryEntry;S[BSS)Ljavacard/framework/Shareable;;
+			entryPointRemoto()S;
+			processData([BSS[BS)S;
+			deselect(Z)V;
+			select(Z)Z;
+			init(B)V;
+			sign([BSS[BS)S;
+			update([BSS)V;
+			recoverKey([BSS[BS)S;
+		}
+
+		.packageMethodTable 1 {
+			procesaStoreDataCommand([B)S;
+		}
+
+		.implementedInterfaceInfoTable { 
+			.interface 0.2 { 		// javacard/framework/Shareable
+			}
+
+			.interface 2.5 { 		// org/globalplatform/GlobalService
+				9;		// getServiceInterface(Lorg/globalplatform/GPRegistryEntry;S[BSS)Ljavacard/framework/Shareable;
+			}
+
+			.interface 2.7 { 		// org/globalplatform/Authority
+				14;		// init(B)V
+				15;		// sign([BSS[BS)S
+				16;		// update([BSS)V
+				17;		// recoverKey([BSS[BS)S
+			}
+
+		}
+
+		.method public <init>()V 0 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					sconst_2;
+					invokespecial 69;		// internal/ISDx.<init>(B)V
+					aload_0;
+					sconst_0;
+					putfield_b 17;		// byte internal/ECASD.mode_CA
+					return;
+		}
+
+		.method public static install([BSB)V 1 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public init(B)V 14 {
+			.stack 2;
+			.locals 0;
+
+				L0:	sload_1;
+					sconst_1;
+					if_scmpeq L3;
+				L1:	sload_1;
+					sconst_2;
+					if_scmpeq L3;
+				L2:	sconst_4;
+					invokestatic 76;		// javacard/security/CryptoException.throwIt(S)V
+				L3:	aload_0;
+					sload_1;
+					putfield_b 17;		// byte internal/ECASD.mode_CA
+					return;
+		}
+
+		.method public sign([BSS[BS)S 15 {
+			.stack 7;
+			.locals 0;
+
+				L0:	getfield_b_this 17;		// byte internal/ECASD.mode_CA
+					sconst_1;
+					if_scmpeq L2;
+				L1:	sconst_4;
+					invokestatic 76;		// javacard/security/CryptoException.throwIt(S)V
+				L2:	aload_1;
+					sload_2;
+					sload_3;
+					aload 4;
+					sload 5;
+					sconst_1;
+					aload_0;
+					invokestatic 77;		// mmar/nativojc/InternalNativoJavaCard.signRecoveryAuthority([BSS[BSBLjava/lang/Object;)S
+					sreturn;
+		}
+
+		.method public update([BSS)V 16 {
+			.stack 7;
+			.locals 0;
+
+				L0:	aload_1;
+					sload_2;
+					sload_3;
+					aconst_null;
+					sconst_0;
+					sconst_0;
+					aload_0;
+					invokestatic 77;		// mmar/nativojc/InternalNativoJavaCard.signRecoveryAuthority([BSS[BSBLjava/lang/Object;)S
+					pop;
+					return;
+		}
+
+		.method public recoverKey([BSS[BS)S 17 {
+			.stack 7;
+			.locals 0;
+
+				L0:	getfield_b_this 17;		// byte internal/ECASD.mode_CA
+					sconst_2;
+					if_scmpeq L2;
+				L1:	sconst_4;
+					invokestatic 76;		// javacard/security/CryptoException.throwIt(S)V
+				L2:	aload_1;
+					sload_2;
+					sload_3;
+					aload 4;
+					sload 5;
+					sconst_2;
+					aload_0;
+					invokestatic 77;		// mmar/nativojc/InternalNativoJavaCard.signRecoveryAuthority([BSS[BSBLjava/lang/Object;)S
+					sreturn;
+		}
+
+		.method public getServiceInterface(Lorg/globalplatform/GPRegistryEntry;S[BSS)Ljavacard/framework/Shareable; 9 {
+			.stack 2;
+			.locals 0;
+
+			.descriptor	Lorg/globalplatform/GPRegistryEntry;	2.4;
+			.descriptor	Ljavacard/framework/Shareable;	0.2;
+
+				L0:	sload_2;
+					sspush -256;
+					sand;
+					sspush -256;
+					if_scmpeq L2;
+				L1:	sload_2;
+					sspush -256;
+					sand;
+					ifne L4;
+				L2:	sload_2;
+					bspush 8;
+					sshl;
+					sstore_2;
+					sload_2;
+					sspush -256;
+					sand;
+					bspush -126;
+					if_scmpne L4;
+				L3:	sinc 2 17;
+				L4:	sload_2;
+					bspush 8;
+					sushr;
+					s2b;
+					bspush -125;
+					if_scmpne L6;
+				L5:	aload_0;
+					areturn;
+				L6:	aconst_null;
+					areturn;
+		}
+
+	}
+
+	.class public MNOSD 5 extends ISDx {
+
+		.shareable;
+
+		.publicMethodTable 8 {
+			equals(Ljava/lang/Object;)Z;
+			register()V;
+			register([BSB)V;
+			selectingApplet()Z;
+			deselect()V;
+			getShareableInterfaceObject(Ljavacard/framework/AID;B)Ljavacard/framework/Shareable;;
+			select()Z;
+			process(Ljavacard/framework/APDU;)V;
+			processToolkit(B)V;
+			getServiceInterface(Lorg/globalplatform/GPRegistryEntry;S[BSS)Ljavacard/framework/Shareable;;
+			entryPointRemoto()S;
+			processData([BSS[BS)S;
+			deselect(Z)V;
+			select(Z)Z;
+			processData([BSS)V;
+			processSecurity(Ljavacard/framework/APDU;)S;
+			processSecurity([BSSS)S;
+			wrap([BSS)S;
+			unwrap([BSS)S;
+			decryptData([BSS)S;
+			encryptData([BSS)S;
+			resetSecurity()V;
+			getSecurityLevel()B;
+			setSecurityLevel(B)V;
+			isActive()Z;
+			isSubmitted()Z;
+			isVerified()Z;
+			isBlocked()Z;
+			getTriesRemaining()B;
+			update([BSBB)Z;
+			resetState()Z;
+			blockState()Z;
+			resetAndUnblockState()Z;
+			setTryLimit(B)Z;
+			verify([BSBB)S;
+			requestHTTPAdministrationSession([BSS)V;
+		}
+
+		.packageMethodTable 1 {
+			procesaStoreDataCommand([B)S;
+		}
+
+		.implementedInterfaceInfoTable { 
+			.interface 0.2 { 		// javacard/framework/Shareable
+			}
+
+			.interface 2.2 { 		// org/globalplatform/SecureChannel
+				15;		// processSecurity(Ljavacard/framework/APDU;)S
+				17;		// wrap([BSS)S
+				18;		// unwrap([BSS)S
+				19;		// decryptData([BSS)S
+				20;		// encryptData([BSS)S
+				21;		// resetSecurity()V
+				22;		// getSecurityLevel()B
+			}
+
+			.interface 2.6 { 		// org/globalplatform/SecureChannelx
+				15;		// processSecurity(Ljavacard/framework/APDU;)S
+				17;		// wrap([BSS)S
+				18;		// unwrap([BSS)S
+				19;		// decryptData([BSS)S
+				20;		// encryptData([BSS)S
+				21;		// resetSecurity()V
+				22;		// getSecurityLevel()B
+				23;		// setSecurityLevel(B)V
+			}
+
+			.interface 2.11 { 		// org/globalplatform/SecureChannelx2
+				15;		// processSecurity(Ljavacard/framework/APDU;)S
+				17;		// wrap([BSS)S
+				18;		// unwrap([BSS)S
+				19;		// decryptData([BSS)S
+				20;		// encryptData([BSS)S
+				21;		// resetSecurity()V
+				22;		// getSecurityLevel()B
+				16;		// processSecurity([BSSS)S
+			}
+
+			.interface 2.1 { 		// org/globalplatform/CVM
+				24;		// isActive()Z
+				25;		// isSubmitted()Z
+				26;		// isVerified()Z
+				27;		// isBlocked()Z
+				28;		// getTriesRemaining()B
+				29;		// update([BSBB)Z
+				30;		// resetState()Z
+				31;		// blockState()Z
+				32;		// resetAndUnblockState()Z
+				33;		// setTryLimit(B)Z
+				34;		// verify([BSBB)S
+			}
+
+			.interface 2.9 { 		// org/globalplatform/HTTPAdministration
+				35;		// requestHTTPAdministrationSession([BSS)V
+			}
+
+		}
+
+		.method public <init>()V 0 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					sconst_4;
+					invokespecial 69;		// internal/ISDx.<init>(B)V
+					return;
+		}
+
+		.method public static install([BSB)V 1 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public getServiceInterface(Lorg/globalplatform/GPRegistryEntry;S[BSS)Ljavacard/framework/Shareable; 9 {
+			.stack 2;
+			.locals 0;
+
+			.descriptor	Lorg/globalplatform/GPRegistryEntry;	2.4;
+			.descriptor	Ljavacard/framework/Shareable;	0.2;
+
+				L0:	sload_2;
+					sspush -256;
+					sand;
+					sspush -256;
+					if_scmpeq L2;
+				L1:	sload_2;
+					sspush -256;
+					sand;
+					ifne L4;
+				L2:	sload_2;
+					bspush 8;
+					sshl;
+					sstore_2;
+					sload_2;
+					sspush -256;
+					sand;
+					bspush -126;
+					if_scmpne L4;
+				L3:	sinc 2 17;
+				L4:	sload_2;
+					bspush 8;
+					sushr;
+					s2b;
+					bspush -127;
+					if_scmpne L6;
+				L5:	aload_0;
+					areturn;
+				L6:	sload_2;
+					sspush -32239;
+					if_scmpne L8;
+				L7:	aload_0;
+					areturn;
+				L8:	sload_2;
+					bspush 8;
+					sushr;
+					s2b;
+					bspush -124;
+					if_scmpne L10;
+				L9:	aload_0;
+					areturn;
+				L10:	aconst_null;
+					areturn;
+		}
+
+		.method public processToolkit(B)V 8 {
+			.stack 5;
+			.locals 1;
+
+				L0:	sload_1;
+					bspush -4;
+					if_scmpne L2;
+				L1:	aload_0;
+					invokevirtual 78;		// entryPointRemoto()S
+					sstore_2;
+					sload_2;
+					invokestatic 30;		// javacard/framework/ISOException.throwIt(S)V
+					goto L4;
+				L2:	sload_1;
+					bspush 7;
+					if_scmpne L4;
+				L3:	aconst_null;
+					sconst_0;
+					sconst_0;
+					sconst_0;
+					sconst_0;
+					invokestatic 79;		// mmar/nativojc/InternalNativoJavaCard.requestHTTPsConnection([BSSSS)S
+					pop;
+				L4:	return;
+		}
+
+		.method public processData([BSS)V 14 {
+			.stack 2;
+			.locals 1;
+
+				L0:	aload_1;
+					aconst_null;
+					invokestatic 60;		// mmar/nativojc/InternalNativoJavaCard.procesaStoreData([BLjava/lang/Object;)S
+					sstore 4;
+					sload 4;
+					sspush -28672;
+					if_scmpeq L2;
+				L1:	sload 4;
+					invokestatic 30;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	return;
+		}
+
+		.method public processSecurity(Ljavacard/framework/APDU;)S 15 {
+			.stack 2;
+			.locals 2;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	sspush 27013;
+					sstore_2;
+					aload_1;
+					invokevirtual 61;		// getBuffer()[B
+					astore_3;
+					aload_3;
+					invokestatic 39;		// mmar/nativojc/InternalNativoJavaCard.processSecurityGP22([B)S
+					sstore_2;
+					sload_2;
+					sconst_m1;
+					if_scmpne L2;
+				L1:	aload_3;
+					sconst_2;
+					invokestatic 41;		// javacard/framework/Util.getShort([BS)S
+					sstore_2;
+					sload_2;
+					invokestatic 30;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	sload_2;
+					sreturn;
+		}
+
+		.method public processSecurity([BSSS)S 16 {
+			.stack 5;
+			.locals 4;
+
+				L0:	sspush 27013;
+					sstore 5;
+					aload_1;
+					invokestatic 80;		// mmar/nativo/InternalNativo.handleT_a_short([B)S
+					sstore 6;
+					sload 6;
+					sload_2;
+					sxor;
+					sload_3;
+					sxor;
+					sload 4;
+					sxor;
+					sstore 7;
+					aload_1;
+					sload_2;
+					sload_3;
+					sload 4;
+					sload 7;
+					invokestatic 81;		// mmar/nativojc/InternalNativoJavaCard.processSecurityX2GP([BSSSS)S
+					sstore 5;
+					sload 5;
+					sconst_m1;
+					if_scmpne L2;
+				L1:	sconst_2;
+					sstore 8;
+					sload 8;
+					sload_2;
+					sadd;
+					sstore 8;
+					aload_1;
+					sload 8;
+					invokestatic 41;		// javacard/framework/Util.getShort([BS)S
+					sstore 5;
+					sload 5;
+					invokestatic 30;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	sload 5;
+					sreturn;
+		}
+
+		.method public wrap([BSS)S 17 {
+			.stack 3;
+			.locals 1;
+
+				L0:	aload_1;
+					sload_2;
+					sload_3;
+					invokestatic 53;		// mmar/nativojc/InternalNativoJavaCard.wrap([BSS)S
+					sstore 4;
+					sload 4;
+					sconst_m1;
+					if_scmpne L2;
+				L1:	aload_1;
+					sload_2;
+					sconst_2;
+					sadd;
+					invokestatic 41;		// javacard/framework/Util.getShort([BS)S
+					sstore 4;
+					sload 4;
+					invokestatic 30;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	sinc 4 -2;
+					sload 4;
+					sreturn;
+		}
+
+		.method public unwrap([BSS)S 18 {
+			.stack 3;
+			.locals 1;
+
+				L0:	aload_1;
+					sload_2;
+					sload_3;
+					invokestatic 82;		// mmar/nativojc/InternalNativoJavaCard.unwrap([BSS)S
+					sstore 4;
+					sload 4;
+					sconst_m1;
+					if_scmpne L2;
+				L1:	aload_1;
+					sload_2;
+					sconst_2;
+					sadd;
+					invokestatic 41;		// javacard/framework/Util.getShort([BS)S
+					sstore 4;
+					sload 4;
+					invokestatic 30;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	sload 4;
+					sreturn;
+		}
+
+		.method public decryptData([BSS)S 19 {
+			.stack 3;
+			.locals 1;
+
+				L0:	aload_1;
+					sload_2;
+					sload_3;
+					invokestatic 83;		// mmar/nativojc/InternalNativoJavaCard.decryptData([BSS)S
+					sstore 4;
+					sload 4;
+					sconst_m1;
+					if_scmpne L2;
+				L1:	aload_1;
+					sconst_2;
+					invokestatic 41;		// javacard/framework/Util.getShort([BS)S
+					sstore 4;
+					sload 4;
+					invokestatic 30;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	sload 4;
+					sreturn;
+		}
+
+		.method public encryptData([BSS)S 20 {
+			.stack 3;
+			.locals 1;
+
+				L0:	aload_1;
+					sload_2;
+					sload_3;
+					invokestatic 84;		// mmar/nativojc/InternalNativoJavaCard.encryptData([BSS)S
+					sstore 4;
+					sload 4;
+					sconst_m1;
+					if_scmpne L2;
+				L1:	aload_1;
+					sconst_2;
+					invokestatic 41;		// javacard/framework/Util.getShort([BS)S
+					sstore 4;
+					sload 4;
+					invokestatic 30;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	sload 4;
+					sreturn;
+		}
+
+		.method public resetSecurity()V 21 {
+			.stack 0;
+			.locals 0;
+
+				L0:	invokestatic 85;		// mmar/nativojc/InternalNativoJavaCard.resetSecurity()V
+					return;
+		}
+
+		.method public getSecurityLevel()B 22 {
+			.stack 1;
+			.locals 0;
+
+				L0:	invokestatic 86;		// mmar/nativojc/InternalNativoJavaCard.getSecurityLevel()B
+					sreturn;
+		}
+
+		.method public setSecurityLevel(B)V 23 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sload_1;
+					invokestatic 87;		// mmar/nativojc/InternalNativoJavaCard.setSecurityLevel(B)S
+					ifne L2;
+				L1:	sspush 27013;
+					invokestatic 30;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	return;
+		}
+
+		.method public isActive()Z 24 {
+			.stack 5;
+			.locals 0;
+
+				L0:	sconst_m1;
+					aconst_null;
+					sconst_0;
+					sconst_0;
+					sconst_0;
+					invokestatic 22;		// mmar/nativojc/InternalNativoJavaCard.CVM_Aux(S[BSBB)B
+					bspush 90;
+					if_scmpne L2;
+				L1:	sconst_1;
+					goto L3;
+				L2:	sconst_0;
+				L3:	sreturn;
+		}
+
+		.method public isSubmitted()Z 25 {
+			.stack 5;
+			.locals 0;
+
+				L0:	bspush -2;
+					aconst_null;
+					sconst_0;
+					sconst_0;
+					sconst_0;
+					invokestatic 22;		// mmar/nativojc/InternalNativoJavaCard.CVM_Aux(S[BSBB)B
+					bspush 90;
+					if_scmpne L2;
+				L1:	sconst_1;
+					goto L3;
+				L2:	sconst_0;
+				L3:	sreturn;
+		}
+
+		.method public isVerified()Z 26 {
+			.stack 5;
+			.locals 0;
+
+				L0:	bspush -3;
+					aconst_null;
+					sconst_0;
+					sconst_0;
+					sconst_0;
+					invokestatic 22;		// mmar/nativojc/InternalNativoJavaCard.CVM_Aux(S[BSBB)B
+					bspush 90;
+					if_scmpne L2;
+				L1:	sconst_1;
+					goto L3;
+				L2:	sconst_0;
+				L3:	sreturn;
+		}
+
+		.method public isBlocked()Z 27 {
+			.stack 5;
+			.locals 0;
+
+				L0:	bspush -4;
+					aconst_null;
+					sconst_0;
+					sconst_0;
+					sconst_0;
+					invokestatic 22;		// mmar/nativojc/InternalNativoJavaCard.CVM_Aux(S[BSBB)B
+					bspush 90;
+					if_scmpne L2;
+				L1:	sconst_1;
+					goto L3;
+				L2:	sconst_0;
+				L3:	sreturn;
+		}
+
+		.method public getTriesRemaining()B 28 {
+			.stack 5;
+			.locals 0;
+
+				L0:	bspush -5;
+					aconst_null;
+					sconst_0;
+					sconst_0;
+					sconst_0;
+					invokestatic 22;		// mmar/nativojc/InternalNativoJavaCard.CVM_Aux(S[BSBB)B
+					sreturn;
+		}
+
+		.method public update([BSBB)Z 29 {
+			.stack 5;
+			.locals 0;
+
+				L0:	bspush -6;
+					aload_1;
+					sload_2;
+					sload_3;
+					sload 4;
+					invokestatic 22;		// mmar/nativojc/InternalNativoJavaCard.CVM_Aux(S[BSBB)B
+					bspush 90;
+					if_scmpne L2;
+				L1:	sconst_1;
+					goto L3;
+				L2:	sconst_0;
+				L3:	sreturn;
+		}
+
+		.method public resetState()Z 30 {
+			.stack 5;
+			.locals 0;
+
+				L0:	bspush -7;
+					aconst_null;
+					sconst_0;
+					sconst_0;
+					sconst_0;
+					invokestatic 22;		// mmar/nativojc/InternalNativoJavaCard.CVM_Aux(S[BSBB)B
+					bspush 90;
+					if_scmpne L2;
+				L1:	sconst_1;
+					goto L3;
+				L2:	sconst_0;
+				L3:	sreturn;
+		}
+
+		.method public blockState()Z 31 {
+			.stack 5;
+			.locals 0;
+
+				L0:	bspush -8;
+					aconst_null;
+					sconst_0;
+					sconst_0;
+					sconst_0;
+					invokestatic 22;		// mmar/nativojc/InternalNativoJavaCard.CVM_Aux(S[BSBB)B
+					bspush 90;
+					if_scmpne L2;
+				L1:	sconst_1;
+					goto L3;
+				L2:	sconst_0;
+				L3:	sreturn;
+		}
+
+		.method public resetAndUnblockState()Z 32 {
+			.stack 5;
+			.locals 0;
+
+				L0:	bspush -9;
+					aconst_null;
+					sconst_0;
+					sconst_0;
+					sconst_0;
+					invokestatic 22;		// mmar/nativojc/InternalNativoJavaCard.CVM_Aux(S[BSBB)B
+					bspush 90;
+					if_scmpne L2;
+				L1:	sconst_1;
+					goto L3;
+				L2:	sconst_0;
+				L3:	sreturn;
+		}
+
+		.method public setTryLimit(B)Z 33 {
+			.stack 5;
+			.locals 0;
+
+				L0:	sload_1;
+					ifge L2;
+				L1:	sconst_0;
+					sreturn;
+				L2:	sload_1;
+					aconst_null;
+					sconst_0;
+					sconst_0;
+					sconst_0;
+					invokestatic 22;		// mmar/nativojc/InternalNativoJavaCard.CVM_Aux(S[BSBB)B
+					bspush 90;
+					if_scmpne L4;
+				L3:	sconst_1;
+					goto L5;
+				L4:	sconst_0;
+				L5:	sreturn;
+		}
+
+		.method public verify([BSBB)S 34 {
+			.stack 5;
+			.locals 0;
+
+				L0:	bspush -10;
+					aload_1;
+					sload_2;
+					sload_3;
+					sload 4;
+					invokestatic 22;		// mmar/nativojc/InternalNativoJavaCard.CVM_Aux(S[BSBB)B
+					bspush 90;
+					if_scmpne L2;
+				L1:	sconst_0;
+					sreturn;
+				L2:	sconst_m1;
+					sreturn;
+		}
+
+		.method public requestHTTPAdministrationSession([BSS)V 35 {
+			.stack 5;
+			.locals 7;
+
+				L0:	invokestatic 88;		// mmar/nativojc/InternalNativoJavaCard.getPreviousContext()S
+					sstore 4;
+					invokestatic 89;		// mmar/nativojc/InternalNativoJavaCard.getCurrentFrameContext()S
+					sstore 5;
+					sspush 768;
+					invokestatic 90;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					sload 4;
+					invokestatic 91;		// mmar/nativojc/InternalNativoJavaCard.findAppletByContext(S)S
+					sstore 6;
+					sload 6;
+					invokestatic 46;		// mmar/nativojc/InternalNativoJavaCard.getObjetoApplet(S)Ljavacard/framework/Applet;
+					astore 7;
+					aload_1;
+					sload_2;
+					sload_3;
+					invokestatic 92;		// mmar/nativojc/InternalNativoJavaCard.verificaArray([BSS)V
+					aload_1;
+					sload_2;
+					sload_3;
+					sload 6;
+					sconst_0;
+					invokestatic 79;		// mmar/nativojc/InternalNativoJavaCard.requestHTTPsConnection([BSSSS)S
+					sstore 8;
+					sload 8;
+					sspush 27013;
+					if_scmpeq L2;
+				L1:	sload 8;
+					sspush 27264;
+					if_scmpne L3;
+				L2:	sload 8;
+					invokestatic 30;		// javacard/framework/ISOException.throwIt(S)V
+				L3:	aload 7;
+					aconst_null;
+					bspush -123;
+					invokevirtual 93;		// getShareableInterfaceObject(Ljavacard/framework/AID;B)Ljavacard/framework/Shareable;
+					checkcast 0 94;		// T_CLASSORINTERFACE org/globalplatform/HTTPReportListener
+					astore 9;
+					aload 9;
+					invokestatic 95;		// mmar/nativojc/InternalNativoJavaCard.estableceHTTPReportListener(Ljava/lang/Object;)V
+				L4:	goto L6;
+				L5:	astore 10;
+				L6:	sload 5;
+					invokestatic 90;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					return;
+			.exceptionTable {
+				// start_block end_block handler_block catch_type_index
+				L3 L4 L5 44;
+			}
+		}
+
+		.method public deselect(Z)V 12 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public select(Z)Z 13 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_1;
+					sreturn;
+		}
+
+	}
+
+}

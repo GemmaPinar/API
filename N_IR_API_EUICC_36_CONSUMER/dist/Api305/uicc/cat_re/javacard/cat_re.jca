@@ -1,0 +1,5330 @@
+// converted by version  [v3.0.2]
+// on Tue Jun 02 08:37:31 CEST 2026
+
+.package uicc/cat_re {
+	.aid 0x4D:0x2E:0x4D:0x41:0x52:0x0:0x1:0x1;
+	.version 1.0;
+
+	.imports {
+		0xA0:0x0:0x0:0x0:0x62:0x0:0x1 1.0;		//java/lang
+		0xA0:0x0:0x0:0x0:0x62:0x1:0x1 1.6;		//javacard/framework
+		0xA0:0x0:0x0:0x0:0x9:0x0:0x5:0xFF:0xFF:0xFF:0xFF:0x89:0x11:0x0:0x0:0x0 1.2;		//uicc/access
+		0xA0:0x0:0x0:0x0:0x9:0x0:0x5:0xFF:0xFF:0xFF:0xFF:0x89:0x11:0x2:0x0:0x0 1.0;		//uicc/access/bertlvfile
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x0:0x3 1.0;		//mmar/nativojc
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x0:0x2 1.0;		//mmar/nativo
+		0xA0:0x0:0x0:0x0:0x9:0x0:0x5:0xFF:0xFF:0xFF:0xFF:0x89:0x12:0x0:0x0:0x0 1.12;		//uicc/toolkit
+		0xA0:0x0:0x0:0x0:0x9:0x0:0x5:0xFF:0xFF:0xFF:0xFF:0x89:0x15:0x0:0x0:0x0 1.0;		//uicc/connection
+		0xA0:0x0:0x0:0x0:0x87:0x10:0x5:0xFF:0xFF:0xFF:0xFF:0x89:0x13:0x30:0x0:0x0 2.0;		//uicc/usim/geolocation
+		0xA0:0x0:0x0:0x0:0x87:0x10:0x5:0xFF:0xFF:0xFF:0xFF:0x89:0x13:0x20:0x0:0x0 1.9;		//uicc/usim/toolkit
+		0xA0:0x0:0x0:0x0:0x9:0x0:0x3:0xFF:0xFF:0xFF:0xFF:0x89:0x10:0x71:0x0:0x2 2.6;		//sim/toolkit
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x1:0x2 1.3;		//uicc/utilremoto
+		0xA0:0x0:0x0:0x0:0x87:0x10:0x5:0xFF:0xFF:0xFF:0xFF:0x89:0x13:0x40:0x0:0x0 1.0;		//uicc/usim/suci
+		0xA0:0x0:0x0:0x1:0x51:0x7 1.0;		//org/globalplatform/upgrade
+		0xA0:0x0:0x0:0x0:0x9:0x0:0x3:0xFF:0xFF:0xFF:0xFF:0x89:0x10:0x71:0x0:0x1 2.2;		//sim/access
+		0xA0:0x0:0x0:0x0:0x9:0x0:0x5:0xFF:0xFF:0xFF:0xFF:0x89:0x11:0x1:0x0:0x0 1.0;		//uicc/access/fileadministration
+	}
+
+	.constantPool {
+		// 0
+		instanceFieldRef byte[] FileView_Class/AID_AccessDomain;
+		// 1
+		instanceFieldRef byte[] FileView_Class/fileContext;
+		// 2
+		instanceFieldRef short FileView_Class/context;
+		// 3
+		instanceFieldRef short ClassViewHandler/idHandler;
+		// 4
+		instanceFieldRef byte[] ClassViewHandler/idHandler2;
+		// 5
+		instanceFieldRef short ClassToolkitRegistry/context;
+		// 6
+		instanceFieldRef byte[] FileSystem/AID_AccessDomain;
+		// 7
+		staticMethodRef 4.0.26([BS[BSSB)S;		// mmar/nativojc/InternalNativoJavaCard.arrayCopy([BS[BSSB)S
+		// 8
+		staticMethodRef 5.0.3(B[B)V;		// mmar/nativo/InternalNativo.setDefaultPath(B[B)V
+		// 9
+		staticMethodRef 4.0.81(Ljava/lang/Object;BB)S;		// mmar/nativojc/InternalNativoJavaCard.setAsJCREEntryPoint(Ljava/lang/Object;BB)S
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 10
+		staticMethodRef 4.0.15(S)V;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+		// 11
+		virtualMethodRef FileView_Class/getFileContextArray()[B;
+		// 12
+		staticMethodRef 5.0.208([B[BII[BSS)I;		// mmar/nativo/InternalNativo.FV_retrieveData([B[BII[BSS)I
+		// 13
+		staticMethodRef FileView_Class/lanza(S)V;
+		// 14
+		staticMethodRef 5.0.209([B[BB[ISS)I;		// mmar/nativo/InternalNativo.FV_getTAGList([B[BB[ISS)I
+		// 15
+		staticMethodRef 5.0.210([B[BIBI[BSS)I;		// mmar/nativo/InternalNativo.FV_setData([B[BIBI[BSS)I
+		// 16
+		staticMethodRef 5.0.211([B[BI)S;		// mmar/nativo/InternalNativo.FV_deleteData([B[BI)S
+		// 17
+		staticMethodRef 5.0.8([B[BS[BSS)S;		// mmar/nativo/InternalNativo.FV_select1([B[BS[BSS)S
+		// 18
+		staticMethodRef 5.0.9([B[BS)S;		// mmar/nativo/InternalNativo.FV_select2([B[BS)S
+		// 19
+		staticMethodRef 5.0.10([B[BB)S;		// mmar/nativo/InternalNativo.FV_select3([B[BB)S
+		// 20
+		staticMethodRef 5.0.11([B[B[BSS)S;		// mmar/nativo/InternalNativo.FV_status([B[B[BSS)S
+		// 21
+		staticMethodRef 5.0.12([B[BS[BSS)S;		// mmar/nativo/InternalNativo.FV_readBinary([B[BS[BSS)S
+		// 22
+		staticMethodRef 5.0.13([B[BS[BSS)S;		// mmar/nativo/InternalNativo.FV_updateBinary([B[BS[BSS)S
+		// 23
+		staticMethodRef 5.0.14([B[BSBS[BSS)S;		// mmar/nativo/InternalNativo.FV_readRecord([B[BSBS[BSS)S
+		// 24
+		staticMethodRef 5.0.15([B[BSBS[BSS)S;		// mmar/nativo/InternalNativo.FV_updateRecord([B[BSBS[BSS)S
+		// 25
+		staticMethodRef 5.0.16([B[BBSS[BSS[SSS)S;		// mmar/nativo/InternalNativo.FV_searchRecord([B[BBSS[BSS[SSS)S
+		// 26
+		staticMethodRef 5.0.17([B[B[BSS[BS)S;		// mmar/nativo/InternalNativo.FV_increase([B[B[BSS[BS)S
+		// 27
+		staticMethodRef 5.0.18([B[B)S;		// mmar/nativo/InternalNativo.FV_deactivateFile([B[B)S
+		// 28
+		staticMethodRef 5.0.19([B[B)S;		// mmar/nativo/InternalNativo.FV_activateFile([B[B)S
+		// 29
+		staticMethodRef 4.0.25(B)Ljava/lang/Object;;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 30
+		.classRef 0.7;		// java/lang/NullPointerException
+		// 31
+		.classRef 0.5;		// java/lang/ArrayIndexOutOfBoundsException
+		// 32
+		staticMethodRef 2.2.1(S)V;		// uicc/access/UICCException.throwIt(S)V
+		// 33
+		staticMethodRef 1.8.13(SB)[B;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
+		// 34
+		staticMethodRef 5.0.82(S)S;		// mmar/nativo/InternalNativo.getCapacity(S)S
+		// 35
+		staticMethodRef Dispatcher/lanzaExcepcion3G(S)S;
+		// 36
+		staticMethodRef 5.0.60(S)S;		// mmar/nativo/InternalNativo.getLength(S)S
+		// 37
+		staticMethodRef 4.0.117(Ljava/lang/Object;)V;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 38
+		staticMethodRef 5.0.52(S[BSS)S;		// mmar/nativo/InternalNativo.copy(S[BSS)S
+		// 39
+		staticMethodRef 5.0.59(SBB)S;		// mmar/nativo/InternalNativo.findTLV(SBB)S
+		// 40
+		staticMethodRef 5.0.63(S)S;		// mmar/nativo/InternalNativo.getValueLength(S)S
+		// 41
+		staticMethodRef 5.0.61(SS)S;		// mmar/nativo/InternalNativo.getValueByte(SS)S
+		// 42
+		staticMethodRef 5.0.62(SSB)S;		// mmar/nativo/InternalNativo.getValueShort(SSB)S
+		// 43
+		staticMethodRef 5.0.53(SS[BSS)S;		// mmar/nativo/InternalNativo.copyValue(SS[BSS)S
+		// 44
+		staticMethodRef 5.0.54(SS[BSS)S;		// mmar/nativo/InternalNativo.compareValue(SS[BSS)S
+		// 45
+		staticMethodRef 5.0.58(SB[BS)S;		// mmar/nativo/InternalNativo.findAndCopyValue1(SB[BS)S
+		// 46
+		staticMethodRef 5.0.57(SBBS[BSS)S;		// mmar/nativo/InternalNativo.findAndCopyValue2(SBBS[BSS)S
+		// 47
+		staticMethodRef 5.0.55(SB[BS)S;		// mmar/nativo/InternalNativo.findAndCompareValue1(SB[BS)S
+		// 48
+		staticMethodRef 5.0.56(SBBS[BSS)S;		// mmar/nativo/InternalNativo.findAndCompareValue2(SBBS[BSS)S
+		// 49
+		staticMethodRef ClassViewHandler/<init>()V;
+		// 50
+		staticMethodRef 5.0.84(S)S;		// mmar/nativo/InternalNativo.getTag(S)S
+		// 51
+		staticMethodRef 5.0.85(S)S;		// mmar/nativo/InternalNativo.getSize(S)S
+		// 52
+		staticMethodRef 5.0.172()S;		// mmar/nativo/InternalNativo.bipLink_open()S
+		// 53
+		staticMethodRef Dispatcher/lanzaExcepcionCATTP(S)S;
+		// 54
+		staticMethodRef 5.0.171()S;		// mmar/nativo/InternalNativo.bipLink_close()S
+		// 55
+		staticMethodRef 5.0.170([BSS)S;		// mmar/nativo/InternalNativo.bipLink_send([BSS)S
+		// 56
+		staticMethodRef 5.0.168([BSS)S;		// mmar/nativo/InternalNativo.catTpAPI_updateConnectionParameters([BSS)S
+		// 57
+		staticMethodRef 5.0.169()B;		// mmar/nativo/InternalNativo.catTpAPI_isConnected()B
+		// 58
+		staticMethodRef 5.0.166()Ljava/lang/Object;;		// mmar/nativo/InternalNativo.CatTpObserverObject()Ljava/lang/Object;
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 59
+		.classRef 7.0;		// uicc/connection/Observable
+		// 60
+		staticMethodRef ClassEvent/<init>()V;
+		// 61
+		staticMethodRef 5.0.158()I;		// mmar/nativo/InternalNativo.catTpAPI_getReceivedDataLength()I
+		// 62
+		staticMethodRef 5.0.159(I[BSS)S;		// mmar/nativo/InternalNativo.catTpAPI_copyReceivedData(I[BSS)S
+		// 63
+		staticMethodRef 1.13.1(S)V;		// javacard/framework/SystemException.throwIt(S)V
+		// 64
+		staticMethodRef 5.0.86([B)S;		// mmar/nativo/InternalNativo.handleT_a_short([B)S
+		// 65
+		staticMethodRef 5.0.51(S)S;		// mmar/nativo/InternalNativo.clear(S)S
+		// 66
+		staticMethodRef 5.0.41(S[BSS)S;		// mmar/nativo/InternalNativo.appendArray(S[BSS)S
+		// 67
+		staticMethodRef 5.0.43(SBB[BSS)S;		// mmar/nativo/InternalNativo.appendTLV2(SBB[BSS)S
+		// 68
+		staticMethodRef 5.0.44(SBB)S;		// mmar/nativo/InternalNativo.appendTLV3(SBB)S
+		// 69
+		staticMethodRef 5.0.45(SBBB)S;		// mmar/nativo/InternalNativo.appendTLV4(SBBB)S
+		// 70
+		staticMethodRef 5.0.46(SB[BSS)S;		// mmar/nativo/InternalNativo.appendTLV5(SB[BSS)S
+		// 71
+		staticMethodRef 5.0.42(SBBBB)S;		// mmar/nativo/InternalNativo.appendTLV1(SBBBB)S
+		// 72
+		staticMethodRef 5.0.47(SBS)S;		// mmar/nativo/InternalNativo.appendTLV6(SBS)S
+		// 73
+		staticMethodRef 5.0.48(SBBS)S;		// mmar/nativo/InternalNativo.appendTLV7(SBBS)S
+		// 74
+		staticMethodRef 5.0.49(SBSS)S;		// mmar/nativo/InternalNativo.appendTLV8(SBSS)S
+		// 75
+		staticMethodRef 5.0.50(SB[BSS[BSS)S;		// mmar/nativo/InternalNativo.appendTLV9(SB[BSS[BSS)S
+		// 76
+		staticMethodRef ClassBERTLVViewHandler/<init>()V;
+		// 77
+		staticMethodRef 5.0.65(S)S;		// mmar/nativo/InternalNativo.getItemIdentifier(S)S
+		// 78
+		staticMethodRef 5.0.80(S)S;		// mmar/nativo/InternalNativo.getChannelIdentifier(S)S
+		// 79
+		staticMethodRef 5.0.75(SBB)S;		// mmar/nativo/InternalNativo.getChannelStatus(SBB)S
+		// 80
+		staticMethodRef ClassEditHandler/<init>()V;
+		// 81
+		staticMethodRef 5.0.83(SB)V;		// mmar/nativo/InternalNativo.setTag(SB)V
+		// 82
+		staticMethodRef Dispatcher/lanzaExcepcionGEO(S)S;
+		// 83
+		staticFieldRef byte ClassGeoLocation/_horizontalAccuracy;
+		// 84
+		staticFieldRef byte ClassGeoLocation/_verticalCoordinate;
+		// 85
+		staticFieldRef byte ClassGeoLocation/_velocity;
+		// 86
+		staticFieldRef byte ClassGeoLocation/_acceptedGADShapes;
+		// 87
+		staticFieldRef byte[] ClassGeoLocation/_alphaIdentifier;
+		// 88
+		staticFieldRef short ClassGeoLocation/_iconIdentifier;
+		// 89
+		staticFieldRef byte ClassGeoLocation/_preferredNMEASentences;
+		// 90
+		staticFieldRef byte ClassGeoLocation/_preferredMaximumResponseTime;
+		// 91
+		staticMethodRef 5.0.213(BBBBB[BSB)S;		// mmar/nativo/InternalNativo.GEO_API_performGeoLocationRequest(BBBBB[BSB)S
+		// 92
+		staticMethodRef 5.0.212(BLjava/lang/Object;)Ljava/lang/Object;;		// mmar/nativo/InternalNativo.GEO_API_get_set_GeoLocationObject(BLjava/lang/Object;)Ljava/lang/Object;
+			.descriptor	Ljava/lang/Object;	0.0;
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 93
+		.classRef 8.2;		// uicc/usim/geolocation/GeoLocationInfo
+		// 94
+		.classRef ClassGeoLocationInfo;
+		// 95
+		staticMethodRef ClassGeoLocationInfo/<init>()V;
+		// 96
+		staticMethodRef 5.0.214()I;		// mmar/nativo/InternalNativo.GEO_API_getLatitude()I
+		// 97
+		staticMethodRef 5.0.215()I;		// mmar/nativo/InternalNativo.GEO_API_getLongitude()I
+		// 98
+		staticMethodRef 5.0.216()I;		// mmar/nativo/InternalNativo.GEO_API_getAltitude()I
+		// 99
+		staticMethodRef 5.0.217(B)I;		// mmar/nativo/InternalNativo.GEO_API_getVelocity(B)I
+		// 100
+		staticMethodRef 5.0.218([BSS)S;		// mmar/nativo/InternalNativo.GEO_API_getResponseBuffer([BSS)S
+		// 101
+		staticMethodRef 5.0.66(BBB)S;		// mmar/nativo/InternalNativo.init(BBB)S
+		// 102
+		staticMethodRef 5.0.77(SBB)S;		// mmar/nativo/InternalNativo.sendX(SBB)S
+		// 103
+		staticMethodRef 5.0.67(BB[BSS)S;		// mmar/nativo/InternalNativo.initDisplayText(BB[BSS)S
+		// 104
+		staticMethodRef 5.0.68(BB[BSS)S;		// mmar/nativo/InternalNativo.initGetInKey(BB[BSS)S
+		// 105
+		staticMethodRef 5.0.69(BB[BSSSS)S;		// mmar/nativo/InternalNativo.initGetInput(BB[BSSSS)S
+		// 106
+		staticMethodRef 5.0.78(B)S;		// mmar/nativo/InternalNativo.initCloseChannel(B)S
+		// 107
+		staticMethodRef 5.0.79()S;		// mmar/nativo/InternalNativo.initMoreTime()S
+		// 108
+		staticMethodRef 5.0.73()S;		// mmar/nativo/InternalNativo.getGeneralResult()S
+		// 109
+		staticMethodRef 5.0.72()S;		// mmar/nativo/InternalNativo.getAdditionalInformationLength()S
+		// 110
+		staticMethodRef 5.0.70([BSS)S;		// mmar/nativo/InternalNativo.copyAdditionalInformation([BSS)S
+		// 111
+		staticMethodRef 5.0.76()S;		// mmar/nativo/InternalNativo.getTextStringLength()S
+		// 112
+		staticMethodRef 5.0.74()S;		// mmar/nativo/InternalNativo.getTextStringCodingScheme()S
+		// 113
+		staticMethodRef 5.0.71([BS)S;		// mmar/nativo/InternalNativo.copyTextString([BS)S
+		// 114
+		staticMethodRef 5.0.81([BSS)S;		// mmar/nativo/InternalNativo.copyChannelData([BSS)S
+		// 115
+		staticMethodRef 4.0.22()S;		// mmar/nativojc/InternalNativoJavaCard.getCurrentFrameContext()S
+		// 116
+		staticMethodRef 5.0.92(SB)S;		// mmar/nativo/InternalNativo.setEvent(SB)S
+		// 117
+		staticMethodRef 5.0.93([SSSB)S;		// mmar/nativo/InternalNativo.setEventList([SSSB)S
+		// 118
+		staticMethodRef 5.0.94(SB)S;		// mmar/nativo/InternalNativo.clearEvent(SB)S
+		// 119
+		staticMethodRef 5.0.95(SB)S;		// mmar/nativo/InternalNativo.isEventSet(SB)S
+		// 120
+		staticMethodRef 5.0.96(B)S;		// mmar/nativo/InternalNativo.disableMenuEntry(B)S
+		// 121
+		staticMethodRef 5.0.97(B)S;		// mmar/nativo/InternalNativo.enableMenuEntry(B)S
+		// 122
+		staticMethodRef 5.0.98([BSSBZBS)S;		// mmar/nativo/InternalNativo.initMenuEntry([BSSBZBS)S
+		// 123
+		staticMethodRef 5.0.99(B[BSSBZBS)S;		// mmar/nativo/InternalNativo.changeMenuEntry(B[BSSBZBS)S
+		// 124
+		staticMethodRef 5.0.100()S;		// mmar/nativo/InternalNativo.allocateTimer()S
+		// 125
+		staticMethodRef 5.0.101(B)S;		// mmar/nativo/InternalNativo.releaseTimer(B)S
+		// 126
+		staticMethodRef 5.0.102(S)S;		// mmar/nativo/InternalNativo.requestPollInterval(S)S
+		// 127
+		staticMethodRef 5.0.103()S;		// mmar/nativo/InternalNativo.getPollInterval()S
+		// 128
+		staticMethodRef 5.0.109()S;		// mmar/nativo/InternalNativo.allocateServiceIdentifier()S
+		// 129
+		staticMethodRef 5.0.110(B)S;		// mmar/nativo/InternalNativo.releaseServiceIdentifier(B)S
+		// 130
+		staticMethodRef 5.0.104(S[BSS[BSB)S;		// mmar/nativo/InternalNativo.registerFileEvent(S[BSS[BSB)S
+		// 131
+		staticMethodRef 5.0.105(S[BSS[BSB)S;		// mmar/nativo/InternalNativo.deregisterFileEvent(S[BSS[BSB)S
+		// 132
+		staticMethodRef 5.0.106(SLjava/lang/Object;)S;		// mmar/nativo/InternalNativo.registerFileEventFileView(SLjava/lang/Object;)S
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 133
+		staticMethodRef 5.0.107(SLjava/lang/Object;)S;		// mmar/nativo/InternalNativo.deregisterFileEventFileView(SLjava/lang/Object;)S
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 134
+		staticMethodRef 5.0.108(B[BSS)S;		// mmar/nativo/InternalNativo.setMenuEntryTextAttribute(B[BSS)S
+		// 135
+		staticMethodRef 5.0.175(IIS[BSS)S;		// mmar/nativo/InternalNativo.catTpAPI_connect(IIS[BSS)S
+		// 136
+		staticMethodRef 5.0.174()S;		// mmar/nativo/InternalNativo.catTpAPI_disconnect()S
+		// 137
+		staticMethodRef 5.0.173()S;		// mmar/nativo/InternalNativo.catTpAPI_closeConnection()S
+		// 138
+		staticMethodRef 5.0.176([BSS)S;		// mmar/nativo/InternalNativo.catTpAPI_sendSDU([BSS)S
+		// 139
+		staticMethodRef 5.0.177()I;		// mmar/nativo/InternalNativo.catTpAPI_getInSDUSize()I
+		// 140
+		staticMethodRef 5.0.178()I;		// mmar/nativo/InternalNativo.catTpAPI_getOutSDUSize()I
+		// 141
+		staticMethodRef 5.0.179()S;		// mmar/nativo/InternalNativo.catTpAPI_isAlive()S
+		// 142
+		staticMethodRef 5.0.180()S;		// mmar/nativo/InternalNativo.catTpAPI_getReason()S
+		// 143
+		staticMethodRef ClassEnvelopeHandler/<init>()V;
+		// 144
+		staticMethodRef 5.0.87()S;		// mmar/nativo/InternalNativo.getTPUDLOffset()S
+		// 145
+		staticMethodRef 5.0.88(B)S;		// mmar/nativo/InternalNativo.getSecuredDataOffsetLength(B)S
+		// 146
+		staticMethodRef 5.0.89()S;		// mmar/nativo/InternalNativo.getUserDataLength()S
+		// 147
+		staticMethodRef 5.0.90()S;		// mmar/nativo/InternalNativo.getShortMessageOffset()S
+		// 148
+		staticMethodRef 5.0.91()S;		// mmar/nativo/InternalNativo.getShortMessageLength()S
+		// 149
+		staticMethodRef ClassBERTLVEditHandler/<init>()V;
+		// 150
+		staticFieldRef byte[] Dispatcher/variablesSistema;
+		// 151
+		staticMethodRef 5.0.40(BB)S;		// mmar/nativo/InternalNativo.generateRP(BB)S
+		// 152
+		staticMethodRef 5.0.39(BB)S;		// mmar/nativo/InternalNativo.postAsBERTLV(BB)S
+		// 153
+		.classRef 0.1;		// java/lang/Throwable
+		// 154
+		staticMethodRef 5.0.111()Ljavacard/framework/Applet;;		// mmar/nativo/InternalNativo.getToolkitInterface()Ljavacard/framework/Applet;
+			.descriptor	Ljavacard/framework/Applet;	1.3;
+
+		// 155
+		.classRef 10.1;		// sim/toolkit/ToolkitInterface
+		// 156
+		.classRef 1.7;		// javacard/framework/ISOException
+		// 157
+		.classRef 6.8;		// uicc/toolkit/ToolkitInterface
+		// 158
+		virtualMethodRef 1.7.1()S;		// getReason()S
+		// 159
+		staticMethodRef 5.0.116()Ljavacard/framework/Applet;;		// mmar/nativo/InternalNativo.getSecurityInterface()Ljavacard/framework/Applet;
+			.descriptor	Ljavacard/framework/Applet;	1.3;
+
+		// 160
+		staticMethodRef 5.0.117()[B;		// mmar/nativo/InternalNativo.getSecurityBuffer()[B
+		// 161
+		staticMethodRef 5.0.118()S;		// mmar/nativo/InternalNativo.getSecurityOffset()S
+		// 162
+		staticMethodRef 5.0.119()S;		// mmar/nativo/InternalNativo.getSecurityLength()S
+		// 163
+		.classRef 11.1;		// uicc/utilremoto/SecureRemoteInterface
+		// 164
+		staticMethodRef 5.0.125(B)B;		// mmar/nativo/InternalNativo.setResultRemoteInterface(B)B
+		// 165
+		.classRef 0.8;		// java/lang/ClassCastException
+		// 166
+		.classRef 7.7;		// uicc/connection/Observer
+		// 167
+		staticMethodRef 5.0.167()Ljava/lang/Object;;		// mmar/nativo/InternalNativo.CatTpEventObject()Ljava/lang/Object;
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 168
+		.classRef 7.2;		// uicc/connection/Event
+		// 169
+		.classRef 0.2;		// java/lang/Exception
+		// 170
+		.classRef 8.1;		// uicc/usim/geolocation/GeoLocationEventListener
+		// 171
+		staticMethodRef 5.0.122()[B;		// mmar/nativo/InternalNativo.getAppBuffer()[B
+		// 172
+		staticMethodRef 5.0.242()Ljava/lang/Object;;		// mmar/nativo/InternalNativo.getSUCIAppInterface()Ljava/lang/Object;
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 173
+		.classRef 12.0;		// uicc/usim/suci/SUCICalculator
+		// 174
+		staticMethodRef 5.0.237([BSS)S;		// mmar/nativo/InternalNativo.SUCI_API_getSUCI([BSS)S
+		// 175
+		staticMethodRef 4.0.186()Ljava/lang/Object;;		// mmar/nativojc/InternalNativoJavaCard.getELFHandler()Ljava/lang/Object;
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 176
+		.classRef 13.2;		// org/globalplatform/upgrade/OnUpgradeListener
+		// 177
+		staticMethodRef 4.0.187()B;		// mmar/nativojc/InternalNativoJavaCard.getELFState()B
+		// 178
+		staticMethodRef 4.0.188(Ljava/lang/Object;)V;		// mmar/nativojc/InternalNativoJavaCard.setELFElement(Ljava/lang/Object;)V
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 179
+		staticMethodRef 1.7.1(S)V;		// javacard/framework/ISOException.throwIt(S)V
+		// 180
+		staticMethodRef 4.0.185()Ljava/lang/Object;;		// mmar/nativojc/InternalNativoJavaCard.getELFElement()Ljava/lang/Object;
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 181
+		.classRef 13.0;		// org/globalplatform/upgrade/Element
+		// 182
+		staticMethodRef 1.14.1(S)V;		// javacard/framework/TransactionException.throwIt(S)V
+		// 183
+		.classRef 0.10;		// java/lang/SecurityException
+		// 184
+		staticMethodRef 10.7.0(S)V;		// sim/toolkit/ToolkitException.throwIt(S)V
+		// 185
+		staticMethodRef 1.12.1(S)V;		// javacard/framework/APDUException.throwIt(S)V
+		// 186
+		staticMethodRef 6.13.1(S)V;		// uicc/toolkit/ToolkitException.throwIt(S)V
+		// 187
+		staticMethodRef 7.10.1(S)V;		// uicc/connection/ConnectionException.throwIt(S)V
+		// 188
+		staticMethodRef 8.3.1(S)V;		// uicc/usim/geolocation/GeoLocationException.throwIt(S)V
+		// 189
+		staticMethodRef 12.1.1(S)V;		// uicc/usim/suci/SUCIException.throwIt(S)V
+		// 190
+		staticMethodRef 0.0.0()V;		// java/lang/Object.<init>()V
+		// 191
+		staticFieldRef byte[] FileSystem/fileContext;
+		// 192
+		staticMethodRef 1.16.3([BSSB)S;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
+		// 193
+		staticMethodRef 5.0.20([B[BS[BSS)S;		// mmar/nativo/InternalNativo.FS_select1([B[BS[BSS)S
+		// 194
+		staticMethodRef FileSystem/lanzaExcepcion(S)V;
+		// 195
+		staticMethodRef 5.0.21([B[BS)S;		// mmar/nativo/InternalNativo.FS_select2([B[BS)S
+		// 196
+		staticMethodRef 5.0.22([B[B[BSS)S;		// mmar/nativo/InternalNativo.FS_status([B[B[BSS)S
+		// 197
+		staticMethodRef 5.0.23([B[BS[BSS)S;		// mmar/nativo/InternalNativo.FS_readBinary([B[BS[BSS)S
+		// 198
+		staticMethodRef 5.0.24([B[BS[BSS)S;		// mmar/nativo/InternalNativo.FS_updateBinary([B[BS[BSS)S
+		// 199
+		staticMethodRef 5.0.25([B[BSBS[BSS)S;		// mmar/nativo/InternalNativo.FS_readRecord([B[BSBS[BSS)S
+		// 200
+		staticMethodRef 5.0.26([B[BSBS[BSS)S;		// mmar/nativo/InternalNativo.FS_updateRecord([B[BSBS[BSS)S
+		// 201
+		staticMethodRef 5.0.27([B[BB[BSS)S;		// mmar/nativo/InternalNativo.FS_seek([B[BB[BSS)S
+		// 202
+		staticMethodRef 5.0.28([B[B[BS[BS)S;		// mmar/nativo/InternalNativo.FS_increase([B[B[BS[BS)S
+		// 203
+		staticMethodRef 5.0.29([B[B)S;		// mmar/nativo/InternalNativo.FS_invalidate([B[B)S
+		// 204
+		staticMethodRef 5.0.30([B[B)S;		// mmar/nativo/InternalNativo.FS_rehabilitate([B[B)S
+		// 205
+		staticMethodRef 14.2.1(S)V;		// sim/access/SIMViewException.throwIt(S)V
+		// 206
+		staticMethodRef FileView_Class/<init>()V;
+		// 207
+		virtualMethodRef FileView_Class/getFileContextArray()[B;
+		// 208
+		staticMethodRef 5.0.5([B[BS)S;		// mmar/nativo/InternalNativo.FVA_deleteFile([B[BS)S
+		// 209
+		staticMethodRef AdminFileView_Class/lanza(S)V;
+		// 210
+		staticMethodRef 5.0.6([B[BLjava/lang/Object;)S;		// mmar/nativo/InternalNativo.FVA_createFile([B[BLjava/lang/Object;)S
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 211
+		staticMethodRef 5.0.7([B[BLjava/lang/Object;)S;		// mmar/nativo/InternalNativo.FVA_resizeFile([B[BLjava/lang/Object;)S
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 212
+		staticMethodRef 15.1.1(S)V;		// uicc/access/fileadministration/AdminException.throwIt(S)V
+	}
+
+	.class public FileView_Class 0 extends 0.0 {		// extends java/lang/Object
+
+		.shareable;
+
+		.fields {
+			 byte[] AID_AccessDomain 0;		// [B
+			 byte[] fileContext 1;		// [B
+			 short context 2;		// S
+		}
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+			retrieveData(II[BSS)I;
+			getTAGList(B[ISS)I;
+			setData(IBI[BSS)I;
+			deleteData(I)V;
+			select(S[BSS)S;
+			select(S)V;
+			select(B)V;
+			status([BSS)S;
+			readBinary(S[BSS)S;
+			updateBinary(S[BSS)V;
+			readRecord(SBS[BSS)S;
+			updateRecord(SBS[BSS)V;
+			searchRecord(BSS[BSS[SSS)S;
+			increase([BSS[BS)S;
+			deactivateFile()V;
+			activateFile()V;
+		}
+
+		.packageMethodTable 0 {
+			getFileContextArray()[B;
+		}
+
+		.implementedInterfaceInfoTable { 
+			.interface 1.2 { 		// javacard/framework/Shareable
+			}
+
+			.interface 2.0 { 		// uicc/access/FileView
+				5;		// select(S[BSS)S
+				6;		// select(S)V
+				7;		// select(B)V
+				8;		// status([BSS)S
+				9;		// readBinary(S[BSS)S
+				10;		// updateBinary(S[BSS)V
+				11;		// readRecord(SBS[BSS)S
+				12;		// updateRecord(SBS[BSS)V
+				13;		// searchRecord(BSS[BSS[SSS)S
+				14;		// increase([BSS[BS)S
+				15;		// deactivateFile()V
+				16;		// activateFile()V
+			}
+
+			.interface 3.0 { 		// uicc/access/bertlvfile/BERTLVFileView
+				5;		// select(S[BSS)S
+				6;		// select(S)V
+				7;		// select(B)V
+				8;		// status([BSS)S
+				9;		// readBinary(S[BSS)S
+				10;		// updateBinary(S[BSS)V
+				11;		// readRecord(SBS[BSS)S
+				12;		// updateRecord(SBS[BSS)V
+				13;		// searchRecord(BSS[BSS[SSS)S
+				14;		// increase([BSS[BS)S
+				15;		// deactivateFile()V
+				16;		// activateFile()V
+				1;		// retrieveData(II[BSS)I
+				2;		// getTAGList(B[ISS)I
+				3;		// setData(IBI[BSS)I
+				4;		// deleteData(I)V
+			}
+
+		}
+
+		.method public <init>()V 0 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 190;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public <init>(BB[B)V 1 {
+			.stack 6;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 190;		// java/lang/Object.<init>()V
+					aload_0;
+					sconst_5;
+					newarray 11;
+					putfield_a 0;		// reference uicc/cat_re/FileView_Class.AID_AccessDomain
+					sload_1;
+					stableswitch L4 0 2 L1 L2 L3;
+				L1:	aload_0;
+					bspush 16;
+					newarray 11;
+					putfield_a 1;		// reference uicc/cat_re/FileView_Class.fileContext
+					goto L5;
+				L2:	aload_0;
+					bspush 16;
+					sconst_1;
+					invokestatic 33;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
+					putfield_a 1;		// reference uicc/cat_re/FileView_Class.fileContext
+					goto L5;
+				L3:	aload_0;
+					bspush 16;
+					sconst_2;
+					invokestatic 33;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
+					putfield_a 1;		// reference uicc/cat_re/FileView_Class.fileContext
+					goto L5;
+				L4:	sconst_1;
+					invokestatic 63;		// javacard/framework/SystemException.throwIt(S)V
+				L5:	aload_0;
+					invokestatic 115;		// mmar/nativojc/InternalNativoJavaCard.getCurrentFrameContext()S
+					putfield_s 2;		// short uicc/cat_re/FileView_Class.context
+					getfield_a_this 0;		// reference uicc/cat_re/FileView_Class.AID_AccessDomain
+					sconst_0;
+					sload_2;
+					bastore;
+					aload_3;
+					sconst_0;
+					getfield_a_this 0;		// reference uicc/cat_re/FileView_Class.AID_AccessDomain
+					sconst_1;
+					sconst_4;
+					sconst_1;
+					invokestatic 7;		// mmar/nativojc/InternalNativoJavaCard.arrayCopy([BS[BSSB)S
+					pop;
+					sload_2;
+					getfield_a_this 1;		// reference uicc/cat_re/FileView_Class.fileContext
+					invokestatic 8;		// mmar/nativo/InternalNativo.setDefaultPath(B[B)V
+					getfield_a_this 0;		// reference uicc/cat_re/FileView_Class.AID_AccessDomain
+					sconst_0;
+					sconst_1;
+					invokestatic 9;		// mmar/nativojc/InternalNativoJavaCard.setAsJCREEntryPoint(Ljava/lang/Object;BB)S
+					pop;
+					sload_1;
+					sconst_2;
+					if_scmpeq L7;
+				L6:	getfield_a_this 1;		// reference uicc/cat_re/FileView_Class.fileContext
+					sconst_0;
+					sconst_1;
+					invokestatic 9;		// mmar/nativojc/InternalNativoJavaCard.setAsJCREEntryPoint(Ljava/lang/Object;BB)S
+					pop;
+					goto L8;
+				L7:	getfield_a_this 1;		// reference uicc/cat_re/FileView_Class.fileContext
+					sconst_0;
+					sconst_0;
+					invokestatic 9;		// mmar/nativojc/InternalNativoJavaCard.setAsJCREEntryPoint(Ljava/lang/Object;BB)S
+					pop;
+				L8:	return;
+		}
+
+		.method public retrieveData(II[BSS)I 1 {
+			.stack 9;
+			.locals 2;
+
+				L0:	getfield_s_this 2;		// short uicc/cat_re/FileView_Class.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					aload_0;
+					invokevirtual 11;		// getFileContextArray()[B
+					sconst_0;
+					baload;
+					s2i;
+					istore 8;
+					sspush 768;
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					getfield_a_this 0;		// reference uicc/cat_re/FileView_Class.AID_AccessDomain
+					getfield_a_this 1;		// reference uicc/cat_re/FileView_Class.fileContext
+					iload_1;
+					iload_3;
+					aload 5;
+					sload 6;
+					sload 7;
+					invokestatic 12;		// mmar/nativo/InternalNativo.FV_retrieveData([B[BII[BSS)I
+					istore 8;
+					iload 8;
+					iconst_0;
+					icmp;
+					ifge L2;
+				L1:	iload 8;
+					i2s;
+					invokestatic 13;		// uicc/cat_re/FileView_Class.lanza(S)V
+				L2:	iload 8;
+					ireturn;
+		}
+
+		.method public getTAGList(B[ISS)I 2 {
+			.stack 6;
+			.locals 2;
+
+				L0:	getfield_s_this 2;		// short uicc/cat_re/FileView_Class.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					aload_0;
+					invokevirtual 11;		// getFileContextArray()[B
+					sconst_0;
+					baload;
+					s2i;
+					istore 5;
+					sspush 768;
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					getfield_a_this 0;		// reference uicc/cat_re/FileView_Class.AID_AccessDomain
+					getfield_a_this 1;		// reference uicc/cat_re/FileView_Class.fileContext
+					sload_1;
+					aload_2;
+					sload_3;
+					sload 4;
+					invokestatic 14;		// mmar/nativo/InternalNativo.FV_getTAGList([B[BB[ISS)I
+					istore 5;
+					iload 5;
+					iconst_0;
+					icmp;
+					ifge L2;
+				L1:	iload 5;
+					i2s;
+					invokestatic 13;		// uicc/cat_re/FileView_Class.lanza(S)V
+				L2:	iload 5;
+					ireturn;
+		}
+
+		.method public setData(IBI[BSS)I 3 {
+			.stack 10;
+			.locals 2;
+
+				L0:	getfield_s_this 2;		// short uicc/cat_re/FileView_Class.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					aload_0;
+					invokevirtual 11;		// getFileContextArray()[B
+					sconst_0;
+					baload;
+					s2i;
+					istore 9;
+					sspush 768;
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					getfield_a_this 0;		// reference uicc/cat_re/FileView_Class.AID_AccessDomain
+					getfield_a_this 1;		// reference uicc/cat_re/FileView_Class.fileContext
+					iload_1;
+					sload_3;
+					iload 4;
+					aload 6;
+					sload 7;
+					sload 8;
+					invokestatic 15;		// mmar/nativo/InternalNativo.FV_setData([B[BIBI[BSS)I
+					istore 9;
+					iload 9;
+					iconst_0;
+					icmp;
+					ifge L2;
+				L1:	iload 9;
+					i2s;
+					invokestatic 13;		// uicc/cat_re/FileView_Class.lanza(S)V
+				L2:	iload 9;
+					ireturn;
+		}
+
+		.method public deleteData(I)V 4 {
+			.stack 4;
+			.locals 1;
+
+				L0:	getfield_s_this 2;		// short uicc/cat_re/FileView_Class.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					aload_0;
+					invokevirtual 11;		// getFileContextArray()[B
+					sconst_0;
+					baload;
+					sstore_3;
+					sspush 768;
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					getfield_a_this 0;		// reference uicc/cat_re/FileView_Class.AID_AccessDomain
+					getfield_a_this 1;		// reference uicc/cat_re/FileView_Class.fileContext
+					iload_1;
+					invokestatic 16;		// mmar/nativo/InternalNativo.FV_deleteData([B[BI)S
+					sstore_3;
+					sload_3;
+					ifge L2;
+				L1:	sload_3;
+					invokestatic 13;		// uicc/cat_re/FileView_Class.lanza(S)V
+				L2:	return;
+		}
+
+		.method public select(S[BSS)S 5 {
+			.stack 6;
+			.locals 1;
+
+				L0:	getfield_s_this 2;		// short uicc/cat_re/FileView_Class.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					aload_0;
+					invokevirtual 11;		// getFileContextArray()[B
+					sconst_0;
+					baload;
+					sstore 5;
+					sspush 768;
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					getfield_a_this 0;		// reference uicc/cat_re/FileView_Class.AID_AccessDomain
+					getfield_a_this 1;		// reference uicc/cat_re/FileView_Class.fileContext
+					sload_1;
+					aload_2;
+					sload_3;
+					sload 4;
+					invokestatic 17;		// mmar/nativo/InternalNativo.FV_select1([B[BS[BSS)S
+					sstore 5;
+					sload 5;
+					ifge L2;
+				L1:	sload 5;
+					invokestatic 13;		// uicc/cat_re/FileView_Class.lanza(S)V
+				L2:	sload 5;
+					sreturn;
+		}
+
+		.method public select(S)V 6 {
+			.stack 3;
+			.locals 1;
+
+				L0:	getfield_s_this 2;		// short uicc/cat_re/FileView_Class.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					aload_0;
+					invokevirtual 11;		// getFileContextArray()[B
+					sconst_0;
+					baload;
+					sstore_2;
+					sspush 768;
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					getfield_a_this 0;		// reference uicc/cat_re/FileView_Class.AID_AccessDomain
+					getfield_a_this 1;		// reference uicc/cat_re/FileView_Class.fileContext
+					sload_1;
+					invokestatic 18;		// mmar/nativo/InternalNativo.FV_select2([B[BS)S
+					sstore_2;
+					sload_2;
+					ifge L2;
+				L1:	sload_2;
+					invokestatic 13;		// uicc/cat_re/FileView_Class.lanza(S)V
+				L2:	return;
+		}
+
+		.method public select(B)V 7 {
+			.stack 3;
+			.locals 1;
+
+				L0:	getfield_s_this 2;		// short uicc/cat_re/FileView_Class.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					aload_0;
+					invokevirtual 11;		// getFileContextArray()[B
+					sconst_0;
+					baload;
+					sstore_2;
+					sspush 768;
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					getfield_a_this 0;		// reference uicc/cat_re/FileView_Class.AID_AccessDomain
+					getfield_a_this 1;		// reference uicc/cat_re/FileView_Class.fileContext
+					sload_1;
+					invokestatic 19;		// mmar/nativo/InternalNativo.FV_select3([B[BB)S
+					sstore_2;
+					sload_2;
+					ifge L2;
+				L1:	sload_2;
+					invokestatic 13;		// uicc/cat_re/FileView_Class.lanza(S)V
+				L2:	return;
+		}
+
+		.method public status([BSS)S 8 {
+			.stack 5;
+			.locals 1;
+
+				L0:	getfield_s_this 2;		// short uicc/cat_re/FileView_Class.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					aload_0;
+					invokevirtual 11;		// getFileContextArray()[B
+					sconst_0;
+					baload;
+					sstore 4;
+					sspush 768;
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					getfield_a_this 0;		// reference uicc/cat_re/FileView_Class.AID_AccessDomain
+					getfield_a_this 1;		// reference uicc/cat_re/FileView_Class.fileContext
+					aload_1;
+					sload_2;
+					sload_3;
+					invokestatic 20;		// mmar/nativo/InternalNativo.FV_status([B[B[BSS)S
+					sstore 4;
+					sload 4;
+					ifge L2;
+				L1:	sload 4;
+					invokestatic 13;		// uicc/cat_re/FileView_Class.lanza(S)V
+				L2:	sload 4;
+					sreturn;
+		}
+
+		.method public readBinary(S[BSS)S 9 {
+			.stack 6;
+			.locals 1;
+
+				L0:	getfield_s_this 2;		// short uicc/cat_re/FileView_Class.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					aload_0;
+					invokevirtual 11;		// getFileContextArray()[B
+					sconst_0;
+					baload;
+					sstore 5;
+					sspush 768;
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					getfield_a_this 0;		// reference uicc/cat_re/FileView_Class.AID_AccessDomain
+					getfield_a_this 1;		// reference uicc/cat_re/FileView_Class.fileContext
+					sload_1;
+					aload_2;
+					sload_3;
+					sload 4;
+					invokestatic 21;		// mmar/nativo/InternalNativo.FV_readBinary([B[BS[BSS)S
+					sstore 5;
+					sload 5;
+					ifge L2;
+				L1:	sload 5;
+					invokestatic 13;		// uicc/cat_re/FileView_Class.lanza(S)V
+				L2:	sload 5;
+					sreturn;
+		}
+
+		.method public updateBinary(S[BSS)V 10 {
+			.stack 6;
+			.locals 1;
+
+				L0:	getfield_s_this 2;		// short uicc/cat_re/FileView_Class.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					aload_0;
+					invokevirtual 11;		// getFileContextArray()[B
+					sconst_0;
+					baload;
+					sstore 5;
+					sspush 768;
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					getfield_a_this 0;		// reference uicc/cat_re/FileView_Class.AID_AccessDomain
+					getfield_a_this 1;		// reference uicc/cat_re/FileView_Class.fileContext
+					sload_1;
+					aload_2;
+					sload_3;
+					sload 4;
+					invokestatic 22;		// mmar/nativo/InternalNativo.FV_updateBinary([B[BS[BSS)S
+					sstore 5;
+					sload 5;
+					ifge L2;
+				L1:	sload 5;
+					invokestatic 13;		// uicc/cat_re/FileView_Class.lanza(S)V
+				L2:	return;
+		}
+
+		.method public readRecord(SBS[BSS)S 11 {
+			.stack 8;
+			.locals 1;
+
+				L0:	getfield_s_this 2;		// short uicc/cat_re/FileView_Class.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					aload_0;
+					invokevirtual 11;		// getFileContextArray()[B
+					sconst_0;
+					baload;
+					sstore 7;
+					sspush 768;
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					getfield_a_this 0;		// reference uicc/cat_re/FileView_Class.AID_AccessDomain
+					getfield_a_this 1;		// reference uicc/cat_re/FileView_Class.fileContext
+					sload_1;
+					sload_2;
+					sload_3;
+					aload 4;
+					sload 5;
+					sload 6;
+					invokestatic 23;		// mmar/nativo/InternalNativo.FV_readRecord([B[BSBS[BSS)S
+					sstore 7;
+					sload 7;
+					ifge L2;
+				L1:	sload 7;
+					invokestatic 13;		// uicc/cat_re/FileView_Class.lanza(S)V
+				L2:	sload 7;
+					sreturn;
+		}
+
+		.method public updateRecord(SBS[BSS)V 12 {
+			.stack 8;
+			.locals 1;
+
+				L0:	getfield_s_this 2;		// short uicc/cat_re/FileView_Class.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					aload_0;
+					invokevirtual 11;		// getFileContextArray()[B
+					sconst_0;
+					baload;
+					sstore 7;
+					sspush 768;
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					getfield_a_this 0;		// reference uicc/cat_re/FileView_Class.AID_AccessDomain
+					getfield_a_this 1;		// reference uicc/cat_re/FileView_Class.fileContext
+					sload_1;
+					sload_2;
+					sload_3;
+					aload 4;
+					sload 5;
+					sload 6;
+					invokestatic 24;		// mmar/nativo/InternalNativo.FV_updateRecord([B[BSBS[BSS)S
+					sstore 7;
+					sload 7;
+					ifge L2;
+				L1:	sload 7;
+					invokestatic 13;		// uicc/cat_re/FileView_Class.lanza(S)V
+				L2:	return;
+		}
+
+		.method public searchRecord(BSS[BSS[SSS)S 13 {
+			.stack 11;
+			.locals 1;
+
+				L0:	getfield_s_this 2;		// short uicc/cat_re/FileView_Class.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					aload_0;
+					invokevirtual 11;		// getFileContextArray()[B
+					sconst_0;
+					baload;
+					sstore 10;
+					sspush 768;
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					getfield_a_this 0;		// reference uicc/cat_re/FileView_Class.AID_AccessDomain
+					getfield_a_this 1;		// reference uicc/cat_re/FileView_Class.fileContext
+					sload_1;
+					sload_2;
+					sload_3;
+					aload 4;
+					sload 5;
+					sload 6;
+					aload 7;
+					sload 8;
+					sload 9;
+					invokestatic 25;		// mmar/nativo/InternalNativo.FV_searchRecord([B[BBSS[BSS[SSS)S
+					sstore 10;
+					sload 10;
+					ifge L2;
+				L1:	sload 10;
+					invokestatic 13;		// uicc/cat_re/FileView_Class.lanza(S)V
+				L2:	sload 10;
+					sreturn;
+		}
+
+		.method public increase([BSS[BS)S 14 {
+			.stack 7;
+			.locals 1;
+
+				L0:	getfield_s_this 2;		// short uicc/cat_re/FileView_Class.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					aload_0;
+					invokevirtual 11;		// getFileContextArray()[B
+					sconst_0;
+					baload;
+					sstore 6;
+					sspush 768;
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					getfield_a_this 0;		// reference uicc/cat_re/FileView_Class.AID_AccessDomain
+					getfield_a_this 1;		// reference uicc/cat_re/FileView_Class.fileContext
+					aload_1;
+					sload_2;
+					sload_3;
+					aload 4;
+					sload 5;
+					invokestatic 26;		// mmar/nativo/InternalNativo.FV_increase([B[B[BSS[BS)S
+					sstore 6;
+					sload 6;
+					ifge L2;
+				L1:	sload 6;
+					invokestatic 13;		// uicc/cat_re/FileView_Class.lanza(S)V
+				L2:	sload 6;
+					sreturn;
+		}
+
+		.method public deactivateFile()V 15 {
+			.stack 2;
+			.locals 1;
+
+				L0:	getfield_s_this 2;		// short uicc/cat_re/FileView_Class.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					aload_0;
+					invokevirtual 11;		// getFileContextArray()[B
+					sconst_0;
+					baload;
+					sstore_1;
+					sspush 768;
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					getfield_a_this 0;		// reference uicc/cat_re/FileView_Class.AID_AccessDomain
+					getfield_a_this 1;		// reference uicc/cat_re/FileView_Class.fileContext
+					invokestatic 27;		// mmar/nativo/InternalNativo.FV_deactivateFile([B[B)S
+					sstore_1;
+					sload_1;
+					ifge L2;
+				L1:	sload_1;
+					invokestatic 13;		// uicc/cat_re/FileView_Class.lanza(S)V
+				L2:	return;
+		}
+
+		.method public activateFile()V 16 {
+			.stack 2;
+			.locals 1;
+
+				L0:	getfield_s_this 2;		// short uicc/cat_re/FileView_Class.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					aload_0;
+					invokevirtual 11;		// getFileContextArray()[B
+					sconst_0;
+					baload;
+					sstore_1;
+					sspush 768;
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					getfield_a_this 0;		// reference uicc/cat_re/FileView_Class.AID_AccessDomain
+					getfield_a_this 1;		// reference uicc/cat_re/FileView_Class.fileContext
+					invokestatic 28;		// mmar/nativo/InternalNativo.FV_activateFile([B[B)S
+					sstore_1;
+					sload_1;
+					ifge L2;
+				L1:	sload_1;
+					invokestatic 13;		// uicc/cat_re/FileView_Class.lanza(S)V
+				L2:	return;
+		}
+
+		.method public static lanza(S)V 2 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sload_0;
+					slookupswitch L3 4 -32766 L2 -32764 L1 -26368 L2 -16384 L1;
+				L1:	sconst_5;
+					invokestatic 29;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 30;		// T_CLASSORINTERFACE java/lang/NullPointerException
+					athrow;
+				L2:	sconst_1;
+					invokestatic 29;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 31;		// T_CLASSORINTERFACE java/lang/ArrayIndexOutOfBoundsException
+					athrow;
+				L3:	sload_0;
+					sneg;
+					invokestatic 32;		// uicc/access/UICCException.throwIt(S)V
+					return;
+		}
+
+		.method  getFileContextArray()[B 128 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_a_this 1;		// reference uicc/cat_re/FileView_Class.fileContext
+					areturn;
+		}
+
+	}
+
+	.class public abstract ClassViewHandler 1 extends 0.0 {		// extends java/lang/Object
+
+		.fields {
+			 byte[] idHandler2 0;		// [B
+			 short idHandler 1;		// S
+		}
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+			getCapacity()S;
+			getLength()S;
+			copy([BSS)S;
+			findTLV(BB)B;
+			getValueLength()S;
+			getValueByte(S)B;
+			getValueShort(S)S;
+			copyValue(S[BSS)S;
+			compareValue(S[BSS)B;
+			findAndCopyValue(B[BS)S;
+			findAndCopyValue(BBS[BSS)S;
+			findAndCompareValue(B[BS)B;
+			findAndCompareValue(BBS[BSS)B;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.implementedInterfaceInfoTable { 
+			.interface 6.0 { 		// uicc/toolkit/ViewHandler
+				2;		// getLength()S
+				3;		// copy([BSS)S
+				4;		// findTLV(BB)B
+				5;		// getValueLength()S
+				6;		// getValueByte(S)B
+				7;		// getValueShort(S)S
+				8;		// copyValue(S[BSS)S
+				9;		// compareValue(S[BSS)B
+				10;		// findAndCopyValue(B[BS)S
+				11;		// findAndCopyValue(BBS[BSS)S
+				12;		// findAndCompareValue(B[BS)B
+				13;		// findAndCompareValue(BBS[BSS)B
+				1;		// getCapacity()S
+			}
+
+		}
+
+		.method public <init>()V 0 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 190;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public getCapacity()S 1 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					invokestatic 34;		// mmar/nativo/InternalNativo.getCapacity(S)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					sreturn;
+		}
+
+		.method public getLength()S 2 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					invokestatic 36;		// mmar/nativo/InternalNativo.getLength(S)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					sreturn;
+		}
+
+		.method public copy([BSS)S 3 {
+			.stack 4;
+			.locals 0;
+
+				L0:	aload_1;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					aload_1;
+					sload_2;
+					sload_3;
+					invokestatic 38;		// mmar/nativo/InternalNativo.copy(S[BSS)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					sreturn;
+		}
+
+		.method public findTLV(BB)B 4 {
+			.stack 3;
+			.locals 0;
+
+				L0:	getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					sload_1;
+					sload_2;
+					invokestatic 39;		// mmar/nativo/InternalNativo.findTLV(SBB)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					s2b;
+					sreturn;
+		}
+
+		.method public getValueLength()S 5 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					invokestatic 40;		// mmar/nativo/InternalNativo.getValueLength(S)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					sreturn;
+		}
+
+		.method public getValueByte(S)B 6 {
+			.stack 2;
+			.locals 0;
+
+				L0:	getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					sload_1;
+					invokestatic 41;		// mmar/nativo/InternalNativo.getValueByte(SS)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					s2b;
+					sreturn;
+		}
+
+		.method public getValueShort(S)S 7 {
+			.stack 3;
+			.locals 0;
+
+				L0:	getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					sload_1;
+					sconst_1;
+					invokestatic 42;		// mmar/nativo/InternalNativo.getValueShort(SSB)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					sload_1;
+					sconst_0;
+					invokestatic 42;		// mmar/nativo/InternalNativo.getValueShort(SSB)S
+					sreturn;
+		}
+
+		.method public copyValue(S[BSS)S 8 {
+			.stack 5;
+			.locals 0;
+
+				L0:	aload_2;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					sload_1;
+					aload_2;
+					sload_3;
+					sload 4;
+					invokestatic 43;		// mmar/nativo/InternalNativo.copyValue(SS[BSS)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					sreturn;
+		}
+
+		.method public compareValue(S[BSS)B 9 {
+			.stack 5;
+			.locals 1;
+
+				L0:	aload_2;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					sload_1;
+					aload_2;
+					sload_3;
+					sload 4;
+					invokestatic 44;		// mmar/nativo/InternalNativo.compareValue(SS[BSS)S
+					sstore 5;
+					sload 5;
+					sconst_m1;
+					if_scmpge L2;
+				L1:	sload 5;
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+				L2:	sload 5;
+					s2b;
+					sreturn;
+		}
+
+		.method public findAndCopyValue(B[BS)S 10 {
+			.stack 4;
+			.locals 0;
+
+				L0:	aload_2;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					sload_1;
+					aload_2;
+					sload_3;
+					invokestatic 45;		// mmar/nativo/InternalNativo.findAndCopyValue1(SB[BS)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					sreturn;
+		}
+
+		.method public findAndCopyValue(BBS[BSS)S 11 {
+			.stack 7;
+			.locals 0;
+
+				L0:	aload 4;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					sload_1;
+					sload_2;
+					sload_3;
+					aload 4;
+					sload 5;
+					sload 6;
+					invokestatic 46;		// mmar/nativo/InternalNativo.findAndCopyValue2(SBBS[BSS)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					sreturn;
+		}
+
+		.method public findAndCompareValue(B[BS)B 12 {
+			.stack 4;
+			.locals 1;
+
+				L0:	aload_2;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					sload_1;
+					aload_2;
+					sload_3;
+					invokestatic 47;		// mmar/nativo/InternalNativo.findAndCompareValue1(SB[BS)S
+					sstore 4;
+					sload 4;
+					sconst_m1;
+					if_scmpge L2;
+				L1:	sload 4;
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+				L2:	sload 4;
+					s2b;
+					sreturn;
+		}
+
+		.method public findAndCompareValue(BBS[BSS)B 13 {
+			.stack 7;
+			.locals 1;
+
+				L0:	aload 4;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					sload_1;
+					sload_2;
+					sload_3;
+					aload 4;
+					sload 5;
+					sload 6;
+					invokestatic 48;		// mmar/nativo/InternalNativo.findAndCompareValue2(SBBS[BSS)S
+					sstore 7;
+					sload 7;
+					sconst_m1;
+					if_scmpge L2;
+				L1:	sload 7;
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+				L2:	sload 7;
+					s2b;
+					sreturn;
+		}
+
+	}
+
+	.class public ClassBERTLVViewHandler 2 extends ClassViewHandler {
+
+		.publicMethodTable 14 {
+			equals(Ljava/lang/Object;)Z;
+			getCapacity()S;
+			getLength()S;
+			copy([BSS)S;
+			findTLV(BB)B;
+			getValueLength()S;
+			getValueByte(S)B;
+			getValueShort(S)S;
+			copyValue(S[BSS)S;
+			compareValue(S[BSS)B;
+			findAndCopyValue(B[BS)S;
+			findAndCopyValue(BBS[BSS)S;
+			findAndCompareValue(B[BS)B;
+			findAndCompareValue(BBS[BSS)B;
+			getTag()B;
+			getSize()S;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.implementedInterfaceInfoTable { 
+			.interface 6.0 { 		// uicc/toolkit/ViewHandler
+				2;		// getLength()S
+				3;		// copy([BSS)S
+				4;		// findTLV(BB)B
+				5;		// getValueLength()S
+				6;		// getValueByte(S)B
+				7;		// getValueShort(S)S
+				8;		// copyValue(S[BSS)S
+				9;		// compareValue(S[BSS)B
+				10;		// findAndCopyValue(B[BS)S
+				11;		// findAndCopyValue(BBS[BSS)S
+				12;		// findAndCompareValue(B[BS)B
+				13;		// findAndCompareValue(BBS[BSS)B
+				1;		// getCapacity()S
+			}
+
+			.interface 6.1 { 		// uicc/toolkit/BERTLVViewHandler
+				2;		// getLength()S
+				3;		// copy([BSS)S
+				4;		// findTLV(BB)B
+				5;		// getValueLength()S
+				6;		// getValueByte(S)B
+				7;		// getValueShort(S)S
+				8;		// copyValue(S[BSS)S
+				9;		// compareValue(S[BSS)B
+				10;		// findAndCopyValue(B[BS)S
+				11;		// findAndCopyValue(BBS[BSS)S
+				12;		// findAndCompareValue(B[BS)B
+				13;		// findAndCompareValue(BBS[BSS)B
+				1;		// getCapacity()S
+				14;		// getTag()B
+				15;		// getSize()S
+			}
+
+		}
+
+		.method public <init>()V 0 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 49;		// uicc/cat_re/ClassViewHandler.<init>()V
+					return;
+		}
+
+		.method public getTag()B 14 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					invokestatic 50;		// mmar/nativo/InternalNativo.getTag(S)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					s2b;
+					sreturn;
+		}
+
+		.method public getSize()S 15 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					invokestatic 51;		// mmar/nativo/InternalNativo.getSize(S)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					sreturn;
+		}
+
+	}
+
+	.class public ClassBIPLink 3 extends 0.0 {		// extends java/lang/Object
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+			open()S;
+			close()Z;
+			send([BSS)Z;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.implementedInterfaceInfoTable { 
+			.interface 7.0 { 		// uicc/connection/Observable
+			}
+
+			.interface 7.6 { 		// uicc/connection/BIPLink
+				1;		// open()S
+				2;		// close()Z
+				3;		// send([BSS)Z
+			}
+
+		}
+
+		.method public <init>()V 0 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 190;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public open()S 1 {
+			.stack 1;
+			.locals 0;
+
+				L0:	invokestatic 52;		// mmar/nativo/InternalNativo.bipLink_open()S
+					invokestatic 53;		// uicc/cat_re/Dispatcher.lanzaExcepcionCATTP(S)S
+					sreturn;
+		}
+
+		.method public close()Z 2 {
+			.stack 1;
+			.locals 1;
+
+				L0:	invokestatic 54;		// mmar/nativo/InternalNativo.bipLink_close()S
+					invokestatic 53;		// uicc/cat_re/Dispatcher.lanzaExcepcionCATTP(S)S
+					sstore_1;
+					sload_1;
+					ifne L2;
+				L1:	sconst_0;
+					sreturn;
+				L2:	sconst_1;
+					sreturn;
+		}
+
+		.method public send([BSS)Z 3 {
+			.stack 3;
+			.locals 1;
+
+				L0:	aload_1;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					aload_1;
+					sload_2;
+					sload_3;
+					invokestatic 55;		// mmar/nativo/InternalNativo.bipLink_send([BSS)S
+					invokestatic 53;		// uicc/cat_re/Dispatcher.lanzaExcepcionCATTP(S)S
+					sstore 4;
+					sload 4;
+					ifne L2;
+				L1:	sconst_0;
+					sreturn;
+				L2:	sconst_1;
+					sreturn;
+		}
+
+	}
+
+	.class public ClassConnection 4 extends 0.0 {		// extends java/lang/Object
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+			updateConnectionParameters([BSS)V;
+			isConnected()Z;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.implementedInterfaceInfoTable { 
+			.interface 7.1 { 		// uicc/connection/Connection
+				1;		// updateConnectionParameters([BSS)V
+				2;		// isConnected()Z
+			}
+
+		}
+
+		.method public <init>()V 0 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 190;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public updateConnectionParameters([BSS)V 1 {
+			.stack 3;
+			.locals 0;
+
+				L0:	aload_1;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					aload_1;
+					sload_2;
+					sload_3;
+					invokestatic 56;		// mmar/nativo/InternalNativo.catTpAPI_updateConnectionParameters([BSS)S
+					invokestatic 53;		// uicc/cat_re/Dispatcher.lanzaExcepcionCATTP(S)S
+					pop;
+					return;
+		}
+
+		.method public isConnected()Z 2 {
+			.stack 1;
+			.locals 1;
+
+				L0:	invokestatic 57;		// mmar/nativo/InternalNativo.catTpAPI_isConnected()B
+					sstore_1;
+					sload_1;
+					ifne L2;
+				L1:	sconst_0;
+					sreturn;
+				L2:	sconst_1;
+					sreturn;
+		}
+
+	}
+
+	.class public ClassEvent 5 extends 0.0 {		// extends java/lang/Object
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+			getObservable()Luicc/connection/Observable;;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.implementedInterfaceInfoTable { 
+			.interface 7.2 { 		// uicc/connection/Event
+				1;		// getObservable()Luicc/connection/Observable;
+			}
+
+		}
+
+		.method public <init>()V 0 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 190;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public getObservable()Luicc/connection/Observable; 1 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Luicc/connection/Observable;	7.0;
+
+				L0:	invokestatic 58;		// mmar/nativo/InternalNativo.CatTpObserverObject()Ljava/lang/Object;
+					checkcast 0 59;		// T_CLASSORINTERFACE uicc/connection/Observable
+					areturn;
+		}
+
+	}
+
+	.class public ClassDataReceived 6 extends ClassEvent {
+
+		.publicMethodTable 2 {
+			equals(Ljava/lang/Object;)Z;
+			getObservable()Luicc/connection/Observable;;
+			getReceivedDataLength()I;
+			copyReceivedData(I[BSS)S;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.implementedInterfaceInfoTable { 
+			.interface 7.2 { 		// uicc/connection/Event
+				1;		// getObservable()Luicc/connection/Observable;
+			}
+
+			.interface 7.4 { 		// uicc/connection/DataReceived
+				1;		// getObservable()Luicc/connection/Observable;
+				2;		// getReceivedDataLength()I
+				3;		// copyReceivedData(I[BSS)S
+			}
+
+		}
+
+		.method public <init>()V 0 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 60;		// uicc/cat_re/ClassEvent.<init>()V
+					return;
+		}
+
+		.method public getReceivedDataLength()I 2 {
+			.stack 2;
+			.locals 0;
+
+				L0:	invokestatic 61;		// mmar/nativo/InternalNativo.catTpAPI_getReceivedDataLength()I
+					ireturn;
+		}
+
+		.method public copyReceivedData(I[BSS)S 3 {
+			.stack 5;
+			.locals 0;
+
+				L0:	aload_3;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					iload_1;
+					aload_3;
+					sload 4;
+					sload 5;
+					invokestatic 62;		// mmar/nativo/InternalNativo.catTpAPI_copyReceivedData(I[BSS)S
+					invokestatic 53;		// uicc/cat_re/Dispatcher.lanzaExcepcionCATTP(S)S
+					sreturn;
+		}
+
+	}
+
+	.class public ClassEditHandler 7 extends ClassViewHandler {
+
+		.publicMethodTable 14 {
+			equals(Ljava/lang/Object;)Z;
+			getCapacity()S;
+			getLength()S;
+			copy([BSS)S;
+			findTLV(BB)B;
+			getValueLength()S;
+			getValueByte(S)B;
+			getValueShort(S)S;
+			copyValue(S[BSS)S;
+			compareValue(S[BSS)B;
+			findAndCopyValue(B[BS)S;
+			findAndCopyValue(BBS[BSS)S;
+			findAndCompareValue(B[BS)B;
+			findAndCompareValue(BBS[BSS)B;
+			clear()V;
+			appendArray([BSS)V;
+			appendTLV(BB[BSS)V;
+			appendTLV(BB)V;
+			appendTLV(BBB)V;
+			appendTLV(B[BSS)V;
+			appendTLV(BBBB)V;
+			appendTLV(BS)V;
+			appendTLV(BBS)V;
+			appendTLV(BSS)V;
+			appendTLV(B[BSS[BSS)V;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.implementedInterfaceInfoTable { 
+			.interface 6.0 { 		// uicc/toolkit/ViewHandler
+				2;		// getLength()S
+				3;		// copy([BSS)S
+				4;		// findTLV(BB)B
+				5;		// getValueLength()S
+				6;		// getValueByte(S)B
+				7;		// getValueShort(S)S
+				8;		// copyValue(S[BSS)S
+				9;		// compareValue(S[BSS)B
+				10;		// findAndCopyValue(B[BS)S
+				11;		// findAndCopyValue(BBS[BSS)S
+				12;		// findAndCompareValue(B[BS)B
+				13;		// findAndCompareValue(BBS[BSS)B
+				1;		// getCapacity()S
+			}
+
+			.interface 6.2 { 		// uicc/toolkit/EditHandler
+				2;		// getLength()S
+				3;		// copy([BSS)S
+				4;		// findTLV(BB)B
+				5;		// getValueLength()S
+				6;		// getValueByte(S)B
+				7;		// getValueShort(S)S
+				8;		// copyValue(S[BSS)S
+				9;		// compareValue(S[BSS)B
+				10;		// findAndCopyValue(B[BS)S
+				11;		// findAndCopyValue(BBS[BSS)S
+				12;		// findAndCompareValue(B[BS)B
+				13;		// findAndCompareValue(BBS[BSS)B
+				1;		// getCapacity()S
+				14;		// clear()V
+				15;		// appendArray([BSS)V
+				19;		// appendTLV(B[BSS)V
+				17;		// appendTLV(BB)V
+				21;		// appendTLV(BS)V
+				18;		// appendTLV(BBB)V
+				22;		// appendTLV(BBS)V
+				23;		// appendTLV(BSS)V
+				16;		// appendTLV(BB[BSS)V
+				24;		// appendTLV(B[BSS[BSS)V
+			}
+
+		}
+
+		.method public <init>()V 0 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 49;		// uicc/cat_re/ClassViewHandler.<init>()V
+					return;
+		}
+
+		.method public <init>(S)V 1 {
+			.stack 4;
+			.locals 1;
+
+				L0:	aload_0;
+					invokespecial 49;		// uicc/cat_re/ClassViewHandler.<init>()V
+					sload_1;
+					bspush 7;
+					sadd;
+					newarray 11;
+					astore_2;
+					aload_2;
+					sconst_0;
+					sconst_0;
+					bastore;
+					aload_2;
+					sconst_1;
+					sconst_0;
+					bastore;
+					aload_2;
+					sconst_2;
+					sconst_0;
+					bastore;
+					aload_2;
+					sconst_3;
+					sconst_0;
+					bastore;
+					aload_2;
+					sconst_4;
+					sconst_0;
+					bastore;
+					aload_2;
+					sconst_5;
+					sload_1;
+					bspush 8;
+					sshr;
+					s2b;
+					bastore;
+					aload_2;
+					bspush 6;
+					sload_1;
+					s2b;
+					bastore;
+					aload_0;
+					aload_2;
+					putfield_a 4;		// reference uicc/cat_re/ClassViewHandler.idHandler2
+					aload_0;
+					getfield_a_this 4;		// reference uicc/cat_re/ClassViewHandler.idHandler2
+					invokestatic 64;		// mmar/nativo/InternalNativo.handleT_a_short([B)S
+					putfield_s 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					return;
+		}
+
+		.method public clear()V 14 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					invokestatic 65;		// mmar/nativo/InternalNativo.clear(S)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					return;
+		}
+
+		.method public appendArray([BSS)V 15 {
+			.stack 4;
+			.locals 0;
+
+				L0:	aload_1;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					aload_1;
+					sload_2;
+					sload_3;
+					invokestatic 66;		// mmar/nativo/InternalNativo.appendArray(S[BSS)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					return;
+		}
+
+		.method public appendTLV(BB[BSS)V 16 {
+			.stack 6;
+			.locals 0;
+
+				L0:	aload_3;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					sload_1;
+					sload_2;
+					aload_3;
+					sload 4;
+					sload 5;
+					invokestatic 67;		// mmar/nativo/InternalNativo.appendTLV2(SBB[BSS)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					return;
+		}
+
+		.method public appendTLV(BB)V 17 {
+			.stack 3;
+			.locals 0;
+
+				L0:	getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					sload_1;
+					sload_2;
+					invokestatic 68;		// mmar/nativo/InternalNativo.appendTLV3(SBB)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					return;
+		}
+
+		.method public appendTLV(BBB)V 18 {
+			.stack 4;
+			.locals 0;
+
+				L0:	getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					sload_1;
+					sload_2;
+					sload_3;
+					invokestatic 69;		// mmar/nativo/InternalNativo.appendTLV4(SBBB)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					return;
+		}
+
+		.method public appendTLV(B[BSS)V 19 {
+			.stack 5;
+			.locals 0;
+
+				L0:	aload_2;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					sload_1;
+					aload_2;
+					sload_3;
+					sload 4;
+					invokestatic 70;		// mmar/nativo/InternalNativo.appendTLV5(SB[BSS)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					return;
+		}
+
+		.method public appendTLV(BBBB)V 20 {
+			.stack 5;
+			.locals 0;
+
+				L0:	getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					sload_1;
+					sload_2;
+					sload_3;
+					sload 4;
+					invokestatic 71;		// mmar/nativo/InternalNativo.appendTLV1(SBBBB)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					return;
+		}
+
+		.method public appendTLV(BS)V 21 {
+			.stack 3;
+			.locals 0;
+
+				L0:	getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					sload_1;
+					sload_2;
+					invokestatic 72;		// mmar/nativo/InternalNativo.appendTLV6(SBS)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					return;
+		}
+
+		.method public appendTLV(BBS)V 22 {
+			.stack 4;
+			.locals 0;
+
+				L0:	getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					sload_1;
+					sload_2;
+					sload_3;
+					invokestatic 73;		// mmar/nativo/InternalNativo.appendTLV7(SBBS)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					return;
+		}
+
+		.method public appendTLV(BSS)V 23 {
+			.stack 4;
+			.locals 0;
+
+				L0:	getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					sload_1;
+					sload_2;
+					sload_3;
+					invokestatic 74;		// mmar/nativo/InternalNativo.appendTLV8(SBSS)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					return;
+		}
+
+		.method public appendTLV(B[BSS[BSS)V 24 {
+			.stack 8;
+			.locals 0;
+
+				L0:	aload_2;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					sload_1;
+					aload_2;
+					sload_3;
+					sload 4;
+					aload 5;
+					sload 6;
+					sload 7;
+					invokestatic 75;		// mmar/nativo/InternalNativo.appendTLV9(SB[BSS[BSS)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					return;
+		}
+
+	}
+
+	.class public ClassEnvelopeHandler 8 extends ClassBERTLVViewHandler {
+
+		.publicMethodTable 16 {
+			equals(Ljava/lang/Object;)Z;
+			getCapacity()S;
+			getLength()S;
+			copy([BSS)S;
+			findTLV(BB)B;
+			getValueLength()S;
+			getValueByte(S)B;
+			getValueShort(S)S;
+			copyValue(S[BSS)S;
+			compareValue(S[BSS)B;
+			findAndCopyValue(B[BS)S;
+			findAndCopyValue(BBS[BSS)S;
+			findAndCompareValue(B[BS)B;
+			findAndCompareValue(BBS[BSS)B;
+			getTag()B;
+			getSize()S;
+			getItemIdentifier()B;
+			getChannelIdentifier()B;
+			getChannelStatus(B)S;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.implementedInterfaceInfoTable { 
+			.interface 6.0 { 		// uicc/toolkit/ViewHandler
+				2;		// getLength()S
+				3;		// copy([BSS)S
+				4;		// findTLV(BB)B
+				5;		// getValueLength()S
+				6;		// getValueByte(S)B
+				7;		// getValueShort(S)S
+				8;		// copyValue(S[BSS)S
+				9;		// compareValue(S[BSS)B
+				10;		// findAndCopyValue(B[BS)S
+				11;		// findAndCopyValue(BBS[BSS)S
+				12;		// findAndCompareValue(B[BS)B
+				13;		// findAndCompareValue(BBS[BSS)B
+				1;		// getCapacity()S
+			}
+
+			.interface 6.1 { 		// uicc/toolkit/BERTLVViewHandler
+				2;		// getLength()S
+				3;		// copy([BSS)S
+				4;		// findTLV(BB)B
+				5;		// getValueLength()S
+				6;		// getValueByte(S)B
+				7;		// getValueShort(S)S
+				8;		// copyValue(S[BSS)S
+				9;		// compareValue(S[BSS)B
+				10;		// findAndCopyValue(B[BS)S
+				11;		// findAndCopyValue(BBS[BSS)S
+				12;		// findAndCompareValue(B[BS)B
+				13;		// findAndCompareValue(BBS[BSS)B
+				1;		// getCapacity()S
+				14;		// getTag()B
+				15;		// getSize()S
+			}
+
+			.interface 6.3 { 		// uicc/toolkit/EnvelopeHandler
+				2;		// getLength()S
+				3;		// copy([BSS)S
+				4;		// findTLV(BB)B
+				5;		// getValueLength()S
+				6;		// getValueByte(S)B
+				7;		// getValueShort(S)S
+				8;		// copyValue(S[BSS)S
+				9;		// compareValue(S[BSS)B
+				10;		// findAndCopyValue(B[BS)S
+				11;		// findAndCopyValue(BBS[BSS)S
+				12;		// findAndCompareValue(B[BS)B
+				13;		// findAndCompareValue(BBS[BSS)B
+				1;		// getCapacity()S
+				14;		// getTag()B
+				15;		// getSize()S
+				16;		// getItemIdentifier()B
+				17;		// getChannelIdentifier()B
+				18;		// getChannelStatus(B)S
+			}
+
+		}
+
+		.method public <init>()V 0 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 76;		// uicc/cat_re/ClassBERTLVViewHandler.<init>()V
+					return;
+		}
+
+		.method public getItemIdentifier()B 16 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					invokestatic 77;		// mmar/nativo/InternalNativo.getItemIdentifier(S)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					s2b;
+					sreturn;
+		}
+
+		.method public getChannelIdentifier()B 17 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					invokestatic 78;		// mmar/nativo/InternalNativo.getChannelIdentifier(S)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					s2b;
+					sreturn;
+		}
+
+		.method public getChannelStatus(B)S 18 {
+			.stack 3;
+			.locals 0;
+
+				L0:	getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					sload_1;
+					sconst_1;
+					invokestatic 79;		// mmar/nativo/InternalNativo.getChannelStatus(SBB)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					sload_1;
+					sconst_0;
+					invokestatic 79;		// mmar/nativo/InternalNativo.getChannelStatus(SBB)S
+					sreturn;
+		}
+
+	}
+
+	.class public ClassBERTLVEditHandler 9 extends ClassEditHandler {
+
+		.publicMethodTable 25 {
+			equals(Ljava/lang/Object;)Z;
+			getCapacity()S;
+			getLength()S;
+			copy([BSS)S;
+			findTLV(BB)B;
+			getValueLength()S;
+			getValueByte(S)B;
+			getValueShort(S)S;
+			copyValue(S[BSS)S;
+			compareValue(S[BSS)B;
+			findAndCopyValue(B[BS)S;
+			findAndCopyValue(BBS[BSS)S;
+			findAndCompareValue(B[BS)B;
+			findAndCompareValue(BBS[BSS)B;
+			clear()V;
+			appendArray([BSS)V;
+			appendTLV(BB[BSS)V;
+			appendTLV(BB)V;
+			appendTLV(BBB)V;
+			appendTLV(B[BSS)V;
+			appendTLV(BBBB)V;
+			appendTLV(BS)V;
+			appendTLV(BBS)V;
+			appendTLV(BSS)V;
+			appendTLV(B[BSS[BSS)V;
+			setTag(B)V;
+			getTag()B;
+			getSize()S;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.implementedInterfaceInfoTable { 
+			.interface 6.0 { 		// uicc/toolkit/ViewHandler
+				2;		// getLength()S
+				3;		// copy([BSS)S
+				4;		// findTLV(BB)B
+				5;		// getValueLength()S
+				6;		// getValueByte(S)B
+				7;		// getValueShort(S)S
+				8;		// copyValue(S[BSS)S
+				9;		// compareValue(S[BSS)B
+				10;		// findAndCopyValue(B[BS)S
+				11;		// findAndCopyValue(BBS[BSS)S
+				12;		// findAndCompareValue(B[BS)B
+				13;		// findAndCompareValue(BBS[BSS)B
+				1;		// getCapacity()S
+			}
+
+			.interface 6.2 { 		// uicc/toolkit/EditHandler
+				2;		// getLength()S
+				3;		// copy([BSS)S
+				4;		// findTLV(BB)B
+				5;		// getValueLength()S
+				6;		// getValueByte(S)B
+				7;		// getValueShort(S)S
+				8;		// copyValue(S[BSS)S
+				9;		// compareValue(S[BSS)B
+				10;		// findAndCopyValue(B[BS)S
+				11;		// findAndCopyValue(BBS[BSS)S
+				12;		// findAndCompareValue(B[BS)B
+				13;		// findAndCompareValue(BBS[BSS)B
+				1;		// getCapacity()S
+				14;		// clear()V
+				15;		// appendArray([BSS)V
+				19;		// appendTLV(B[BSS)V
+				17;		// appendTLV(BB)V
+				21;		// appendTLV(BS)V
+				18;		// appendTLV(BBB)V
+				22;		// appendTLV(BBS)V
+				23;		// appendTLV(BSS)V
+				16;		// appendTLV(BB[BSS)V
+				24;		// appendTLV(B[BSS[BSS)V
+			}
+
+			.interface 6.1 { 		// uicc/toolkit/BERTLVViewHandler
+				2;		// getLength()S
+				3;		// copy([BSS)S
+				4;		// findTLV(BB)B
+				5;		// getValueLength()S
+				6;		// getValueByte(S)B
+				7;		// getValueShort(S)S
+				8;		// copyValue(S[BSS)S
+				9;		// compareValue(S[BSS)B
+				10;		// findAndCopyValue(B[BS)S
+				11;		// findAndCopyValue(BBS[BSS)S
+				12;		// findAndCompareValue(B[BS)B
+				13;		// findAndCompareValue(BBS[BSS)B
+				1;		// getCapacity()S
+				26;		// getTag()B
+				27;		// getSize()S
+			}
+
+			.interface 6.10 { 		// uicc/toolkit/BERTLVEditHandler
+				2;		// getLength()S
+				3;		// copy([BSS)S
+				4;		// findTLV(BB)B
+				5;		// getValueLength()S
+				6;		// getValueByte(S)B
+				7;		// getValueShort(S)S
+				8;		// copyValue(S[BSS)S
+				9;		// compareValue(S[BSS)B
+				10;		// findAndCopyValue(B[BS)S
+				11;		// findAndCopyValue(BBS[BSS)S
+				12;		// findAndCompareValue(B[BS)B
+				13;		// findAndCompareValue(BBS[BSS)B
+				1;		// getCapacity()S
+				14;		// clear()V
+				15;		// appendArray([BSS)V
+				19;		// appendTLV(B[BSS)V
+				17;		// appendTLV(BB)V
+				21;		// appendTLV(BS)V
+				18;		// appendTLV(BBB)V
+				22;		// appendTLV(BBS)V
+				23;		// appendTLV(BSS)V
+				16;		// appendTLV(BB[BSS)V
+				24;		// appendTLV(B[BSS[BSS)V
+				26;		// getTag()B
+				27;		// getSize()S
+				25;		// setTag(B)V
+			}
+
+		}
+
+		.method public <init>()V 0 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 80;		// uicc/cat_re/ClassEditHandler.<init>()V
+					return;
+		}
+
+		.method public <init>(S)V 1 {
+			.stack 4;
+			.locals 1;
+
+				L0:	aload_0;
+					invokespecial 80;		// uicc/cat_re/ClassEditHandler.<init>()V
+					sload_1;
+					bspush 7;
+					sadd;
+					newarray 11;
+					astore_2;
+					aload_2;
+					sconst_0;
+					sconst_0;
+					bastore;
+					aload_2;
+					sconst_1;
+					sconst_0;
+					bastore;
+					aload_2;
+					sconst_2;
+					sconst_0;
+					bastore;
+					aload_2;
+					sconst_3;
+					sconst_0;
+					bastore;
+					aload_2;
+					sconst_4;
+					sconst_0;
+					bastore;
+					aload_2;
+					sconst_5;
+					sload_1;
+					bspush 8;
+					sshr;
+					s2b;
+					bastore;
+					aload_2;
+					bspush 6;
+					sload_1;
+					s2b;
+					bastore;
+					aload_0;
+					aload_2;
+					putfield_a 4;		// reference uicc/cat_re/ClassViewHandler.idHandler2
+					aload_0;
+					getfield_a_this 4;		// reference uicc/cat_re/ClassViewHandler.idHandler2
+					invokestatic 64;		// mmar/nativo/InternalNativo.handleT_a_short([B)S
+					putfield_s 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					return;
+		}
+
+		.method public setTag(B)V 25 {
+			.stack 2;
+			.locals 0;
+
+				L0:	getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					sload_1;
+					invokestatic 81;		// mmar/nativo/InternalNativo.setTag(SB)V
+					return;
+		}
+
+		.method public getTag()B 26 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					invokestatic 50;		// mmar/nativo/InternalNativo.getTag(S)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					s2b;
+					sreturn;
+		}
+
+		.method public getSize()S 27 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					invokestatic 51;		// mmar/nativo/InternalNativo.getSize(S)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					sreturn;
+		}
+
+	}
+
+	.class public ClassConnectionClosed 10 extends ClassEvent {
+
+		.publicMethodTable 2 {
+			equals(Ljava/lang/Object;)Z;
+			getObservable()Luicc/connection/Observable;;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.implementedInterfaceInfoTable { 
+			.interface 7.2 { 		// uicc/connection/Event
+				1;		// getObservable()Luicc/connection/Observable;
+			}
+
+			.interface 7.5 { 		// uicc/connection/ConnectionClosed
+				1;		// getObservable()Luicc/connection/Observable;
+			}
+
+		}
+
+		.method public <init>()V 0 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 60;		// uicc/cat_re/ClassEvent.<init>()V
+					return;
+		}
+
+	}
+
+	.class public ClassGeoLocation 11 extends 0.0 {		// extends java/lang/Object
+
+		.fields {
+			private static byte _horizontalAccuracy;		// B
+			private static byte _verticalCoordinate;		// B
+			private static byte _velocity;		// B
+			private static byte _acceptedGADShapes;		// B
+			private static byte _preferredNMEASentences;		// B
+			private static byte _preferredMaximumResponseTime;		// B
+			private static short _iconIdentifier;		// S
+			private static byte[] _alphaIdentifier;		// [B
+		}
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+			setHorizontalAccuracy(B)V;
+			setVerticalCoordinate(B)V;
+			setVelocity(B)V;
+			setAcceptedGADShapes(B)V;
+			setAlphaIdentifier([B)V;
+			setIconIdentifier(S)V;
+			setPreferredNMEASentences(B)V;
+			setPreferredMaximumResponseTime(B)V;
+			performGeoLocationRequest(Luicc/usim/geolocation/GeoLocationEventListener;)V;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.implementedInterfaceInfoTable { 
+			.interface 8.0 { 		// uicc/usim/geolocation/GeoLocation
+				5;		// setAlphaIdentifier([B)V
+				6;		// setIconIdentifier(S)V
+				1;		// setHorizontalAccuracy(B)V
+				2;		// setVerticalCoordinate(B)V
+				3;		// setVelocity(B)V
+				4;		// setAcceptedGADShapes(B)V
+				7;		// setPreferredNMEASentences(B)V
+				8;		// setPreferredMaximumResponseTime(B)V
+				9;		// performGeoLocationRequest(Luicc/usim/geolocation/GeoLocationEventListener;)V
+			}
+
+		}
+
+		.method public <init>()V 0 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 190;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public setHorizontalAccuracy(B)V 1 {
+			.stack 2;
+			.locals 0;
+
+				L0:	sload_1;
+					bspush -127;
+					if_scmpeq L4;
+				L1:	sconst_0;
+					sload_1;
+					if_scmpgt L3;
+				L2:	bspush 127;
+					sload_1;
+					if_scmpge L4;
+				L3:	sconst_m1;
+					invokestatic 82;		// uicc/cat_re/Dispatcher.lanzaExcepcionGEO(S)S
+					pop;
+				L4:	sload_1;
+					putstatic_b 83;		// byte uicc/cat_re/ClassGeoLocation._horizontalAccuracy
+					return;
+		}
+
+		.method public setVerticalCoordinate(B)V 2 {
+			.stack 2;
+			.locals 0;
+
+				L0:	sload_1;
+					bspush -128;
+					if_scmpeq L5;
+				L1:	sload_1;
+					bspush -127;
+					if_scmpeq L5;
+				L2:	sconst_0;
+					sload_1;
+					if_scmpgt L4;
+				L3:	bspush 127;
+					sload_1;
+					if_scmpge L5;
+				L4:	sconst_m1;
+					invokestatic 82;		// uicc/cat_re/Dispatcher.lanzaExcepcionGEO(S)S
+					pop;
+				L5:	sload_1;
+					putstatic_b 84;		// byte uicc/cat_re/ClassGeoLocation._verticalCoordinate
+					return;
+		}
+
+		.method public setVelocity(B)V 3 {
+			.stack 2;
+			.locals 0;
+
+				L0:	sload_1;
+					bspush 15;
+					if_scmpgt L2;
+				L1:	sload_1;
+					ifge L3;
+				L2:	sconst_m1;
+					invokestatic 82;		// uicc/cat_re/Dispatcher.lanzaExcepcionGEO(S)S
+					pop;
+				L3:	sload_1;
+					putstatic_b 85;		// byte uicc/cat_re/ClassGeoLocation._velocity
+					return;
+		}
+
+		.method public setAcceptedGADShapes(B)V 4 {
+			.stack 2;
+			.locals 0;
+
+				L0:	sload_1;
+					bspush 127;
+					if_scmpgt L2;
+				L1:	sload_1;
+					ifge L3;
+				L2:	sconst_m1;
+					invokestatic 82;		// uicc/cat_re/Dispatcher.lanzaExcepcionGEO(S)S
+					pop;
+				L3:	sload_1;
+					putstatic_b 86;		// byte uicc/cat_re/ClassGeoLocation._acceptedGADShapes
+					return;
+		}
+
+		.method public setAlphaIdentifier([B)V 5 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_1;
+					putstatic_a 87;		// reference uicc/cat_re/ClassGeoLocation._alphaIdentifier
+					return;
+		}
+
+		.method public setIconIdentifier(S)V 6 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sload_1;
+					ifge L2;
+				L1:	sconst_m1;
+					invokestatic 82;		// uicc/cat_re/Dispatcher.lanzaExcepcionGEO(S)S
+					pop;
+				L2:	sload_1;
+					putstatic_s 88;		// short uicc/cat_re/ClassGeoLocation._iconIdentifier
+					return;
+		}
+
+		.method public setPreferredNMEASentences(B)V 7 {
+			.stack 2;
+			.locals 0;
+
+				L0:	sload_1;
+					bspush 15;
+					if_scmpgt L2;
+				L1:	sload_1;
+					ifge L3;
+				L2:	sconst_m1;
+					invokestatic 82;		// uicc/cat_re/Dispatcher.lanzaExcepcionGEO(S)S
+					pop;
+				L3:	sload_1;
+					putstatic_b 89;		// byte uicc/cat_re/ClassGeoLocation._preferredNMEASentences
+					return;
+		}
+
+		.method public setPreferredMaximumResponseTime(B)V 8 {
+			.stack 2;
+			.locals 0;
+
+				L0:	sconst_2;
+					sload_1;
+					if_scmpgt L2;
+				L1:	bspush 7;
+					sload_1;
+					if_scmpge L3;
+				L2:	sconst_m1;
+					invokestatic 82;		// uicc/cat_re/Dispatcher.lanzaExcepcionGEO(S)S
+					pop;
+				L3:	sload_1;
+					putstatic_b 90;		// byte uicc/cat_re/ClassGeoLocation._preferredMaximumResponseTime
+					return;
+		}
+
+		.method public performGeoLocationRequest(Luicc/usim/geolocation/GeoLocationEventListener;)V 9 {
+			.stack 8;
+			.locals 1;
+
+			.descriptor	Luicc/usim/geolocation/GeoLocationEventListener;	8.1;
+
+				L0:	aload_1;
+					ifnonnull L2;
+				L1:	sspush -16384;
+					invokestatic 82;		// uicc/cat_re/Dispatcher.lanzaExcepcionGEO(S)S
+					pop;
+				L2:	getstatic_b 83;		// byte uicc/cat_re/ClassGeoLocation._horizontalAccuracy
+					getstatic_b 84;		// byte uicc/cat_re/ClassGeoLocation._verticalCoordinate
+					getstatic_b 85;		// byte uicc/cat_re/ClassGeoLocation._velocity
+					getstatic_b 86;		// byte uicc/cat_re/ClassGeoLocation._acceptedGADShapes
+					getstatic_b 89;		// byte uicc/cat_re/ClassGeoLocation._preferredNMEASentences
+					getstatic_a 87;		// reference uicc/cat_re/ClassGeoLocation._alphaIdentifier
+					getstatic_s 88;		// short uicc/cat_re/ClassGeoLocation._iconIdentifier
+					getstatic_b 90;		// byte uicc/cat_re/ClassGeoLocation._preferredMaximumResponseTime
+					invokestatic 91;		// mmar/nativo/InternalNativo.GEO_API_performGeoLocationRequest(BBBBB[BSB)S
+					invokestatic 82;		// uicc/cat_re/Dispatcher.lanzaExcepcionGEO(S)S
+					pop;
+					sconst_2;
+					aconst_null;
+					invokestatic 92;		// mmar/nativo/InternalNativo.GEO_API_get_set_GeoLocationObject(BLjava/lang/Object;)Ljava/lang/Object;
+					checkcast 0 93;		// T_CLASSORINTERFACE uicc/usim/geolocation/GeoLocationInfo
+					astore_2;
+					aload_2;
+					ifnonnull L4;
+				L3:	new 94;		// uicc/cat_re/ClassGeoLocationInfo
+					dup;
+					invokespecial 95;		// uicc/cat_re/ClassGeoLocationInfo.<init>()V
+					astore_2;
+					sconst_3;
+					aload_2;
+					invokestatic 92;		// mmar/nativo/InternalNativo.GEO_API_get_set_GeoLocationObject(BLjava/lang/Object;)Ljava/lang/Object;
+					pop;
+				L4:	sconst_4;
+					aload_1;
+					invokestatic 92;		// mmar/nativo/InternalNativo.GEO_API_get_set_GeoLocationObject(BLjava/lang/Object;)Ljava/lang/Object;
+					pop;
+					return;
+		}
+
+	}
+
+	.class public ClassGeoLocationInfo 12 extends 0.0 {		// extends java/lang/Object
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+			getLatitude()I;
+			getLongitude()I;
+			getAltitude()I;
+			getVelocity(B)I;
+			getResponseBuffer([BSS)S;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.implementedInterfaceInfoTable { 
+			.interface 8.2 { 		// uicc/usim/geolocation/GeoLocationInfo
+				1;		// getLatitude()I
+				2;		// getLongitude()I
+				3;		// getAltitude()I
+				4;		// getVelocity(B)I
+				5;		// getResponseBuffer([BSS)S
+			}
+
+		}
+
+		.method public <init>()V 0 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 190;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public getLatitude()I 1 {
+			.stack 4;
+			.locals 2;
+
+				L0:	invokestatic 96;		// mmar/nativo/InternalNativo.GEO_API_getLatitude()I
+					istore_1;
+					iconst_m1;
+					iload_1;
+					imul;
+					iconst_5;
+					icmp;
+					ifeq L2;
+				L1:	iconst_m1;
+					iload_1;
+					imul;
+					iconst_3;
+					icmp;
+					ifne L3;
+				L2:	iload_1;
+					i2s;
+					invokestatic 82;		// uicc/cat_re/Dispatcher.lanzaExcepcionGEO(S)S
+					pop;
+				L3:	iload_1;
+					ireturn;
+		}
+
+		.method public getLongitude()I 2 {
+			.stack 4;
+			.locals 2;
+
+				L0:	invokestatic 97;		// mmar/nativo/InternalNativo.GEO_API_getLongitude()I
+					istore_1;
+					iconst_m1;
+					iload_1;
+					imul;
+					iconst_5;
+					icmp;
+					ifeq L2;
+				L1:	iconst_m1;
+					iload_1;
+					imul;
+					iconst_3;
+					icmp;
+					ifne L3;
+				L2:	iload_1;
+					i2s;
+					invokestatic 82;		// uicc/cat_re/Dispatcher.lanzaExcepcionGEO(S)S
+					pop;
+				L3:	iload_1;
+					ireturn;
+		}
+
+		.method public getAltitude()I 3 {
+			.stack 4;
+			.locals 2;
+
+				L0:	invokestatic 98;		// mmar/nativo/InternalNativo.GEO_API_getAltitude()I
+					istore_1;
+					iconst_m1;
+					iload_1;
+					imul;
+					iconst_5;
+					icmp;
+					ifeq L2;
+				L1:	iconst_m1;
+					iload_1;
+					imul;
+					iconst_3;
+					icmp;
+					ifne L3;
+				L2:	iload_1;
+					i2s;
+					invokestatic 82;		// uicc/cat_re/Dispatcher.lanzaExcepcionGEO(S)S
+					pop;
+				L3:	iload_1;
+					ireturn;
+		}
+
+		.method public getVelocity(B)I 4 {
+			.stack 4;
+			.locals 2;
+
+				L0:	sload_1;
+					ifeq L5;
+				L1:	sload_1;
+					sconst_1;
+					if_scmpeq L5;
+				L2:	sload_1;
+					sconst_2;
+					if_scmpeq L5;
+				L3:	sload_1;
+					sconst_3;
+					if_scmpeq L5;
+				L4:	sconst_m1;
+					invokestatic 82;		// uicc/cat_re/Dispatcher.lanzaExcepcionGEO(S)S
+					pop;
+				L5:	sload_1;
+					invokestatic 99;		// mmar/nativo/InternalNativo.GEO_API_getVelocity(B)I
+					istore_2;
+					iconst_m1;
+					iload_2;
+					imul;
+					iconst_5;
+					icmp;
+					ifeq L7;
+				L6:	iconst_m1;
+					iload_2;
+					imul;
+					iconst_3;
+					icmp;
+					ifne L8;
+				L7:	iload_2;
+					i2s;
+					invokestatic 82;		// uicc/cat_re/Dispatcher.lanzaExcepcionGEO(S)S
+					pop;
+				L8:	iload_2;
+					ireturn;
+		}
+
+		.method public getResponseBuffer([BSS)S 5 {
+			.stack 3;
+			.locals 0;
+
+				L0:	aload_1;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					aload_1;
+					sload_2;
+					sload_3;
+					invokestatic 100;		// mmar/nativo/InternalNativo.GEO_API_getResponseBuffer([BSS)S
+					invokestatic 82;		// uicc/cat_re/Dispatcher.lanzaExcepcionGEO(S)S
+					sreturn;
+		}
+
+	}
+
+	.class public ClassProactiveHandler 13 extends ClassEditHandler {
+
+		.publicMethodTable 25 {
+			equals(Ljava/lang/Object;)Z;
+			getCapacity()S;
+			getLength()S;
+			copy([BSS)S;
+			findTLV(BB)B;
+			getValueLength()S;
+			getValueByte(S)B;
+			getValueShort(S)S;
+			copyValue(S[BSS)S;
+			compareValue(S[BSS)B;
+			findAndCopyValue(B[BS)S;
+			findAndCopyValue(BBS[BSS)S;
+			findAndCompareValue(B[BS)B;
+			findAndCompareValue(BBS[BSS)B;
+			clear()V;
+			appendArray([BSS)V;
+			appendTLV(BB[BSS)V;
+			appendTLV(BB)V;
+			appendTLV(BBB)V;
+			appendTLV(B[BSS)V;
+			appendTLV(BBBB)V;
+			appendTLV(BS)V;
+			appendTLV(BBS)V;
+			appendTLV(BSS)V;
+			appendTLV(B[BSS[BSS)V;
+			init(BBB)V;
+			send()B;
+			initDisplayText(BB[BSS)V;
+			initGetInkey(BB[BSS)V;
+			initGetInput(BB[BSSSS)V;
+			initCloseChannel(B)V;
+			initMoreTime()V;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.implementedInterfaceInfoTable { 
+			.interface 6.0 { 		// uicc/toolkit/ViewHandler
+				2;		// getLength()S
+				3;		// copy([BSS)S
+				4;		// findTLV(BB)B
+				5;		// getValueLength()S
+				6;		// getValueByte(S)B
+				7;		// getValueShort(S)S
+				8;		// copyValue(S[BSS)S
+				9;		// compareValue(S[BSS)B
+				10;		// findAndCopyValue(B[BS)S
+				11;		// findAndCopyValue(BBS[BSS)S
+				12;		// findAndCompareValue(B[BS)B
+				13;		// findAndCompareValue(BBS[BSS)B
+				1;		// getCapacity()S
+			}
+
+			.interface 6.2 { 		// uicc/toolkit/EditHandler
+				2;		// getLength()S
+				3;		// copy([BSS)S
+				4;		// findTLV(BB)B
+				5;		// getValueLength()S
+				6;		// getValueByte(S)B
+				7;		// getValueShort(S)S
+				8;		// copyValue(S[BSS)S
+				9;		// compareValue(S[BSS)B
+				10;		// findAndCopyValue(B[BS)S
+				11;		// findAndCopyValue(BBS[BSS)S
+				12;		// findAndCompareValue(B[BS)B
+				13;		// findAndCompareValue(BBS[BSS)B
+				1;		// getCapacity()S
+				14;		// clear()V
+				15;		// appendArray([BSS)V
+				19;		// appendTLV(B[BSS)V
+				17;		// appendTLV(BB)V
+				21;		// appendTLV(BS)V
+				18;		// appendTLV(BBB)V
+				22;		// appendTLV(BBS)V
+				23;		// appendTLV(BSS)V
+				16;		// appendTLV(BB[BSS)V
+				24;		// appendTLV(B[BSS[BSS)V
+			}
+
+			.interface 6.5 { 		// uicc/toolkit/ProactiveHandler
+				2;		// getLength()S
+				3;		// copy([BSS)S
+				4;		// findTLV(BB)B
+				5;		// getValueLength()S
+				6;		// getValueByte(S)B
+				7;		// getValueShort(S)S
+				8;		// copyValue(S[BSS)S
+				9;		// compareValue(S[BSS)B
+				10;		// findAndCopyValue(B[BS)S
+				11;		// findAndCopyValue(BBS[BSS)S
+				12;		// findAndCompareValue(B[BS)B
+				13;		// findAndCompareValue(BBS[BSS)B
+				1;		// getCapacity()S
+				14;		// clear()V
+				15;		// appendArray([BSS)V
+				19;		// appendTLV(B[BSS)V
+				17;		// appendTLV(BB)V
+				21;		// appendTLV(BS)V
+				18;		// appendTLV(BBB)V
+				22;		// appendTLV(BBS)V
+				23;		// appendTLV(BSS)V
+				16;		// appendTLV(BB[BSS)V
+				24;		// appendTLV(B[BSS[BSS)V
+				25;		// init(BBB)V
+				26;		// send()B
+				27;		// initDisplayText(BB[BSS)V
+				28;		// initGetInkey(BB[BSS)V
+				29;		// initGetInput(BB[BSSSS)V
+				30;		// initCloseChannel(B)V
+				31;		// initMoreTime()V
+			}
+
+		}
+
+		.method public <init>()V 0 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 80;		// uicc/cat_re/ClassEditHandler.<init>()V
+					return;
+		}
+
+		.method public init(BBB)V 25 {
+			.stack 3;
+			.locals 0;
+
+				L0:	sload_1;
+					sload_2;
+					sload_3;
+					invokestatic 101;		// mmar/nativo/InternalNativo.init(BBB)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					return;
+		}
+
+		.method public send()B 26 {
+			.stack 3;
+			.locals 0;
+
+				L0:	getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					s2b;
+					sconst_0;
+					sconst_1;
+					invokestatic 102;		// mmar/nativo/InternalNativo.sendX(SBB)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					s2b;
+					sreturn;
+		}
+
+		.method public initDisplayText(BB[BSS)V 27 {
+			.stack 5;
+			.locals 0;
+
+				L0:	aload_3;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					sload_1;
+					sload_2;
+					aload_3;
+					sload 4;
+					sload 5;
+					invokestatic 103;		// mmar/nativo/InternalNativo.initDisplayText(BB[BSS)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					return;
+		}
+
+		.method public initGetInkey(BB[BSS)V 28 {
+			.stack 5;
+			.locals 0;
+
+				L0:	aload_3;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					sload_1;
+					sload_2;
+					aload_3;
+					sload 4;
+					sload 5;
+					invokestatic 104;		// mmar/nativo/InternalNativo.initGetInKey(BB[BSS)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					return;
+		}
+
+		.method public initGetInput(BB[BSSSS)V 29 {
+			.stack 7;
+			.locals 0;
+
+				L0:	aload_3;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					sload_1;
+					sload_2;
+					aload_3;
+					sload 4;
+					sload 5;
+					sload 6;
+					sload 7;
+					invokestatic 105;		// mmar/nativo/InternalNativo.initGetInput(BB[BSSSS)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					return;
+		}
+
+		.method public initCloseChannel(B)V 30 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sload_1;
+					invokestatic 106;		// mmar/nativo/InternalNativo.initCloseChannel(B)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					return;
+		}
+
+		.method public initMoreTime()V 31 {
+			.stack 1;
+			.locals 0;
+
+				L0:	invokestatic 107;		// mmar/nativo/InternalNativo.initMoreTime()S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					return;
+		}
+
+	}
+
+	.class public ClassProactiveResponseHandler 14 extends ClassViewHandler {
+
+		.publicMethodTable 14 {
+			equals(Ljava/lang/Object;)Z;
+			getCapacity()S;
+			getLength()S;
+			copy([BSS)S;
+			findTLV(BB)B;
+			getValueLength()S;
+			getValueByte(S)B;
+			getValueShort(S)S;
+			copyValue(S[BSS)S;
+			compareValue(S[BSS)B;
+			findAndCopyValue(B[BS)S;
+			findAndCopyValue(BBS[BSS)S;
+			findAndCompareValue(B[BS)B;
+			findAndCompareValue(BBS[BSS)B;
+			getGeneralResult()B;
+			getAdditionalInformationLength()S;
+			copyAdditionalInformation([BSS)S;
+			getItemIdentifier()B;
+			getTextStringLength()S;
+			getTextStringCodingScheme()B;
+			copyTextString([BS)S;
+			getChannelIdentifier()B;
+			getChannelStatus(B)S;
+			copyChannelData([BSS)S;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.implementedInterfaceInfoTable { 
+			.interface 6.0 { 		// uicc/toolkit/ViewHandler
+				2;		// getLength()S
+				3;		// copy([BSS)S
+				4;		// findTLV(BB)B
+				5;		// getValueLength()S
+				6;		// getValueByte(S)B
+				7;		// getValueShort(S)S
+				8;		// copyValue(S[BSS)S
+				9;		// compareValue(S[BSS)B
+				10;		// findAndCopyValue(B[BS)S
+				11;		// findAndCopyValue(BBS[BSS)S
+				12;		// findAndCompareValue(B[BS)B
+				13;		// findAndCompareValue(BBS[BSS)B
+				1;		// getCapacity()S
+			}
+
+			.interface 6.6 { 		// uicc/toolkit/ProactiveResponseHandler
+				2;		// getLength()S
+				3;		// copy([BSS)S
+				4;		// findTLV(BB)B
+				5;		// getValueLength()S
+				6;		// getValueByte(S)B
+				7;		// getValueShort(S)S
+				8;		// copyValue(S[BSS)S
+				9;		// compareValue(S[BSS)B
+				10;		// findAndCopyValue(B[BS)S
+				11;		// findAndCopyValue(BBS[BSS)S
+				12;		// findAndCompareValue(B[BS)B
+				13;		// findAndCompareValue(BBS[BSS)B
+				1;		// getCapacity()S
+				14;		// getGeneralResult()B
+				15;		// getAdditionalInformationLength()S
+				16;		// copyAdditionalInformation([BSS)S
+				17;		// getItemIdentifier()B
+				18;		// getTextStringLength()S
+				19;		// getTextStringCodingScheme()B
+				20;		// copyTextString([BS)S
+				21;		// getChannelIdentifier()B
+				22;		// getChannelStatus(B)S
+				23;		// copyChannelData([BSS)S
+			}
+
+		}
+
+		.method public <init>()V 0 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 49;		// uicc/cat_re/ClassViewHandler.<init>()V
+					return;
+		}
+
+		.method public getGeneralResult()B 14 {
+			.stack 1;
+			.locals 0;
+
+				L0:	invokestatic 108;		// mmar/nativo/InternalNativo.getGeneralResult()S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					s2b;
+					sreturn;
+		}
+
+		.method public getAdditionalInformationLength()S 15 {
+			.stack 1;
+			.locals 0;
+
+				L0:	invokestatic 109;		// mmar/nativo/InternalNativo.getAdditionalInformationLength()S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					sreturn;
+		}
+
+		.method public copyAdditionalInformation([BSS)S 16 {
+			.stack 3;
+			.locals 0;
+
+				L0:	aload_1;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					aload_1;
+					sload_2;
+					sload_3;
+					invokestatic 110;		// mmar/nativo/InternalNativo.copyAdditionalInformation([BSS)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					sreturn;
+		}
+
+		.method public getItemIdentifier()B 17 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					invokestatic 77;		// mmar/nativo/InternalNativo.getItemIdentifier(S)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					s2b;
+					sreturn;
+		}
+
+		.method public getTextStringLength()S 18 {
+			.stack 1;
+			.locals 0;
+
+				L0:	invokestatic 111;		// mmar/nativo/InternalNativo.getTextStringLength()S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					sreturn;
+		}
+
+		.method public getTextStringCodingScheme()B 19 {
+			.stack 1;
+			.locals 0;
+
+				L0:	invokestatic 112;		// mmar/nativo/InternalNativo.getTextStringCodingScheme()S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					s2b;
+					sreturn;
+		}
+
+		.method public copyTextString([BS)S 20 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_1;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					aload_1;
+					sload_2;
+					invokestatic 113;		// mmar/nativo/InternalNativo.copyTextString([BS)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					sreturn;
+		}
+
+		.method public getChannelIdentifier()B 21 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					s2b;
+					invokestatic 78;		// mmar/nativo/InternalNativo.getChannelIdentifier(S)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					s2b;
+					sreturn;
+		}
+
+		.method public getChannelStatus(B)S 22 {
+			.stack 3;
+			.locals 0;
+
+				L0:	getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					sload_1;
+					sconst_1;
+					invokestatic 79;		// mmar/nativo/InternalNativo.getChannelStatus(SBB)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					getfield_s_this 3;		// short uicc/cat_re/ClassViewHandler.idHandler
+					sload_1;
+					sconst_0;
+					invokestatic 79;		// mmar/nativo/InternalNativo.getChannelStatus(SBB)S
+					sreturn;
+		}
+
+		.method public copyChannelData([BSS)S 23 {
+			.stack 3;
+			.locals 0;
+
+				L0:	aload_1;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					aload_1;
+					sload_2;
+					sload_3;
+					invokestatic 114;		// mmar/nativo/InternalNativo.copyChannelData([BSS)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					sreturn;
+		}
+
+	}
+
+	.class public ClassToolkitRegistry 15 extends 0.0 {		// extends java/lang/Object
+
+		.fields {
+			 short context 0;		// S
+		}
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+			setEvent(S)V;
+			setEventList([SSS)V;
+			clearEvent(S)V;
+			isEventSet(S)Z;
+			disableMenuEntry(B)V;
+			enableMenuEntry(B)V;
+			initMenuEntry([BSSBZBS)B;
+			changeMenuEntry(B[BSSBZBS)V;
+			allocateTimer()B;
+			releaseTimer(B)V;
+			requestPollInterval(S)V;
+			getPollInterval()S;
+			allocateServiceIdentifier()B;
+			releaseServiceIdentifier(B)V;
+			registerFileEvent(S[BSS[BSB)V;
+			deregisterFileEvent(S[BSS[BSB)V;
+			registerFileEvent(SLuicc/access/FileView;)V;
+			deregisterFileEvent(SLuicc/access/FileView;)V;
+			setMenuEntryTextAttribute(B[BSS)V;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.implementedInterfaceInfoTable { 
+			.interface 6.9 { 		// uicc/toolkit/ToolkitRegistry
+				1;		// setEvent(S)V
+				2;		// setEventList([SSS)V
+				3;		// clearEvent(S)V
+				4;		// isEventSet(S)Z
+				5;		// disableMenuEntry(B)V
+				6;		// enableMenuEntry(B)V
+				7;		// initMenuEntry([BSSBZBS)B
+				8;		// changeMenuEntry(B[BSSBZBS)V
+				9;		// allocateTimer()B
+				10;		// releaseTimer(B)V
+				11;		// requestPollInterval(S)V
+				12;		// getPollInterval()S
+				13;		// allocateServiceIdentifier()B
+				14;		// releaseServiceIdentifier(B)V
+				15;		// registerFileEvent(S[BSS[BSB)V
+				16;		// deregisterFileEvent(S[BSS[BSB)V
+				17;		// registerFileEvent(SLuicc/access/FileView;)V
+				18;		// deregisterFileEvent(SLuicc/access/FileView;)V
+				19;		// setMenuEntryTextAttribute(B[BSS)V
+			}
+
+		}
+
+		.method public <init>(S)V 0 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 190;		// java/lang/Object.<init>()V
+					aload_0;
+					sload_1;
+					putfield_s 5;		// short uicc/cat_re/ClassToolkitRegistry.context
+					return;
+		}
+
+		.method public setEvent(S)V 1 {
+			.stack 2;
+			.locals 0;
+
+				L0:	getfield_s_this 5;		// short uicc/cat_re/ClassToolkitRegistry.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					sload_1;
+					sconst_1;
+					invokestatic 116;		// mmar/nativo/InternalNativo.setEvent(SB)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					return;
+		}
+
+		.method public setEventList([SSS)V 2 {
+			.stack 4;
+			.locals 0;
+
+				L0:	getfield_s_this 5;		// short uicc/cat_re/ClassToolkitRegistry.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					aload_1;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					aload_1;
+					sload_2;
+					sload_3;
+					sconst_1;
+					invokestatic 117;		// mmar/nativo/InternalNativo.setEventList([SSSB)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					return;
+		}
+
+		.method public clearEvent(S)V 3 {
+			.stack 2;
+			.locals 0;
+
+				L0:	getfield_s_this 5;		// short uicc/cat_re/ClassToolkitRegistry.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					sload_1;
+					sconst_1;
+					invokestatic 118;		// mmar/nativo/InternalNativo.clearEvent(SB)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					return;
+		}
+
+		.method public isEventSet(S)Z 4 {
+			.stack 2;
+			.locals 0;
+
+				L0:	getfield_s_this 5;		// short uicc/cat_re/ClassToolkitRegistry.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					sload_1;
+					sconst_1;
+					invokestatic 119;		// mmar/nativo/InternalNativo.isEventSet(SB)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					ifne L2;
+				L1:	sconst_0;
+					sreturn;
+				L2:	sconst_1;
+					sreturn;
+		}
+
+		.method public disableMenuEntry(B)V 5 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_s_this 5;		// short uicc/cat_re/ClassToolkitRegistry.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					sload_1;
+					invokestatic 120;		// mmar/nativo/InternalNativo.disableMenuEntry(B)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					return;
+		}
+
+		.method public enableMenuEntry(B)V 6 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_s_this 5;		// short uicc/cat_re/ClassToolkitRegistry.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					sload_1;
+					invokestatic 121;		// mmar/nativo/InternalNativo.enableMenuEntry(B)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					return;
+		}
+
+		.method public initMenuEntry([BSSBZBS)B 7 {
+			.stack 7;
+			.locals 0;
+
+				L0:	getfield_s_this 5;		// short uicc/cat_re/ClassToolkitRegistry.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					aload_1;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					aload_1;
+					sload_2;
+					sload_3;
+					sload 4;
+					sload 5;
+					sload 6;
+					sload 7;
+					invokestatic 122;		// mmar/nativo/InternalNativo.initMenuEntry([BSSBZBS)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					s2b;
+					sreturn;
+		}
+
+		.method public changeMenuEntry(B[BSSBZBS)V 8 {
+			.stack 8;
+			.locals 0;
+
+				L0:	getfield_s_this 5;		// short uicc/cat_re/ClassToolkitRegistry.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					aload_2;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					sload_1;
+					aload_2;
+					sload_3;
+					sload 4;
+					sload 5;
+					sload 6;
+					sload 7;
+					sload 8;
+					invokestatic 123;		// mmar/nativo/InternalNativo.changeMenuEntry(B[BSSBZBS)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					return;
+		}
+
+		.method public allocateTimer()B 9 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_s_this 5;		// short uicc/cat_re/ClassToolkitRegistry.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					invokestatic 124;		// mmar/nativo/InternalNativo.allocateTimer()S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					s2b;
+					sreturn;
+		}
+
+		.method public releaseTimer(B)V 10 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_s_this 5;		// short uicc/cat_re/ClassToolkitRegistry.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					sload_1;
+					invokestatic 125;		// mmar/nativo/InternalNativo.releaseTimer(B)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					return;
+		}
+
+		.method public requestPollInterval(S)V 11 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_s_this 5;		// short uicc/cat_re/ClassToolkitRegistry.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					sload_1;
+					invokestatic 126;		// mmar/nativo/InternalNativo.requestPollInterval(S)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					return;
+		}
+
+		.method public getPollInterval()S 12 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_s_this 5;		// short uicc/cat_re/ClassToolkitRegistry.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					invokestatic 127;		// mmar/nativo/InternalNativo.getPollInterval()S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					sreturn;
+		}
+
+		.method public allocateServiceIdentifier()B 13 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_s_this 5;		// short uicc/cat_re/ClassToolkitRegistry.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					invokestatic 128;		// mmar/nativo/InternalNativo.allocateServiceIdentifier()S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					s2b;
+					sreturn;
+		}
+
+		.method public releaseServiceIdentifier(B)V 14 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_s_this 5;		// short uicc/cat_re/ClassToolkitRegistry.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					sload_1;
+					invokestatic 129;		// mmar/nativo/InternalNativo.releaseServiceIdentifier(B)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					return;
+		}
+
+		.method public registerFileEvent(S[BSS[BSB)V 15 {
+			.stack 7;
+			.locals 0;
+
+				L0:	getfield_s_this 5;		// short uicc/cat_re/ClassToolkitRegistry.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					aload_2;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					sload_1;
+					aload_2;
+					sload_3;
+					sload 4;
+					aload 5;
+					sload 6;
+					sload 7;
+					invokestatic 130;		// mmar/nativo/InternalNativo.registerFileEvent(S[BSS[BSB)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					return;
+		}
+
+		.method public deregisterFileEvent(S[BSS[BSB)V 16 {
+			.stack 7;
+			.locals 0;
+
+				L0:	getfield_s_this 5;		// short uicc/cat_re/ClassToolkitRegistry.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					aload_2;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					sload_1;
+					aload_2;
+					sload_3;
+					sload 4;
+					aload 5;
+					sload 6;
+					sload 7;
+					invokestatic 131;		// mmar/nativo/InternalNativo.deregisterFileEvent(S[BSS[BSB)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					return;
+		}
+
+		.method public registerFileEvent(SLuicc/access/FileView;)V 17 {
+			.stack 2;
+			.locals 0;
+
+			.descriptor	Luicc/access/FileView;	2.0;
+
+				L0:	getfield_s_this 5;		// short uicc/cat_re/ClassToolkitRegistry.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					aload_2;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					sload_1;
+					aload_2;
+					invokestatic 132;		// mmar/nativo/InternalNativo.registerFileEventFileView(SLjava/lang/Object;)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					return;
+		}
+
+		.method public deregisterFileEvent(SLuicc/access/FileView;)V 18 {
+			.stack 2;
+			.locals 0;
+
+			.descriptor	Luicc/access/FileView;	2.0;
+
+				L0:	getfield_s_this 5;		// short uicc/cat_re/ClassToolkitRegistry.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					aload_2;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					sload_1;
+					aload_2;
+					invokestatic 133;		// mmar/nativo/InternalNativo.deregisterFileEventFileView(SLjava/lang/Object;)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					return;
+		}
+
+		.method public setMenuEntryTextAttribute(B[BSS)V 19 {
+			.stack 4;
+			.locals 0;
+
+				L0:	getfield_s_this 5;		// short uicc/cat_re/ClassToolkitRegistry.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					aload_2;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					sload_1;
+					aload_2;
+					sload_3;
+					sload 4;
+					invokestatic 134;		// mmar/nativo/InternalNativo.setMenuEntryTextAttribute(B[BSS)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					return;
+		}
+
+	}
+
+	.class public ClassUICCTransportLink 16 extends 0.0 {		// extends java/lang/Object
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+			connect(IIS[BSS)S;
+			disconnect()Z;
+			closeConnection()Z;
+			sendSDU([BSS)Z;
+			getInSDUSize()I;
+			getOutSDUSize()I;
+			isAlive()Z;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.implementedInterfaceInfoTable { 
+			.interface 7.0 { 		// uicc/connection/Observable
+			}
+
+			.interface 7.8 { 		// uicc/connection/UICCTransportLink
+				1;		// connect(IIS[BSS)S
+				2;		// disconnect()Z
+				3;		// closeConnection()Z
+				4;		// sendSDU([BSS)Z
+				5;		// getInSDUSize()I
+				6;		// getOutSDUSize()I
+				7;		// isAlive()Z
+			}
+
+		}
+
+		.method public <init>()V 0 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 190;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public connect(IIS[BSS)S 1 {
+			.stack 8;
+			.locals 0;
+
+				L0:	aload 6;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					iload_1;
+					iload_3;
+					sload 5;
+					aload 6;
+					sload 7;
+					sload 8;
+					invokestatic 135;		// mmar/nativo/InternalNativo.catTpAPI_connect(IIS[BSS)S
+					invokestatic 53;		// uicc/cat_re/Dispatcher.lanzaExcepcionCATTP(S)S
+					sreturn;
+		}
+
+		.method public disconnect()Z 2 {
+			.stack 1;
+			.locals 1;
+
+				L0:	invokestatic 136;		// mmar/nativo/InternalNativo.catTpAPI_disconnect()S
+					invokestatic 53;		// uicc/cat_re/Dispatcher.lanzaExcepcionCATTP(S)S
+					sstore_1;
+					sload_1;
+					ifne L2;
+				L1:	sconst_0;
+					sreturn;
+				L2:	sconst_1;
+					sreturn;
+		}
+
+		.method public closeConnection()Z 3 {
+			.stack 1;
+			.locals 1;
+
+				L0:	invokestatic 137;		// mmar/nativo/InternalNativo.catTpAPI_closeConnection()S
+					invokestatic 53;		// uicc/cat_re/Dispatcher.lanzaExcepcionCATTP(S)S
+					sstore_1;
+					sload_1;
+					ifne L2;
+				L1:	sconst_0;
+					sreturn;
+				L2:	sconst_1;
+					sreturn;
+		}
+
+		.method public sendSDU([BSS)Z 4 {
+			.stack 3;
+			.locals 1;
+
+				L0:	aload_1;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					aload_1;
+					sload_2;
+					sload_3;
+					invokestatic 138;		// mmar/nativo/InternalNativo.catTpAPI_sendSDU([BSS)S
+					invokestatic 53;		// uicc/cat_re/Dispatcher.lanzaExcepcionCATTP(S)S
+					sstore 4;
+					sload 4;
+					ifne L2;
+				L1:	sconst_0;
+					sreturn;
+				L2:	sconst_1;
+					sreturn;
+		}
+
+		.method public getInSDUSize()I 5 {
+			.stack 4;
+			.locals 2;
+
+				L0:	iconst_0;
+					istore_1;
+					invokestatic 139;		// mmar/nativo/InternalNativo.catTpAPI_getInSDUSize()I
+					istore_1;
+					iload_1;
+					iconst_0;
+					icmp;
+					ifge L2;
+				L1:	iload_1;
+					i2s;
+					invokestatic 53;		// uicc/cat_re/Dispatcher.lanzaExcepcionCATTP(S)S
+					s2i;
+					ireturn;
+				L2:	iload_1;
+					ireturn;
+		}
+
+		.method public getOutSDUSize()I 6 {
+			.stack 4;
+			.locals 2;
+
+				L0:	iconst_0;
+					istore_1;
+					invokestatic 140;		// mmar/nativo/InternalNativo.catTpAPI_getOutSDUSize()I
+					istore_1;
+					iload_1;
+					iconst_0;
+					icmp;
+					ifge L2;
+				L1:	iload_1;
+					i2s;
+					invokestatic 53;		// uicc/cat_re/Dispatcher.lanzaExcepcionCATTP(S)S
+					s2i;
+					ireturn;
+				L2:	iload_1;
+					ireturn;
+		}
+
+		.method public isAlive()Z 7 {
+			.stack 1;
+			.locals 1;
+
+				L0:	invokestatic 141;		// mmar/nativo/InternalNativo.catTpAPI_isAlive()S
+					invokestatic 53;		// uicc/cat_re/Dispatcher.lanzaExcepcionCATTP(S)S
+					sstore_1;
+					sload_1;
+					ifne L2;
+				L1:	sconst_0;
+					sreturn;
+				L2:	sconst_1;
+					sreturn;
+		}
+
+	}
+
+	.class public ClassUICCTransportLinkDisconnected 17 extends ClassEvent {
+
+		.publicMethodTable 2 {
+			equals(Ljava/lang/Object;)Z;
+			getObservable()Luicc/connection/Observable;;
+			getReason()S;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.implementedInterfaceInfoTable { 
+			.interface 7.2 { 		// uicc/connection/Event
+				1;		// getObservable()Luicc/connection/Observable;
+			}
+
+			.interface 7.9 { 		// uicc/connection/UICCTransportLinkDisconnected
+				1;		// getObservable()Luicc/connection/Observable;
+				2;		// getReason()S
+			}
+
+		}
+
+		.method public <init>()V 0 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 60;		// uicc/cat_re/ClassEvent.<init>()V
+					return;
+		}
+
+		.method public getReason()S 2 {
+			.stack 1;
+			.locals 0;
+
+				L0:	invokestatic 142;		// mmar/nativo/InternalNativo.catTpAPI_getReason()S
+					sreturn;
+		}
+
+	}
+
+	.class public ClassUSATEnvelopeHandler 18 extends ClassEnvelopeHandler {
+
+		.publicMethodTable 19 {
+			equals(Ljava/lang/Object;)Z;
+			getCapacity()S;
+			getLength()S;
+			copy([BSS)S;
+			findTLV(BB)B;
+			getValueLength()S;
+			getValueByte(S)B;
+			getValueShort(S)S;
+			copyValue(S[BSS)S;
+			compareValue(S[BSS)B;
+			findAndCopyValue(B[BS)S;
+			findAndCopyValue(BBS[BSS)S;
+			findAndCompareValue(B[BS)B;
+			findAndCompareValue(BBS[BSS)B;
+			getTag()B;
+			getSize()S;
+			getItemIdentifier()B;
+			getChannelIdentifier()B;
+			getChannelStatus(B)S;
+			getTPUDLOffset()S;
+			getSecuredDataOffset()S;
+			getSecuredDataLength()S;
+			getUserDataLength()S;
+			getShortMessageOffset()S;
+			getShortMessageLength()S;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.implementedInterfaceInfoTable { 
+			.interface 6.0 { 		// uicc/toolkit/ViewHandler
+				2;		// getLength()S
+				3;		// copy([BSS)S
+				4;		// findTLV(BB)B
+				5;		// getValueLength()S
+				6;		// getValueByte(S)B
+				7;		// getValueShort(S)S
+				8;		// copyValue(S[BSS)S
+				9;		// compareValue(S[BSS)B
+				10;		// findAndCopyValue(B[BS)S
+				11;		// findAndCopyValue(BBS[BSS)S
+				12;		// findAndCompareValue(B[BS)B
+				13;		// findAndCompareValue(BBS[BSS)B
+				1;		// getCapacity()S
+			}
+
+			.interface 6.1 { 		// uicc/toolkit/BERTLVViewHandler
+				2;		// getLength()S
+				3;		// copy([BSS)S
+				4;		// findTLV(BB)B
+				5;		// getValueLength()S
+				6;		// getValueByte(S)B
+				7;		// getValueShort(S)S
+				8;		// copyValue(S[BSS)S
+				9;		// compareValue(S[BSS)B
+				10;		// findAndCopyValue(B[BS)S
+				11;		// findAndCopyValue(BBS[BSS)S
+				12;		// findAndCompareValue(B[BS)B
+				13;		// findAndCompareValue(BBS[BSS)B
+				1;		// getCapacity()S
+				14;		// getTag()B
+				15;		// getSize()S
+			}
+
+			.interface 6.3 { 		// uicc/toolkit/EnvelopeHandler
+				2;		// getLength()S
+				3;		// copy([BSS)S
+				4;		// findTLV(BB)B
+				5;		// getValueLength()S
+				6;		// getValueByte(S)B
+				7;		// getValueShort(S)S
+				8;		// copyValue(S[BSS)S
+				9;		// compareValue(S[BSS)B
+				10;		// findAndCopyValue(B[BS)S
+				11;		// findAndCopyValue(BBS[BSS)S
+				12;		// findAndCompareValue(B[BS)B
+				13;		// findAndCompareValue(BBS[BSS)B
+				1;		// getCapacity()S
+				14;		// getTag()B
+				15;		// getSize()S
+				16;		// getItemIdentifier()B
+				17;		// getChannelIdentifier()B
+				18;		// getChannelStatus(B)S
+			}
+
+			.interface 9.1 { 		// uicc/usim/toolkit/USATEnvelopeHandler
+				2;		// getLength()S
+				3;		// copy([BSS)S
+				4;		// findTLV(BB)B
+				5;		// getValueLength()S
+				6;		// getValueByte(S)B
+				7;		// getValueShort(S)S
+				8;		// copyValue(S[BSS)S
+				9;		// compareValue(S[BSS)B
+				10;		// findAndCopyValue(B[BS)S
+				11;		// findAndCopyValue(BBS[BSS)S
+				12;		// findAndCompareValue(B[BS)B
+				13;		// findAndCompareValue(BBS[BSS)B
+				1;		// getCapacity()S
+				14;		// getTag()B
+				15;		// getSize()S
+				16;		// getItemIdentifier()B
+				17;		// getChannelIdentifier()B
+				18;		// getChannelStatus(B)S
+				19;		// getTPUDLOffset()S
+				20;		// getSecuredDataOffset()S
+				21;		// getSecuredDataLength()S
+				22;		// getUserDataLength()S
+				23;		// getShortMessageOffset()S
+				24;		// getShortMessageLength()S
+			}
+
+		}
+
+		.method public <init>()V 0 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 143;		// uicc/cat_re/ClassEnvelopeHandler.<init>()V
+					return;
+		}
+
+		.method public getTPUDLOffset()S 19 {
+			.stack 1;
+			.locals 0;
+
+				L0:	invokestatic 144;		// mmar/nativo/InternalNativo.getTPUDLOffset()S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					sreturn;
+		}
+
+		.method public getSecuredDataOffset()S 20 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_1;
+					invokestatic 145;		// mmar/nativo/InternalNativo.getSecuredDataOffsetLength(B)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					sreturn;
+		}
+
+		.method public getSecuredDataLength()S 21 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					invokestatic 145;		// mmar/nativo/InternalNativo.getSecuredDataOffsetLength(B)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					sreturn;
+		}
+
+		.method public getUserDataLength()S 22 {
+			.stack 1;
+			.locals 0;
+
+				L0:	invokestatic 146;		// mmar/nativo/InternalNativo.getUserDataLength()S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					sreturn;
+		}
+
+		.method public getShortMessageOffset()S 23 {
+			.stack 1;
+			.locals 0;
+
+				L0:	invokestatic 147;		// mmar/nativo/InternalNativo.getShortMessageOffset()S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					sreturn;
+		}
+
+		.method public getShortMessageLength()S 24 {
+			.stack 1;
+			.locals 0;
+
+				L0:	invokestatic 148;		// mmar/nativo/InternalNativo.getShortMessageLength()S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					sreturn;
+		}
+
+	}
+
+	.class public ClassEnvelopeResponseHandler 19 extends ClassBERTLVEditHandler {
+
+		.publicMethodTable 28 {
+			equals(Ljava/lang/Object;)Z;
+			getCapacity()S;
+			getLength()S;
+			copy([BSS)S;
+			findTLV(BB)B;
+			getValueLength()S;
+			getValueByte(S)B;
+			getValueShort(S)S;
+			copyValue(S[BSS)S;
+			compareValue(S[BSS)B;
+			findAndCopyValue(B[BS)S;
+			findAndCopyValue(BBS[BSS)S;
+			findAndCompareValue(B[BS)B;
+			findAndCompareValue(BBS[BSS)B;
+			clear()V;
+			appendArray([BSS)V;
+			appendTLV(BB[BSS)V;
+			appendTLV(BB)V;
+			appendTLV(BBB)V;
+			appendTLV(B[BSS)V;
+			appendTLV(BBBB)V;
+			appendTLV(BS)V;
+			appendTLV(BBS)V;
+			appendTLV(BSS)V;
+			appendTLV(B[BSS[BSS)V;
+			setTag(B)V;
+			getTag()B;
+			getSize()S;
+			post(Z)V;
+			postAsBERTLV(ZB)V;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.implementedInterfaceInfoTable { 
+			.interface 6.0 { 		// uicc/toolkit/ViewHandler
+				2;		// getLength()S
+				3;		// copy([BSS)S
+				4;		// findTLV(BB)B
+				5;		// getValueLength()S
+				6;		// getValueByte(S)B
+				7;		// getValueShort(S)S
+				8;		// copyValue(S[BSS)S
+				9;		// compareValue(S[BSS)B
+				10;		// findAndCopyValue(B[BS)S
+				11;		// findAndCopyValue(BBS[BSS)S
+				12;		// findAndCompareValue(B[BS)B
+				13;		// findAndCompareValue(BBS[BSS)B
+				1;		// getCapacity()S
+			}
+
+			.interface 6.2 { 		// uicc/toolkit/EditHandler
+				2;		// getLength()S
+				3;		// copy([BSS)S
+				4;		// findTLV(BB)B
+				5;		// getValueLength()S
+				6;		// getValueByte(S)B
+				7;		// getValueShort(S)S
+				8;		// copyValue(S[BSS)S
+				9;		// compareValue(S[BSS)B
+				10;		// findAndCopyValue(B[BS)S
+				11;		// findAndCopyValue(BBS[BSS)S
+				12;		// findAndCompareValue(B[BS)B
+				13;		// findAndCompareValue(BBS[BSS)B
+				1;		// getCapacity()S
+				14;		// clear()V
+				15;		// appendArray([BSS)V
+				19;		// appendTLV(B[BSS)V
+				17;		// appendTLV(BB)V
+				21;		// appendTLV(BS)V
+				18;		// appendTLV(BBB)V
+				22;		// appendTLV(BBS)V
+				23;		// appendTLV(BSS)V
+				16;		// appendTLV(BB[BSS)V
+				24;		// appendTLV(B[BSS[BSS)V
+			}
+
+			.interface 6.4 { 		// uicc/toolkit/EnvelopeResponseHandler
+				2;		// getLength()S
+				3;		// copy([BSS)S
+				4;		// findTLV(BB)B
+				5;		// getValueLength()S
+				6;		// getValueByte(S)B
+				7;		// getValueShort(S)S
+				8;		// copyValue(S[BSS)S
+				9;		// compareValue(S[BSS)B
+				10;		// findAndCopyValue(B[BS)S
+				11;		// findAndCopyValue(BBS[BSS)S
+				12;		// findAndCompareValue(B[BS)B
+				13;		// findAndCompareValue(BBS[BSS)B
+				1;		// getCapacity()S
+				14;		// clear()V
+				15;		// appendArray([BSS)V
+				19;		// appendTLV(B[BSS)V
+				17;		// appendTLV(BB)V
+				21;		// appendTLV(BS)V
+				18;		// appendTLV(BBB)V
+				22;		// appendTLV(BBS)V
+				23;		// appendTLV(BSS)V
+				16;		// appendTLV(BB[BSS)V
+				24;		// appendTLV(B[BSS[BSS)V
+				28;		// post(Z)V
+				29;		// postAsBERTLV(ZB)V
+			}
+
+		}
+
+		.method public <init>()V 0 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 149;		// uicc/cat_re/ClassBERTLVEditHandler.<init>()V
+					return;
+		}
+
+		.method public post(Z)V 28 {
+			.stack 2;
+			.locals 1;
+
+				L0:	getstatic_a 150;		// reference uicc/cat_re/Dispatcher.variablesSistema
+					sconst_5;
+					baload;
+					bspush 9;
+					if_scmpeq L2;
+				L1:	sload_1;
+					sconst_1;
+					if_scmpne L3;
+				L2:	bspush -97;
+					sstore_2;
+					goto L4;
+				L3:	bspush -98;
+					sstore_2;
+				L4:	sload_2;
+					sconst_0;
+					invokestatic 151;		// mmar/nativo/InternalNativo.generateRP(BB)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					return;
+		}
+
+		.method public postAsBERTLV(ZB)V 29 {
+			.stack 2;
+			.locals 1;
+
+				L0:	getstatic_a 150;		// reference uicc/cat_re/Dispatcher.variablesSistema
+					sconst_5;
+					baload;
+					bspush 9;
+					if_scmpeq L2;
+				L1:	sload_1;
+					sconst_1;
+					if_scmpne L3;
+				L2:	bspush -97;
+					sstore_3;
+					goto L4;
+				L3:	bspush -98;
+					sstore_3;
+				L4:	sload_3;
+					sload_2;
+					invokestatic 152;		// mmar/nativo/InternalNativo.postAsBERTLV(BB)S
+					invokestatic 35;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					pop;
+					return;
+		}
+
+	}
+
+	.class public Dispatcher 20 extends 0.0 {		// extends java/lang/Object
+
+		.fields {
+			public static final short JCRE_CONTEXT = 768;		// S
+			public static final byte OFFSET_PROCESSING_SEND = 0;		// B
+			public static final byte OFFSET_ENVELOPE_AVAILABILITY = 1;		// B
+			public static final byte OFFSET_ENVELOPE_RESPONSE_AVAILABILITY = 2;		// B
+			public static final byte OFFSET_ENVELOPE_AVAILABILITY_AUX = 3;		// B
+			public static final byte OFFSET_ENVELOPE_RESPONSE_AVAILABILITY_AUX = 4;		// B
+			public static final byte OFFSET_EVENTO_DISPARO = 5;		// B
+			public static final byte OFFSET_PROFILE_AVAILABLE = 6;		// B
+			public static final byte OFFSET_ISO_EXCEPTION_REPLY_BUSY = 7;		// B
+			public static final byte OFFSET_ISO_EXCEPTION_6F_XX_MSB = 8;		// B
+			public static final byte OFFSET_ISO_EXCEPTION_6F_XX_LSB = 9;		// B
+			public static final byte OFFSET_FILE_SYSTEM_2G = 28;		// B
+			public static final byte OFFSET_REF_TOOLKIT_REG_2G = 30;		// B
+			public static final byte OFFSET_REF_TOOLKIT_REG_3G = 32;		// B
+			public static final byte EVENT_FORMATTED_SDU_CAT_TP = 62;		// B
+			public static final byte EVENT_UNFORMATTED_SDU_CAT_TP = 63;		// B
+			public static final byte EVENT_CAT_TP_LINK_SIGNAL = 64;		// B
+			public static byte[] variablesSistema 0;		// [B
+		}
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method public <init>()V 0 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 190;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public static triggerApplet2G()V 1 {
+			.stack 3;
+			.locals 2;
+
+				L0:	invokestatic 154;		// mmar/nativo/InternalNativo.getToolkitInterface()Ljavacard/framework/Applet;
+					checkcast 0 155;		// T_CLASSORINTERFACE sim/toolkit/ToolkitInterface
+					astore_0;
+				L1:	aload_0;
+					getstatic_a 150;		// reference uicc/cat_re/Dispatcher.variablesSistema
+					sconst_5;
+					baload;
+					invokeinterface 2 155 0;		// sim/toolkit/ToolkitInterface
+				L2:	goto L4;
+				L3:	astore_1;
+				L4:	return;
+			.exceptionTable {
+				// start_block end_block handler_block catch_type_index
+				L1 L2 L3 153;
+			}
+		}
+
+		.method public static triggerApplet3G()V 2 {
+			.stack 6;
+			.locals 4;
+
+				L0:	invokestatic 154;		// mmar/nativo/InternalNativo.getToolkitInterface()Ljavacard/framework/Applet;
+					checkcast 0 157;		// T_CLASSORINTERFACE uicc/toolkit/ToolkitInterface
+					astore_1;
+					getstatic_a 150;		// reference uicc/cat_re/Dispatcher.variablesSistema
+					sconst_5;
+					baload;
+					sstore_0;
+					getstatic_a 150;		// reference uicc/cat_re/Dispatcher.variablesSistema
+					sconst_5;
+					baload;
+					bspush -125;
+					if_scmpgt L2;
+				L1:	sload_0;
+					sspush 255;
+					sand;
+					sstore_0;
+				L2:	aload_1;
+					sload_0;
+					invokeinterface 2 157 0;		// uicc/toolkit/ToolkitInterface
+				L3:	goto L11;
+				L4:	astore_2;
+					aload_2;
+					invokevirtual 158;		// getReason()S
+					sspush -27904;
+					if_scmpne L6;
+				L5:	getstatic_a 150;		// reference uicc/cat_re/Dispatcher.variablesSistema
+					bspush 7;
+					sconst_1;
+					bastore;
+				L6:	aload_2;
+					invokevirtual 158;		// getReason()S
+					sspush 28416;
+					sand;
+					sspush 28416;
+					if_scmpne L9;
+				L7:	getstatic_a 150;		// reference uicc/cat_re/Dispatcher.variablesSistema
+					sconst_5;
+					baload;
+					sconst_2;
+					if_scmpne L9;
+				L8:	getstatic_a 150;		// reference uicc/cat_re/Dispatcher.variablesSistema
+					bspush 9;
+					aload_2;
+					invokevirtual 158;		// getReason()S
+					sspush 255;
+					sand;
+					s2b;
+					bastore;
+					getstatic_a 150;		// reference uicc/cat_re/Dispatcher.variablesSistema
+					bspush 8;
+					aload_2;
+					invokevirtual 158;		// getReason()S
+					s2i;
+					iipush 65280;
+					iand;
+					bipush 8;
+					ishr;
+					i2b;
+					bastore;
+				L9:	goto L11;
+				L10:	astore_3;
+				L11:	return;
+			.exceptionTable {
+				// start_block end_block handler_block catch_type_index
+				L2 L3 L4 156;
+				L2 L3 L10 153;
+			}
+		}
+
+		.method public static triggerRemoteSecurity()V 3 {
+			.stack 4;
+			.locals 6;
+
+				L0:	invokestatic 159;		// mmar/nativo/InternalNativo.getSecurityInterface()Ljavacard/framework/Applet;
+					astore_0;
+					invokestatic 160;		// mmar/nativo/InternalNativo.getSecurityBuffer()[B
+					astore_1;
+					invokestatic 161;		// mmar/nativo/InternalNativo.getSecurityOffset()S
+					sstore_2;
+					invokestatic 162;		// mmar/nativo/InternalNativo.getSecurityLength()S
+					sstore_3;
+				L1:	aload_0;
+					checkcast 0 163;		// T_CLASSORINTERFACE uicc/utilremoto/SecureRemoteInterface
+					aload_1;
+					checkcast 11 0;		// T_BYTE
+					sload_2;
+					sload_3;
+					invokeinterface 4 163 0;		// uicc/utilremoto/SecureRemoteInterface
+					sstore 4;
+					sload 4;
+					invokestatic 164;		// mmar/nativo/InternalNativo.setResultRemoteInterface(B)B
+					pop;
+				L2:	goto L4;
+				L3:	astore 5;
+					sconst_m1;
+					invokestatic 164;		// mmar/nativo/InternalNativo.setResultRemoteInterface(B)B
+					pop;
+				L4:	return;
+			.exceptionTable {
+				// start_block end_block handler_block catch_type_index
+				L1 L2 L3 153;
+			}
+		}
+
+		.method public static triggerCATTP()V 4 {
+			.stack 2;
+			.locals 2;
+
+				L0:	invokestatic 58;		// mmar/nativo/InternalNativo.CatTpObserverObject()Ljava/lang/Object;
+					checkcast 0 166;		// T_CLASSORINTERFACE uicc/connection/Observer
+					astore_0;
+				L1:	aload_0;
+					invokestatic 167;		// mmar/nativo/InternalNativo.CatTpEventObject()Ljava/lang/Object;
+					checkcast 0 168;		// T_CLASSORINTERFACE uicc/connection/Event
+					invokeinterface 2 166 0;		// uicc/connection/Observer
+				L2:	goto L4;
+				L3:	astore_1;
+				L4:	return;
+			.exceptionTable {
+				// start_block end_block handler_block catch_type_index
+				L1 L2 L3 165;
+			}
+		}
+
+		.method public static triggerGEOLOCATIONLISTENER()V 5 {
+			.stack 2;
+			.locals 3;
+
+				L0:	sconst_5;
+					aconst_null;
+					invokestatic 92;		// mmar/nativo/InternalNativo.GEO_API_get_set_GeoLocationObject(BLjava/lang/Object;)Ljava/lang/Object;
+					checkcast 0 170;		// T_CLASSORINTERFACE uicc/usim/geolocation/GeoLocationEventListener
+					astore_0;
+					sconst_2;
+					aconst_null;
+					invokestatic 92;		// mmar/nativo/InternalNativo.GEO_API_get_set_GeoLocationObject(BLjava/lang/Object;)Ljava/lang/Object;
+					checkcast 0 93;		// T_CLASSORINTERFACE uicc/usim/geolocation/GeoLocationInfo
+					astore_1;
+				L1:	aload_0;
+					aload_1;
+					invokeinterface 2 170 0;		// uicc/usim/geolocation/GeoLocationEventListener
+				L2:	goto L4;
+				L3:	astore_2;
+				L4:	return;
+			.exceptionTable {
+				// start_block end_block handler_block catch_type_index
+				L1 L2 L3 169;
+			}
+		}
+
+		.method public static triggerSUCI()V 6 {
+			.stack 4;
+			.locals 6;
+
+				L0:	invokestatic 171;		// mmar/nativo/InternalNativo.getAppBuffer()[B
+					astore_1;
+					sconst_5;
+					sstore_2;
+					sspush 255;
+					sload_2;
+					ssub;
+					sstore_3;
+					sload_3;
+					sstore 4;
+					invokestatic 172;		// mmar/nativo/InternalNativo.getSUCIAppInterface()Ljava/lang/Object;
+					checkcast 0 173;		// T_CLASSORINTERFACE uicc/usim/suci/SUCICalculator
+					astore_0;
+				L1:	aload_0;
+					aload_1;
+					sload_2;
+					sload_3;
+					invokeinterface 4 173 0;		// uicc/usim/suci/SUCICalculator
+					sstore_3;
+					sload_3;
+					iflt L3;
+				L2:	sload_3;
+					sload 4;
+					if_scmple L4;
+				L3:	aload_1;
+					sspush 27013;
+					sspush 27013;
+					invokestatic 174;		// mmar/nativo/InternalNativo.SUCI_API_getSUCI([BSS)S
+					pop;
+					goto L5;
+				L4:	aload_1;
+					sload_2;
+					sload_3;
+					invokestatic 174;		// mmar/nativo/InternalNativo.SUCI_API_getSUCI([BSS)S
+					pop;
+				L5:	goto L7;
+				L6:	astore 5;
+					aload_1;
+					sspush 27013;
+					sspush 27013;
+					invokestatic 174;		// mmar/nativo/InternalNativo.SUCI_API_getSUCI([BSS)S
+					pop;
+				L7:	return;
+			.exceptionTable {
+				// start_block end_block handler_block catch_type_index
+				L1 L5 L6 153;
+			}
+		}
+
+		.method public static triggerELFUpgrade()S 7 {
+			.stack 2;
+			.locals 3;
+
+				L0:	invokestatic 175;		// mmar/nativojc/InternalNativoJavaCard.getELFHandler()Ljava/lang/Object;
+					astore_0;
+					aload_0;
+					instanceof 0 176;		// T_CLASSORINTERFACE org/globalplatform/upgrade/OnUpgradeListener
+					ifeq_w L16;
+				L1:	invokestatic 177;		// mmar/nativojc/InternalNativoJavaCard.getELFState()B
+					stableswitch L15 0 4 L2 L5 L15 L9 L12;
+				L2:	aload_0;
+					checkcast 0 176;		// T_CLASSORINTERFACE org/globalplatform/upgrade/OnUpgradeListener
+					invokeinterface 1 176 0;		// org/globalplatform/upgrade/OnUpgradeListener
+					astore_1;
+					aload_1;
+					invokestatic 178;		// mmar/nativojc/InternalNativoJavaCard.setELFElement(Ljava/lang/Object;)V
+				L3:	goto L16;
+				L4:	astore_2;
+					aload_2;
+					invokevirtual 158;		// getReason()S
+					invokestatic 179;		// javacard/framework/ISOException.throwIt(S)V
+					aload_2;
+					invokevirtual 158;		// getReason()S
+					sreturn;
+				L5:	invokestatic 180;		// mmar/nativojc/InternalNativoJavaCard.getELFElement()Ljava/lang/Object;
+					checkcast 0 181;		// T_CLASSORINTERFACE org/globalplatform/upgrade/Element
+					astore_1;
+					aload_1;
+					ifnull L7;
+				L6:	aload_0;
+					checkcast 0 176;		// T_CLASSORINTERFACE org/globalplatform/upgrade/OnUpgradeListener
+					aload_1;
+					invokeinterface 2 176 2;		// org/globalplatform/upgrade/OnUpgradeListener
+				L7:	goto L16;
+				L8:	astore_2;
+					aload_2;
+					invokevirtual 158;		// getReason()S
+					invokestatic 179;		// javacard/framework/ISOException.throwIt(S)V
+					aload_2;
+					invokevirtual 158;		// getReason()S
+					sreturn;
+				L9:	aload_0;
+					checkcast 0 176;		// T_CLASSORINTERFACE org/globalplatform/upgrade/OnUpgradeListener
+					invokeinterface 1 176 1;		// org/globalplatform/upgrade/OnUpgradeListener
+				L10:	goto L16;
+				L11:	astore_2;
+					aload_2;
+					invokevirtual 158;		// getReason()S
+					invokestatic 179;		// javacard/framework/ISOException.throwIt(S)V
+					aload_2;
+					invokevirtual 158;		// getReason()S
+					sreturn;
+				L12:	aload_0;
+					checkcast 0 176;		// T_CLASSORINTERFACE org/globalplatform/upgrade/OnUpgradeListener
+					invokeinterface 1 176 3;		// org/globalplatform/upgrade/OnUpgradeListener
+				L13:	goto L16;
+				L14:	astore_2;
+					aload_2;
+					invokevirtual 158;		// getReason()S
+					invokestatic 179;		// javacard/framework/ISOException.throwIt(S)V
+					aload_2;
+					invokevirtual 158;		// getReason()S
+					sreturn;
+				L15:	sspush 27013;
+					invokestatic 179;		// javacard/framework/ISOException.throwIt(S)V
+					sspush 27013;
+					sreturn;
+				L16:	sconst_0;
+					sreturn;
+			.exceptionTable {
+				// start_block end_block handler_block catch_type_index
+				L2 L3 L4 156;
+				L5 L7 L8 156;
+				L9 L10 L11 156;
+				L12 L13 L14 156;
+			}
+		}
+
+		.method public static lanzaExcepcion2G(S)S 8 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sload_0;
+					iflt L2;
+				L1:	sload_0;
+					sreturn;
+				L2:	sload_0;
+					slookupswitch L7 8 -32766 L5 -32764 L3 -32762 L6 -32760 L4 -31744 L6 -26368 L5 -24576 L4 -16384 L3;
+				L3:	sconst_5;
+					invokestatic 29;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 30;		// T_CLASSORINTERFACE java/lang/NullPointerException
+					athrow;
+				L4:	sconst_3;
+					invokestatic 182;		// javacard/framework/TransactionException.throwIt(S)V
+				L5:	sconst_1;
+					invokestatic 29;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 31;		// T_CLASSORINTERFACE java/lang/ArrayIndexOutOfBoundsException
+					athrow;
+				L6:	bspush 6;
+					invokestatic 29;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 183;		// T_CLASSORINTERFACE java/lang/SecurityException
+					athrow;
+				L7:	sload_0;
+					sneg;
+					invokestatic 184;		// sim/toolkit/ToolkitException.throwIt(S)V
+					sconst_0;
+					sreturn;
+		}
+
+		.method public static lanzaExcepcion3G(S)S 9 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sload_0;
+					iflt L2;
+				L1:	sload_0;
+					sreturn;
+				L2:	sload_0;
+					slookupswitch L9 10 -32766 L5 -32764 L3 -32762 L6 -32760 L4 -31744 L6 -26368 L5 -24576 L4 -24320 L7 -24064 L8 -16384 L3;
+				L3:	sconst_5;
+					invokestatic 29;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 30;		// T_CLASSORINTERFACE java/lang/NullPointerException
+					athrow;
+				L4:	sconst_3;
+					invokestatic 182;		// javacard/framework/TransactionException.throwIt(S)V
+				L5:	sconst_1;
+					invokestatic 29;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 31;		// T_CLASSORINTERFACE java/lang/ArrayIndexOutOfBoundsException
+					athrow;
+				L6:	bspush 6;
+					invokestatic 29;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 183;		// T_CLASSORINTERFACE java/lang/SecurityException
+					athrow;
+				L7:	sconst_3;
+					invokestatic 185;		// javacard/framework/APDUException.throwIt(S)V
+				L8:	sconst_1;
+					invokestatic 63;		// javacard/framework/SystemException.throwIt(S)V
+				L9:	sload_0;
+					sneg;
+					invokestatic 186;		// uicc/toolkit/ToolkitException.throwIt(S)V
+					sconst_0;
+					sreturn;
+		}
+
+		.method public static lanzaExcepcionCATTP(S)S 10 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sload_0;
+					iflt L2;
+				L1:	sload_0;
+					sreturn;
+				L2:	sload_0;
+					slookupswitch L6 6 -32766 L4 -32764 L3 -32762 L5 -31744 L5 -26368 L4 -16384 L3;
+				L3:	sconst_5;
+					invokestatic 29;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 30;		// T_CLASSORINTERFACE java/lang/NullPointerException
+					athrow;
+				L4:	sconst_1;
+					invokestatic 29;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 31;		// T_CLASSORINTERFACE java/lang/ArrayIndexOutOfBoundsException
+					athrow;
+				L5:	bspush 6;
+					invokestatic 29;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 183;		// T_CLASSORINTERFACE java/lang/SecurityException
+					athrow;
+				L6:	sload_0;
+					sneg;
+					invokestatic 187;		// uicc/connection/ConnectionException.throwIt(S)V
+					sconst_0;
+					sreturn;
+		}
+
+		.method public static lanzaExcepcionGEO(S)S 11 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sload_0;
+					iflt L2;
+				L1:	sload_0;
+					sreturn;
+				L2:	sload_0;
+					slookupswitch L7 8 -32766 L4 -32764 L3 -32762 L6 -32760 L5 -31744 L6 -26368 L4 -24576 L5 -16384 L3;
+				L3:	sconst_5;
+					invokestatic 29;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 30;		// T_CLASSORINTERFACE java/lang/NullPointerException
+					athrow;
+				L4:	sconst_1;
+					invokestatic 29;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 31;		// T_CLASSORINTERFACE java/lang/ArrayIndexOutOfBoundsException
+					athrow;
+				L5:	sconst_3;
+					invokestatic 182;		// javacard/framework/TransactionException.throwIt(S)V
+				L6:	bspush 6;
+					invokestatic 29;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 183;		// T_CLASSORINTERFACE java/lang/SecurityException
+					athrow;
+				L7:	sload_0;
+					sneg;
+					invokestatic 188;		// uicc/usim/geolocation/GeoLocationException.throwIt(S)V
+					sconst_0;
+					sreturn;
+		}
+
+		.method public static lanzaExceptionSUCI(S)S 12 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sload_0;
+					iflt L2;
+				L1:	sload_0;
+					sreturn;
+				L2:	sload_0;
+					slookupswitch L5 2 -24064 L4 -16384 L3;
+				L3:	sconst_5;
+					invokestatic 29;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 30;		// T_CLASSORINTERFACE java/lang/NullPointerException
+					athrow;
+				L4:	sconst_1;
+					invokestatic 63;		// javacard/framework/SystemException.throwIt(S)V
+				L5:	sload_0;
+					sneg;
+					invokestatic 189;		// uicc/usim/suci/SUCIException.throwIt(S)V
+					sconst_0;
+					sreturn;
+		}
+
+	}
+
+	.class public FileSystem 21 extends 0.0 {		// extends java/lang/Object
+
+		.shareable;
+
+		.fields {
+			 byte[] AID_AccessDomain 0;		// [B
+			static byte[] fileContext;		// [B
+		}
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+			select(S[BSS)S;
+			select(S)V;
+			status([BSS)S;
+			readBinary(S[BSS)S;
+			updateBinary(S[BSS)V;
+			readRecord(SBS[BSS)S;
+			updateRecord(SBS[BSS)V;
+			seek(B[BSS)S;
+			increase([BS[BS)S;
+			invalidate()V;
+			rehabilitate()V;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.implementedInterfaceInfoTable { 
+			.interface 1.2 { 		// javacard/framework/Shareable
+			}
+
+			.interface 14.0 { 		// sim/access/SIMView
+				3;		// status([BSS)S
+				9;		// increase([BS[BS)S
+				10;		// invalidate()V
+				11;		// rehabilitate()V
+				6;		// readRecord(SBS[BSS)S
+				7;		// updateRecord(SBS[BSS)V
+				1;		// select(S[BSS)S
+				2;		// select(S)V
+				8;		// seek(B[BSS)S
+				4;		// readBinary(S[BSS)S
+				5;		// updateBinary(S[BSS)V
+			}
+
+		}
+
+		.method public <init>()V 0 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 190;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public <init>(B[B)V 1 {
+			.stack 6;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 190;		// java/lang/Object.<init>()V
+					aload_0;
+					sconst_5;
+					newarray 11;
+					putfield_a 6;		// reference uicc/cat_re/FileSystem.AID_AccessDomain
+					getstatic_a 191;		// reference uicc/cat_re/FileSystem.fileContext
+					sconst_0;
+					getstatic_a 191;		// reference uicc/cat_re/FileSystem.fileContext
+					arraylength;
+					sconst_0;
+					invokestatic 192;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
+					pop;
+					aload_2;
+					sconst_0;
+					getfield_a_this 6;		// reference uicc/cat_re/FileSystem.AID_AccessDomain
+					sconst_1;
+					sconst_4;
+					sconst_1;
+					invokestatic 7;		// mmar/nativojc/InternalNativoJavaCard.arrayCopy([BS[BSSB)S
+					pop;
+					getfield_a_this 6;		// reference uicc/cat_re/FileSystem.AID_AccessDomain
+					sconst_0;
+					sload_1;
+					bastore;
+					return;
+		}
+
+		.method public select(S[BSS)S 1 {
+			.stack 6;
+			.locals 1;
+
+				L0:	getfield_a_this 6;		// reference uicc/cat_re/FileSystem.AID_AccessDomain
+					getstatic_a 191;		// reference uicc/cat_re/FileSystem.fileContext
+					sload_1;
+					aload_2;
+					sload_3;
+					sload 4;
+					invokestatic 193;		// mmar/nativo/InternalNativo.FS_select1([B[BS[BSS)S
+					sstore 5;
+					sload 5;
+					ifge L2;
+				L1:	sload 5;
+					invokestatic 194;		// uicc/cat_re/FileSystem.lanzaExcepcion(S)V
+				L2:	sload 5;
+					sreturn;
+		}
+
+		.method public select(S)V 2 {
+			.stack 3;
+			.locals 1;
+
+				L0:	getfield_a_this 6;		// reference uicc/cat_re/FileSystem.AID_AccessDomain
+					getstatic_a 191;		// reference uicc/cat_re/FileSystem.fileContext
+					sload_1;
+					invokestatic 195;		// mmar/nativo/InternalNativo.FS_select2([B[BS)S
+					sstore_2;
+					sload_2;
+					ifge L2;
+				L1:	sload_2;
+					invokestatic 194;		// uicc/cat_re/FileSystem.lanzaExcepcion(S)V
+				L2:	return;
+		}
+
+		.method public status([BSS)S 3 {
+			.stack 5;
+			.locals 1;
+
+				L0:	aload_1;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					getfield_a_this 6;		// reference uicc/cat_re/FileSystem.AID_AccessDomain
+					getstatic_a 191;		// reference uicc/cat_re/FileSystem.fileContext
+					aload_1;
+					sload_2;
+					sload_3;
+					invokestatic 196;		// mmar/nativo/InternalNativo.FS_status([B[B[BSS)S
+					sstore 4;
+					sload 4;
+					ifge L2;
+				L1:	sload 4;
+					invokestatic 194;		// uicc/cat_re/FileSystem.lanzaExcepcion(S)V
+				L2:	sload 4;
+					sreturn;
+		}
+
+		.method public readBinary(S[BSS)S 4 {
+			.stack 6;
+			.locals 1;
+
+				L0:	aload_2;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					getfield_a_this 6;		// reference uicc/cat_re/FileSystem.AID_AccessDomain
+					getstatic_a 191;		// reference uicc/cat_re/FileSystem.fileContext
+					sload_1;
+					aload_2;
+					sload_3;
+					sload 4;
+					invokestatic 197;		// mmar/nativo/InternalNativo.FS_readBinary([B[BS[BSS)S
+					sstore 5;
+					sload 5;
+					ifge L2;
+				L1:	sload 5;
+					invokestatic 194;		// uicc/cat_re/FileSystem.lanzaExcepcion(S)V
+				L2:	sload 5;
+					sreturn;
+		}
+
+		.method public updateBinary(S[BSS)V 5 {
+			.stack 6;
+			.locals 1;
+
+				L0:	aload_2;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					getfield_a_this 6;		// reference uicc/cat_re/FileSystem.AID_AccessDomain
+					getstatic_a 191;		// reference uicc/cat_re/FileSystem.fileContext
+					sload_1;
+					aload_2;
+					sload_3;
+					sload 4;
+					invokestatic 198;		// mmar/nativo/InternalNativo.FS_updateBinary([B[BS[BSS)S
+					sstore 5;
+					sload 5;
+					ifge L2;
+				L1:	sload 5;
+					invokestatic 194;		// uicc/cat_re/FileSystem.lanzaExcepcion(S)V
+				L2:	return;
+		}
+
+		.method public readRecord(SBS[BSS)S 6 {
+			.stack 8;
+			.locals 1;
+
+				L0:	aload 4;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					getfield_a_this 6;		// reference uicc/cat_re/FileSystem.AID_AccessDomain
+					getstatic_a 191;		// reference uicc/cat_re/FileSystem.fileContext
+					sload_1;
+					sload_2;
+					sload_3;
+					aload 4;
+					sload 5;
+					sload 6;
+					invokestatic 199;		// mmar/nativo/InternalNativo.FS_readRecord([B[BSBS[BSS)S
+					sstore 7;
+					sload 7;
+					ifge L2;
+				L1:	sload 7;
+					invokestatic 194;		// uicc/cat_re/FileSystem.lanzaExcepcion(S)V
+				L2:	sload 7;
+					sreturn;
+		}
+
+		.method public updateRecord(SBS[BSS)V 7 {
+			.stack 8;
+			.locals 1;
+
+				L0:	aload 4;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					getfield_a_this 6;		// reference uicc/cat_re/FileSystem.AID_AccessDomain
+					getstatic_a 191;		// reference uicc/cat_re/FileSystem.fileContext
+					sload_1;
+					sload_2;
+					sload_3;
+					aload 4;
+					sload 5;
+					sload 6;
+					invokestatic 200;		// mmar/nativo/InternalNativo.FS_updateRecord([B[BSBS[BSS)S
+					sstore 7;
+					sload 7;
+					ifge L2;
+				L1:	sload 7;
+					invokestatic 194;		// uicc/cat_re/FileSystem.lanzaExcepcion(S)V
+				L2:	return;
+		}
+
+		.method public seek(B[BSS)S 8 {
+			.stack 6;
+			.locals 1;
+
+				L0:	aload_2;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					getfield_a_this 6;		// reference uicc/cat_re/FileSystem.AID_AccessDomain
+					getstatic_a 191;		// reference uicc/cat_re/FileSystem.fileContext
+					sload_1;
+					aload_2;
+					sload_3;
+					sload 4;
+					invokestatic 201;		// mmar/nativo/InternalNativo.FS_seek([B[BB[BSS)S
+					sstore 5;
+					sload 5;
+					ifge L2;
+				L1:	sload 5;
+					invokestatic 194;		// uicc/cat_re/FileSystem.lanzaExcepcion(S)V
+				L2:	sload 5;
+					sreturn;
+		}
+
+		.method public increase([BS[BS)S 9 {
+			.stack 6;
+			.locals 1;
+
+				L0:	aload_1;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					aload_3;
+					invokestatic 37;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					getfield_a_this 6;		// reference uicc/cat_re/FileSystem.AID_AccessDomain
+					getstatic_a 191;		// reference uicc/cat_re/FileSystem.fileContext
+					aload_1;
+					sload_2;
+					aload_3;
+					sload 4;
+					invokestatic 202;		// mmar/nativo/InternalNativo.FS_increase([B[B[BS[BS)S
+					sstore 5;
+					sload 5;
+					ifge L2;
+				L1:	sload 5;
+					invokestatic 194;		// uicc/cat_re/FileSystem.lanzaExcepcion(S)V
+				L2:	sload 5;
+					sreturn;
+		}
+
+		.method public invalidate()V 10 {
+			.stack 2;
+			.locals 1;
+
+				L0:	getfield_a_this 6;		// reference uicc/cat_re/FileSystem.AID_AccessDomain
+					getstatic_a 191;		// reference uicc/cat_re/FileSystem.fileContext
+					invokestatic 203;		// mmar/nativo/InternalNativo.FS_invalidate([B[B)S
+					sstore_1;
+					sload_1;
+					ifge L2;
+				L1:	sload_1;
+					invokestatic 194;		// uicc/cat_re/FileSystem.lanzaExcepcion(S)V
+				L2:	return;
+		}
+
+		.method public rehabilitate()V 11 {
+			.stack 2;
+			.locals 1;
+
+				L0:	getfield_a_this 6;		// reference uicc/cat_re/FileSystem.AID_AccessDomain
+					getstatic_a 191;		// reference uicc/cat_re/FileSystem.fileContext
+					invokestatic 204;		// mmar/nativo/InternalNativo.FS_rehabilitate([B[B)S
+					sstore_1;
+					sload_1;
+					ifge L2;
+				L1:	sload_1;
+					invokestatic 194;		// uicc/cat_re/FileSystem.lanzaExcepcion(S)V
+				L2:	return;
+		}
+
+		.method public static lanzaExcepcion(S)V 2 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sload_0;
+					slookupswitch L3 4 -32766 L2 -32764 L1 -26368 L2 -16384 L1;
+				L1:	sconst_5;
+					invokestatic 29;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 30;		// T_CLASSORINTERFACE java/lang/NullPointerException
+					athrow;
+				L2:	sconst_1;
+					invokestatic 29;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 31;		// T_CLASSORINTERFACE java/lang/ArrayIndexOutOfBoundsException
+					athrow;
+				L3:	sload_0;
+					sneg;
+					invokestatic 205;		// sim/access/SIMViewException.throwIt(S)V
+					return;
+		}
+
+	}
+
+	.class public AdminFileView_Class 22 extends FileView_Class {
+
+		.shareable;
+
+		.publicMethodTable 17 {
+			equals(Ljava/lang/Object;)Z;
+			retrieveData(II[BSS)I;
+			getTAGList(B[ISS)I;
+			setData(IBI[BSS)I;
+			deleteData(I)V;
+			select(S[BSS)S;
+			select(S)V;
+			select(B)V;
+			status([BSS)S;
+			readBinary(S[BSS)S;
+			updateBinary(S[BSS)V;
+			readRecord(SBS[BSS)S;
+			updateRecord(SBS[BSS)V;
+			searchRecord(BSS[BSS[SSS)S;
+			increase([BSS[BS)S;
+			deactivateFile()V;
+			activateFile()V;
+			deleteFile(S)V;
+			createFile(Luicc/toolkit/ViewHandler;)V;
+			resizeFile(Luicc/toolkit/ViewHandler;)V;
+		}
+
+		.packageMethodTable 1 {
+			getFileContextArray()[B;
+		}
+
+		.implementedInterfaceInfoTable { 
+			.interface 1.2 { 		// javacard/framework/Shareable
+			}
+
+			.interface 2.0 { 		// uicc/access/FileView
+				5;		// select(S[BSS)S
+				6;		// select(S)V
+				7;		// select(B)V
+				8;		// status([BSS)S
+				9;		// readBinary(S[BSS)S
+				10;		// updateBinary(S[BSS)V
+				11;		// readRecord(SBS[BSS)S
+				12;		// updateRecord(SBS[BSS)V
+				13;		// searchRecord(BSS[BSS[SSS)S
+				14;		// increase([BSS[BS)S
+				15;		// deactivateFile()V
+				16;		// activateFile()V
+			}
+
+			.interface 15.0 { 		// uicc/access/fileadministration/AdminFileView
+				5;		// select(S[BSS)S
+				6;		// select(S)V
+				7;		// select(B)V
+				8;		// status([BSS)S
+				9;		// readBinary(S[BSS)S
+				10;		// updateBinary(S[BSS)V
+				11;		// readRecord(SBS[BSS)S
+				12;		// updateRecord(SBS[BSS)V
+				13;		// searchRecord(BSS[BSS[SSS)S
+				14;		// increase([BSS[BS)S
+				15;		// deactivateFile()V
+				16;		// activateFile()V
+				17;		// deleteFile(S)V
+				18;		// createFile(Luicc/toolkit/ViewHandler;)V
+				19;		// resizeFile(Luicc/toolkit/ViewHandler;)V
+			}
+
+			.interface 3.0 { 		// uicc/access/bertlvfile/BERTLVFileView
+				5;		// select(S[BSS)S
+				6;		// select(S)V
+				7;		// select(B)V
+				8;		// status([BSS)S
+				9;		// readBinary(S[BSS)S
+				10;		// updateBinary(S[BSS)V
+				11;		// readRecord(SBS[BSS)S
+				12;		// updateRecord(SBS[BSS)V
+				13;		// searchRecord(BSS[BSS[SSS)S
+				14;		// increase([BSS[BS)S
+				15;		// deactivateFile()V
+				16;		// activateFile()V
+				1;		// retrieveData(II[BSS)I
+				2;		// getTAGList(B[ISS)I
+				3;		// setData(IBI[BSS)I
+				4;		// deleteData(I)V
+			}
+
+			.interface 3.1 { 		// uicc/access/bertlvfile/AdminBERTLVFileView
+				5;		// select(S[BSS)S
+				6;		// select(S)V
+				7;		// select(B)V
+				8;		// status([BSS)S
+				9;		// readBinary(S[BSS)S
+				10;		// updateBinary(S[BSS)V
+				11;		// readRecord(SBS[BSS)S
+				12;		// updateRecord(SBS[BSS)V
+				13;		// searchRecord(BSS[BSS[SSS)S
+				14;		// increase([BSS[BS)S
+				15;		// deactivateFile()V
+				16;		// activateFile()V
+				1;		// retrieveData(II[BSS)I
+				2;		// getTAGList(B[ISS)I
+				3;		// setData(IBI[BSS)I
+				4;		// deleteData(I)V
+				17;		// deleteFile(S)V
+				18;		// createFile(Luicc/toolkit/ViewHandler;)V
+				19;		// resizeFile(Luicc/toolkit/ViewHandler;)V
+			}
+
+		}
+
+		.method public <init>(BB[B)V 0 {
+			.stack 6;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 206;		// uicc/cat_re/FileView_Class.<init>()V
+					aload_0;
+					sconst_5;
+					newarray 11;
+					putfield_a 0;		// reference uicc/cat_re/FileView_Class.AID_AccessDomain
+					sload_1;
+					stableswitch L4 0 2 L1 L2 L3;
+				L1:	aload_0;
+					bspush 16;
+					newarray 11;
+					putfield_a 1;		// reference uicc/cat_re/FileView_Class.fileContext
+					goto L5;
+				L2:	aload_0;
+					bspush 16;
+					sconst_1;
+					invokestatic 33;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
+					putfield_a 1;		// reference uicc/cat_re/FileView_Class.fileContext
+					goto L5;
+				L3:	aload_0;
+					bspush 16;
+					sconst_2;
+					invokestatic 33;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
+					putfield_a 1;		// reference uicc/cat_re/FileView_Class.fileContext
+					goto L5;
+				L4:	sconst_1;
+					invokestatic 63;		// javacard/framework/SystemException.throwIt(S)V
+				L5:	aload_0;
+					invokestatic 115;		// mmar/nativojc/InternalNativoJavaCard.getCurrentFrameContext()S
+					putfield_s 2;		// short uicc/cat_re/FileView_Class.context
+					getfield_a_this 0;		// reference uicc/cat_re/FileView_Class.AID_AccessDomain
+					sconst_0;
+					sload_2;
+					bastore;
+					aload_3;
+					sconst_0;
+					getfield_a_this 0;		// reference uicc/cat_re/FileView_Class.AID_AccessDomain
+					sconst_1;
+					sconst_4;
+					sconst_1;
+					invokestatic 7;		// mmar/nativojc/InternalNativoJavaCard.arrayCopy([BS[BSSB)S
+					pop;
+					sload_2;
+					getfield_a_this 1;		// reference uicc/cat_re/FileView_Class.fileContext
+					invokestatic 8;		// mmar/nativo/InternalNativo.setDefaultPath(B[B)V
+					getfield_a_this 0;		// reference uicc/cat_re/FileView_Class.AID_AccessDomain
+					sconst_0;
+					sconst_1;
+					invokestatic 9;		// mmar/nativojc/InternalNativoJavaCard.setAsJCREEntryPoint(Ljava/lang/Object;BB)S
+					pop;
+					sload_1;
+					sconst_2;
+					if_scmpeq L7;
+				L6:	getfield_a_this 1;		// reference uicc/cat_re/FileView_Class.fileContext
+					sconst_0;
+					sconst_1;
+					invokestatic 9;		// mmar/nativojc/InternalNativoJavaCard.setAsJCREEntryPoint(Ljava/lang/Object;BB)S
+					pop;
+					goto L8;
+				L7:	getfield_a_this 1;		// reference uicc/cat_re/FileView_Class.fileContext
+					sconst_0;
+					sconst_0;
+					invokestatic 9;		// mmar/nativojc/InternalNativoJavaCard.setAsJCREEntryPoint(Ljava/lang/Object;BB)S
+					pop;
+				L8:	return;
+		}
+
+		.method public deleteFile(S)V 17 {
+			.stack 3;
+			.locals 1;
+
+				L0:	getfield_s_this 2;		// short uicc/cat_re/FileView_Class.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					aload_0;
+					invokevirtual 207;		// getFileContextArray()[B
+					sconst_0;
+					baload;
+					sstore_2;
+					sspush 768;
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					getfield_a_this 0;		// reference uicc/cat_re/FileView_Class.AID_AccessDomain
+					getfield_a_this 1;		// reference uicc/cat_re/FileView_Class.fileContext
+					sload_1;
+					invokestatic 208;		// mmar/nativo/InternalNativo.FVA_deleteFile([B[BS)S
+					sstore_2;
+					sload_2;
+					ifge L2;
+				L1:	sload_2;
+					invokestatic 209;		// uicc/cat_re/AdminFileView_Class.lanza(S)V
+				L2:	return;
+		}
+
+		.method public createFile(Luicc/toolkit/ViewHandler;)V 18 {
+			.stack 3;
+			.locals 1;
+
+			.descriptor	Luicc/toolkit/ViewHandler;	6.0;
+
+				L0:	getfield_s_this 2;		// short uicc/cat_re/FileView_Class.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					aload_0;
+					invokevirtual 207;		// getFileContextArray()[B
+					sconst_0;
+					baload;
+					sstore_2;
+					sspush 768;
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					getfield_a_this 0;		// reference uicc/cat_re/FileView_Class.AID_AccessDomain
+					getfield_a_this 1;		// reference uicc/cat_re/FileView_Class.fileContext
+					aload_1;
+					invokestatic 210;		// mmar/nativo/InternalNativo.FVA_createFile([B[BLjava/lang/Object;)S
+					sstore_2;
+					sload_2;
+					ifge L2;
+				L1:	sload_2;
+					invokestatic 209;		// uicc/cat_re/AdminFileView_Class.lanza(S)V
+				L2:	return;
+		}
+
+		.method public resizeFile(Luicc/toolkit/ViewHandler;)V 19 {
+			.stack 3;
+			.locals 1;
+
+			.descriptor	Luicc/toolkit/ViewHandler;	6.0;
+
+				L0:	getfield_s_this 2;		// short uicc/cat_re/FileView_Class.context
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					aload_0;
+					invokevirtual 207;		// getFileContextArray()[B
+					sconst_0;
+					baload;
+					sstore_2;
+					sspush 768;
+					invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					getfield_a_this 0;		// reference uicc/cat_re/FileView_Class.AID_AccessDomain
+					getfield_a_this 1;		// reference uicc/cat_re/FileView_Class.fileContext
+					aload_1;
+					invokestatic 211;		// mmar/nativo/InternalNativo.FVA_resizeFile([B[BLjava/lang/Object;)S
+					sstore_2;
+					sload_2;
+					ifge L2;
+				L1:	sload_2;
+					invokestatic 209;		// uicc/cat_re/AdminFileView_Class.lanza(S)V
+				L2:	return;
+		}
+
+		.method public static lanza(S)V 1 {
+			.stack 2;
+			.locals 0;
+
+				L0:	sload_0;
+					slookupswitch L3 4 -32764 L1 -32760 L2 -24576 L2 -16384 L1;
+				L1:	sconst_5;
+					invokestatic 29;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 30;		// T_CLASSORINTERFACE java/lang/NullPointerException
+					athrow;
+				L2:	sconst_3;
+					invokestatic 182;		// javacard/framework/TransactionException.throwIt(S)V
+				L3:	sload_0;
+					bspush -100;
+					if_scmpge L5;
+				L4:	sload_0;
+					sneg;
+					bspush 100;
+					ssub;
+					invokestatic 212;		// uicc/access/fileadministration/AdminException.throwIt(S)V
+					goto L6;
+				L5:	sload_0;
+					sneg;
+					invokestatic 32;		// uicc/access/UICCException.throwIt(S)V
+				L6:	return;
+		}
+
+	}
+
+}

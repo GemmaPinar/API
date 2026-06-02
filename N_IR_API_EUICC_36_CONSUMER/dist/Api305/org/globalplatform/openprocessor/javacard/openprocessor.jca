@@ -1,0 +1,427 @@
+// converted by version  [v3.0.2]
+// on Tue Jun 02 08:37:29 CEST 2026
+
+.package org/globalplatform/openprocessor {
+	.aid 0x4D:0x2E:0x4D:0x41:0x52:0x3:0x3:0x3;
+	.version 1.0;
+
+	.imports {
+		0xA0:0x0:0x0:0x0:0x62:0x0:0x1 1.0;		//java/lang
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x0:0x3 1.0;		//mmar/nativojc
+		0xA0:0x0:0x0:0x0:0x62:0x1:0x1 1.6;		//javacard/framework
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x0:0x2 1.0;		//mmar/nativo
+	}
+
+	.constantPool {
+		// 0
+		staticMethodRef 0.0.0()V;		// java/lang/Object.<init>()V
+		// 1
+		staticMethodRef 1.0.49(S)Ljavacard/framework/Applet;;		// mmar/nativojc/InternalNativoJavaCard.getObjetoApplet(S)Ljavacard/framework/Applet;
+			.descriptor	Ljavacard/framework/Applet;	2.3;
+
+		// 2
+		staticMethodRef 1.0.15(S)V;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+		// 3
+		staticMethodRef 1.0.134([B)S;		// mmar/nativojc/InternalNativoJavaCard.processSecurityGP22([B)S
+		// 4
+		staticMethodRef 3.0.86([B)S;		// mmar/nativo/InternalNativo.handleT_a_short([B)S
+		// 5
+		staticMethodRef 1.0.200([BSSSS)S;		// mmar/nativojc/InternalNativoJavaCard.processSecurityX2GP([BSSSS)S
+		// 6
+		staticMethodRef 1.0.71()B;		// mmar/nativojc/InternalNativoJavaCard.getSecurityLevel()B
+		// 7
+		staticMethodRef 1.0.76([BSS)S;		// mmar/nativojc/InternalNativoJavaCard.unwrap([BSS)S
+		// 8
+		staticMethodRef 1.0.75([BSS)S;		// mmar/nativojc/InternalNativoJavaCard.wrap([BSS)S
+		// 9
+		staticMethodRef 1.0.74([BSS)S;		// mmar/nativojc/InternalNativoJavaCard.decryptData([BSS)S
+		// 10
+		staticMethodRef 1.0.72()V;		// mmar/nativojc/InternalNativoJavaCard.resetSecurity()V
+		// 11
+		staticMethodRef 1.0.96([B)S;		// mmar/nativojc/InternalNativoJavaCard.appletProcessaStoreData([B)S
+		// 12
+		staticMethodRef 1.0.135(B)V;		// mmar/nativojc/InternalNativoJavaCard.reseteaLoad_StoreData(B)V
+		// 13
+		staticMethodRef 1.0.99([B)S;		// mmar/nativojc/InternalNativoJavaCard.procesaInstall([B)S
+		// 14
+		staticMethodRef 1.0.140()Z;		// mmar/nativojc/InternalNativoJavaCard.CompruebaParametrosToolkit()Z
+		// 15
+		staticMethodRef 1.0.136([BLjava/lang/Object;)S;		// mmar/nativojc/InternalNativoJavaCard.procesaStoreData([BLjava/lang/Object;)S
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 16
+		staticMethodRef 1.0.137([B)S;		// mmar/nativojc/InternalNativoJavaCard.procesaCabeceraComando([B)S
+		// 17
+		staticMethodRef 1.0.138([B)S;		// mmar/nativojc/InternalNativoJavaCard.procesaSelectISD([B)S
+		// 18
+		staticMethodRef 1.0.139([BS)S;		// mmar/nativojc/InternalNativoJavaCard.procesaComando([BS)S
+		// 19
+		staticMethodRef 1.0.141()Z;		// mmar/nativojc/InternalNativoJavaCard.hayClave()Z
+		// 20
+		staticMethodRef 1.0.95(B)S;		// mmar/nativojc/InternalNativoJavaCard.setSecurityLevel(B)S
+		// 21
+		staticMethodRef 1.0.142()S;		// mmar/nativojc/InternalNativoJavaCard.procesaProtocolo80_81()S
+		// 22
+		staticMethodRef 3.0.120(B)V;		// mmar/nativo/InternalNativo.inicializaAplicacionRemota(B)V
+		// 23
+		staticMethodRef 1.0.172(S)V;		// mmar/nativojc/InternalNativoJavaCard.switchContextSD(S)V
+		// 24
+		staticMethodRef 1.0.171([BSS[BSBLjava/lang/Object;)S;		// mmar/nativojc/InternalNativoJavaCard.signRecoveryAuthority([BSS[BSBLjava/lang/Object;)S
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 25
+		staticMethodRef 1.0.22()S;		// mmar/nativojc/InternalNativoJavaCard.getCurrentFrameContext()S
+		// 26
+		staticMethodRef 1.0.23(S)S;		// mmar/nativojc/InternalNativoJavaCard.findAppletByContext(S)S
+		// 27
+		staticMethodRef 1.0.18([BSS)V;		// mmar/nativojc/InternalNativoJavaCard.verificaArray([BSS)V
+		// 28
+		staticMethodRef 1.0.28()S;		// mmar/nativojc/InternalNativoJavaCard.getPreviousContext()S
+		// 29
+		staticMethodRef 1.0.113([BSSSS)S;		// mmar/nativojc/InternalNativoJavaCard.requestHTTPsConnection([BSSSS)S
+		// 30
+		staticMethodRef 1.0.173(Ljava/lang/Object;)V;		// mmar/nativojc/InternalNativoJavaCard.estableceHTTPReportListener(Ljava/lang/Object;)V
+			.descriptor	Ljava/lang/Object;	0.0;
+
+	}
+
+	.class public final OpenSystem 0 extends 0.0 {		// extends java/lang/Object
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+			getObjetoApplet(S)Ljava/lang/Object;;
+			switchContext(S)V;
+			processSecurityGP22([B)S;
+			processSecurityX2GP([BSSS)S;
+			getSecurityLevel()B;
+			unwrap([BSS)S;
+			wrap([BSS)S;
+			decryptData([BSS)S;
+			resetSecurity()V;
+			appletProcessaStoreData([B)S;
+			reseteaLoad_StoreData(B)V;
+			procesaInstall([B)S;
+			CompruebaParametrosToolkit()Z;
+			procesaStoreData([BLjava/lang/Object;)S;
+			procesaCabeceraComando([B)S;
+			procesaSelectISD([B)S;
+			procesaComando([BS)S;
+			hayClave()Z;
+			setSecurityLevel(B)S;
+			procesaProtocolo80_81()S;
+			inicializaAplicacionRemota(B)V;
+			switchContextSD(S)V;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method public <init>()V 0 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 0;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public getObjetoApplet(S)Ljava/lang/Object; 1 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	sload_1;
+					invokestatic 1;		// mmar/nativojc/InternalNativoJavaCard.getObjetoApplet(S)Ljavacard/framework/Applet;
+					areturn;
+		}
+
+		.method public switchContext(S)V 2 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sload_1;
+					invokestatic 2;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					return;
+		}
+
+		.method public processSecurityGP22([B)S 3 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_1;
+					invokestatic 3;		// mmar/nativojc/InternalNativoJavaCard.processSecurityGP22([B)S
+					sreturn;
+		}
+
+		.method public processSecurityX2GP([BSSS)S 4 {
+			.stack 5;
+			.locals 2;
+
+				L0:	aload_1;
+					invokestatic 4;		// mmar/nativo/InternalNativo.handleT_a_short([B)S
+					sstore 5;
+					sload 5;
+					sload_2;
+					sxor;
+					sload_3;
+					sxor;
+					sload 4;
+					sxor;
+					sstore 6;
+					aload_1;
+					sload_2;
+					sload_3;
+					sload 4;
+					sload 6;
+					invokestatic 5;		// mmar/nativojc/InternalNativoJavaCard.processSecurityX2GP([BSSSS)S
+					sreturn;
+		}
+
+		.method public getSecurityLevel()B 5 {
+			.stack 1;
+			.locals 0;
+
+				L0:	invokestatic 6;		// mmar/nativojc/InternalNativoJavaCard.getSecurityLevel()B
+					sreturn;
+		}
+
+		.method public unwrap([BSS)S 6 {
+			.stack 3;
+			.locals 0;
+
+				L0:	aload_1;
+					sload_2;
+					sload_3;
+					invokestatic 7;		// mmar/nativojc/InternalNativoJavaCard.unwrap([BSS)S
+					sreturn;
+		}
+
+		.method public wrap([BSS)S 7 {
+			.stack 3;
+			.locals 0;
+
+				L0:	aload_1;
+					sload_2;
+					sload_3;
+					invokestatic 8;		// mmar/nativojc/InternalNativoJavaCard.wrap([BSS)S
+					sreturn;
+		}
+
+		.method public decryptData([BSS)S 8 {
+			.stack 3;
+			.locals 0;
+
+				L0:	aload_1;
+					sload_2;
+					sload_3;
+					invokestatic 9;		// mmar/nativojc/InternalNativoJavaCard.decryptData([BSS)S
+					sreturn;
+		}
+
+		.method public resetSecurity()V 9 {
+			.stack 0;
+			.locals 0;
+
+				L0:	invokestatic 10;		// mmar/nativojc/InternalNativoJavaCard.resetSecurity()V
+					return;
+		}
+
+		.method public appletProcessaStoreData([B)S 10 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_1;
+					invokestatic 11;		// mmar/nativojc/InternalNativoJavaCard.appletProcessaStoreData([B)S
+					sreturn;
+		}
+
+		.method public reseteaLoad_StoreData(B)V 11 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sload_1;
+					invokestatic 12;		// mmar/nativojc/InternalNativoJavaCard.reseteaLoad_StoreData(B)V
+					return;
+		}
+
+		.method public procesaInstall([B)S 12 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_1;
+					invokestatic 13;		// mmar/nativojc/InternalNativoJavaCard.procesaInstall([B)S
+					sreturn;
+		}
+
+		.method public CompruebaParametrosToolkit()Z 13 {
+			.stack 1;
+			.locals 0;
+
+				L0:	invokestatic 14;		// mmar/nativojc/InternalNativoJavaCard.CompruebaParametrosToolkit()Z
+					sreturn;
+		}
+
+		.method public procesaStoreData([BLjava/lang/Object;)S 14 {
+			.stack 2;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aload_1;
+					aload_2;
+					invokestatic 15;		// mmar/nativojc/InternalNativoJavaCard.procesaStoreData([BLjava/lang/Object;)S
+					sreturn;
+		}
+
+		.method public procesaCabeceraComando([B)S 15 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_1;
+					invokestatic 16;		// mmar/nativojc/InternalNativoJavaCard.procesaCabeceraComando([B)S
+					sreturn;
+		}
+
+		.method public procesaSelectISD([B)S 16 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_1;
+					invokestatic 17;		// mmar/nativojc/InternalNativoJavaCard.procesaSelectISD([B)S
+					sreturn;
+		}
+
+		.method public procesaComando([BS)S 17 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_1;
+					sload_2;
+					invokestatic 18;		// mmar/nativojc/InternalNativoJavaCard.procesaComando([BS)S
+					sreturn;
+		}
+
+		.method public hayClave()Z 18 {
+			.stack 1;
+			.locals 0;
+
+				L0:	invokestatic 19;		// mmar/nativojc/InternalNativoJavaCard.hayClave()Z
+					sreturn;
+		}
+
+		.method public setSecurityLevel(B)S 19 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sload_1;
+					invokestatic 20;		// mmar/nativojc/InternalNativoJavaCard.setSecurityLevel(B)S
+					sreturn;
+		}
+
+		.method public procesaProtocolo80_81()S 20 {
+			.stack 1;
+			.locals 0;
+
+				L0:	invokestatic 21;		// mmar/nativojc/InternalNativoJavaCard.procesaProtocolo80_81()S
+					sreturn;
+		}
+
+		.method public inicializaAplicacionRemota(B)V 21 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_1;
+					invokestatic 22;		// mmar/nativo/InternalNativo.inicializaAplicacionRemota(B)V
+					return;
+		}
+
+		.method public switchContextSD(S)V 22 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sload_1;
+					invokestatic 23;		// mmar/nativojc/InternalNativoJavaCard.switchContextSD(S)V
+					return;
+		}
+
+		.method public static signRecoveryAuthority([BSS[BSBLjava/lang/Object;)S 1 {
+			.stack 7;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aload_0;
+					sload_1;
+					sload_2;
+					aload_3;
+					sload 4;
+					sload 5;
+					aload 6;
+					invokestatic 24;		// mmar/nativojc/InternalNativoJavaCard.signRecoveryAuthority([BSS[BSBLjava/lang/Object;)S
+					sreturn;
+		}
+
+		.method public static getCurrentFrameContext()S 2 {
+			.stack 1;
+			.locals 0;
+
+				L0:	invokestatic 25;		// mmar/nativojc/InternalNativoJavaCard.getCurrentFrameContext()S
+					sreturn;
+		}
+
+		.method public static findAppletByContext(S)S 3 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sload_0;
+					invokestatic 26;		// mmar/nativojc/InternalNativoJavaCard.findAppletByContext(S)S
+					sreturn;
+		}
+
+		.method public static verificaArray([BSS)V 4 {
+			.stack 3;
+			.locals 0;
+
+				L0:	aload_0;
+					sload_1;
+					sload_2;
+					invokestatic 27;		// mmar/nativojc/InternalNativoJavaCard.verificaArray([BSS)V
+					return;
+		}
+
+		.method public static getPreviousContext()S 5 {
+			.stack 1;
+			.locals 0;
+
+				L0:	invokestatic 28;		// mmar/nativojc/InternalNativoJavaCard.getPreviousContext()S
+					sreturn;
+		}
+
+		.method public static requestHTTPsConnection([BSSSS)S 6 {
+			.stack 5;
+			.locals 0;
+
+				L0:	aload_0;
+					sload_1;
+					sload_2;
+					sload_3;
+					sload 4;
+					invokestatic 29;		// mmar/nativojc/InternalNativoJavaCard.requestHTTPsConnection([BSSSS)S
+					sreturn;
+		}
+
+		.method public static estableceHTTPReportListener(Ljava/lang/Object;)V 7 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aload_0;
+					invokestatic 30;		// mmar/nativojc/InternalNativoJavaCard.estableceHTTPReportListener(Ljava/lang/Object;)V
+					return;
+		}
+
+	}
+
+}

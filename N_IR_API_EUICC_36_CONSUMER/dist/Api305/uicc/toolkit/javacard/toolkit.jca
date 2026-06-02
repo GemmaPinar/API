@@ -1,0 +1,1516 @@
+// converted by version  [v3.0.2]
+// on Tue Jun 02 08:37:38 CEST 2026
+
+.package uicc/toolkit {
+	.aid 0xA0:0x0:0x0:0x0:0x9:0x0:0x5:0xFF:0xFF:0xFF:0xFF:0x89:0x12:0x0:0x0:0x0;
+	.version 1.12;
+
+	.imports {
+		0xA0:0x0:0x0:0x0:0x62:0x0:0x1 1.0;		//java/lang
+		0xA0:0x0:0x0:0x0:0x62:0x1:0x1 1.6;		//javacard/framework
+		0xA0:0x0:0x0:0x0:0x9:0x0:0x5:0xFF:0xFF:0xFF:0xFF:0x89:0x11:0x0:0x0:0x0 1.2;		//uicc/access
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x0:0x2 1.0;		//mmar/nativo
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x1:0x1 1.0;		//uicc/cat_re
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x0:0x3 1.0;		//mmar/nativojc
+	}
+
+	.constantPool {
+		// 0
+		staticMethodRef 0.0.0()V;		// java/lang/Object.<init>()V
+		// 1
+		staticMethodRef 3.0.34(B)S;		// mmar/nativo/InternalNativo.check1(B)S
+		// 2
+		staticMethodRef 4.20.9(S)S;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+		// 3
+		staticMethodRef 5.0.117(Ljava/lang/Object;)V;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 4
+		staticMethodRef 3.0.35([BSS)S;		// mmar/nativo/InternalNativo.check2([BSS)S
+		// 5
+		staticMethodRef 3.0.36(S)S;		// mmar/nativo/InternalNativo.check3(S)S
+		// 6
+		staticMethodRef 5.0.15(S)V;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+		// 7
+		staticFieldRef byte[] 4.20.0;		// reference uicc/cat_re/Dispatcher.variablesSistema
+		// 8
+		staticMethodRef ToolkitException/throwIt(S)V;
+		// 9
+		staticMethodRef 3.0.37(SS)S;		// mmar/nativo/InternalNativo.getValue(SS)S
+		// 10
+		staticMethodRef 3.0.38(S[BSS)S;		// mmar/nativo/InternalNativo.meCopy(S[BSS)S
+		// 11
+		staticFieldRef EnvelopeHandler EnvelopeHandlerSystem/oSystemInstance;
+		// 12
+		staticMethodRef 1.5.0(S)V;		// javacard/framework/CardRuntimeException.<init>(S)V
+		// 13
+		staticFieldRef ToolkitException ToolkitException/systemInstance;
+		// 14
+		virtualMethodRef 1.5.2(S)V;		// setReason(S)V
+		// 15
+		staticFieldRef ProactiveHandler ProactiveHandlerSystem/oSystemInstance;
+		// 16
+		staticFieldRef EnvelopeResponseHandler EnvelopeResponseHandlerSystem/oSystemInstance;
+		// 17
+		staticMethodRef 3.0.64()S;		// mmar/nativo/InternalNativo.registerOK()S
+		// 18
+		staticMethodRef 5.0.22()S;		// mmar/nativojc/InternalNativoJavaCard.getCurrentFrameContext()S
+		// 19
+		staticMethodRef 5.0.23(S)S;		// mmar/nativojc/InternalNativoJavaCard.findAppletByContext(S)S
+		// 20
+		staticMethodRef 3.0.32(SB)Ljava/lang/Object;;		// mmar/nativo/InternalNativo.obtenerEntradaRegistro(SB)Ljava/lang/Object;
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 21
+		.classRef ToolkitRegistry;
+		// 22
+		.classRef 4.15;		// uicc/cat_re/ClassToolkitRegistry
+		// 23
+		staticMethodRef 4.15.0(S)V;		// uicc/cat_re/ClassToolkitRegistry.<init>(S)V
+		// 24
+		staticMethodRef 3.0.33(Ljava/lang/Object;SB)V;		// mmar/nativo/InternalNativo.almacenaEntradaRegistro(Ljava/lang/Object;SB)V
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 25
+		staticMethodRef 5.0.81(Ljava/lang/Object;BB)S;		// mmar/nativojc/InternalNativoJavaCard.setAsJCREEntryPoint(Ljava/lang/Object;BB)S
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 26
+		staticMethodRef 3.0.221()S;		// mmar/nativo/InternalNativo.isPrioritizedProactiveHandlerAvailableEventSet()S
+		// 27
+		staticFieldRef ProactiveResponseHandler ProactiveResponseHandlerSystem/oSystemInstance;
+	}
+
+	.interface public abstract ViewHandler 0 {
+
+		.method public abstract getLength()S 0 {
+		}
+
+		.method public abstract copy([BSS)S 1 {
+		}
+
+		.method public abstract findTLV(BB)B 2 {
+		}
+
+		.method public abstract getValueLength()S 3 {
+		}
+
+		.method public abstract getValueByte(S)B 4 {
+		}
+
+		.method public abstract getValueShort(S)S 5 {
+		}
+
+		.method public abstract copyValue(S[BSS)S 6 {
+		}
+
+		.method public abstract compareValue(S[BSS)B 7 {
+		}
+
+		.method public abstract findAndCopyValue(B[BS)S 8 {
+		}
+
+		.method public abstract findAndCopyValue(BBS[BSS)S 9 {
+		}
+
+		.method public abstract findAndCompareValue(B[BS)B 10 {
+		}
+
+		.method public abstract findAndCompareValue(BBS[BSS)B 11 {
+		}
+
+		.method public abstract getCapacity()S 12 {
+		}
+
+	}
+
+	.interface public abstract BERTLVViewHandler 1 {
+
+		.superInterfaces {
+			ViewHandler;
+		}
+
+		.method public abstract getLength()S 0 {
+		}
+
+		.method public abstract copy([BSS)S 1 {
+		}
+
+		.method public abstract findTLV(BB)B 2 {
+		}
+
+		.method public abstract getValueLength()S 3 {
+		}
+
+		.method public abstract getValueByte(S)B 4 {
+		}
+
+		.method public abstract getValueShort(S)S 5 {
+		}
+
+		.method public abstract copyValue(S[BSS)S 6 {
+		}
+
+		.method public abstract compareValue(S[BSS)B 7 {
+		}
+
+		.method public abstract findAndCopyValue(B[BS)S 8 {
+		}
+
+		.method public abstract findAndCopyValue(BBS[BSS)S 9 {
+		}
+
+		.method public abstract findAndCompareValue(B[BS)B 10 {
+		}
+
+		.method public abstract findAndCompareValue(BBS[BSS)B 11 {
+		}
+
+		.method public abstract getCapacity()S 12 {
+		}
+
+		.method public abstract getTag()B 13 {
+		}
+
+		.method public abstract getSize()S 14 {
+		}
+
+	}
+
+	.interface public abstract EditHandler 2 {
+
+		.superInterfaces {
+			ViewHandler;
+		}
+
+		.method public abstract getLength()S 0 {
+		}
+
+		.method public abstract copy([BSS)S 1 {
+		}
+
+		.method public abstract findTLV(BB)B 2 {
+		}
+
+		.method public abstract getValueLength()S 3 {
+		}
+
+		.method public abstract getValueByte(S)B 4 {
+		}
+
+		.method public abstract getValueShort(S)S 5 {
+		}
+
+		.method public abstract copyValue(S[BSS)S 6 {
+		}
+
+		.method public abstract compareValue(S[BSS)B 7 {
+		}
+
+		.method public abstract findAndCopyValue(B[BS)S 8 {
+		}
+
+		.method public abstract findAndCopyValue(BBS[BSS)S 9 {
+		}
+
+		.method public abstract findAndCompareValue(B[BS)B 10 {
+		}
+
+		.method public abstract findAndCompareValue(BBS[BSS)B 11 {
+		}
+
+		.method public abstract getCapacity()S 12 {
+		}
+
+		.method public abstract clear()V 13 {
+		}
+
+		.method public abstract appendArray([BSS)V 14 {
+		}
+
+		.method public abstract appendTLV(B[BSS)V 15 {
+		}
+
+		.method public abstract appendTLV(BB)V 16 {
+		}
+
+		.method public abstract appendTLV(BS)V 17 {
+		}
+
+		.method public abstract appendTLV(BBB)V 18 {
+		}
+
+		.method public abstract appendTLV(BBS)V 19 {
+		}
+
+		.method public abstract appendTLV(BSS)V 20 {
+		}
+
+		.method public abstract appendTLV(BB[BSS)V 21 {
+		}
+
+		.method public abstract appendTLV(B[BSS[BSS)V 22 {
+		}
+
+	}
+
+	.interface public abstract EnvelopeHandler 3 {
+
+		.superInterfaces {
+			ViewHandler;
+			BERTLVViewHandler;
+		}
+
+		.method public abstract getLength()S 0 {
+		}
+
+		.method public abstract copy([BSS)S 1 {
+		}
+
+		.method public abstract findTLV(BB)B 2 {
+		}
+
+		.method public abstract getValueLength()S 3 {
+		}
+
+		.method public abstract getValueByte(S)B 4 {
+		}
+
+		.method public abstract getValueShort(S)S 5 {
+		}
+
+		.method public abstract copyValue(S[BSS)S 6 {
+		}
+
+		.method public abstract compareValue(S[BSS)B 7 {
+		}
+
+		.method public abstract findAndCopyValue(B[BS)S 8 {
+		}
+
+		.method public abstract findAndCopyValue(BBS[BSS)S 9 {
+		}
+
+		.method public abstract findAndCompareValue(B[BS)B 10 {
+		}
+
+		.method public abstract findAndCompareValue(BBS[BSS)B 11 {
+		}
+
+		.method public abstract getCapacity()S 12 {
+		}
+
+		.method public abstract getTag()B 13 {
+		}
+
+		.method public abstract getSize()S 14 {
+		}
+
+		.method public abstract getItemIdentifier()B 15 {
+		}
+
+		.method public abstract getChannelIdentifier()B 16 {
+		}
+
+		.method public abstract getChannelStatus(B)S 17 {
+		}
+
+	}
+
+	.interface public abstract EnvelopeResponseHandler 4 {
+
+		.superInterfaces {
+			ViewHandler;
+			EditHandler;
+		}
+
+		.method public abstract getLength()S 0 {
+		}
+
+		.method public abstract copy([BSS)S 1 {
+		}
+
+		.method public abstract findTLV(BB)B 2 {
+		}
+
+		.method public abstract getValueLength()S 3 {
+		}
+
+		.method public abstract getValueByte(S)B 4 {
+		}
+
+		.method public abstract getValueShort(S)S 5 {
+		}
+
+		.method public abstract copyValue(S[BSS)S 6 {
+		}
+
+		.method public abstract compareValue(S[BSS)B 7 {
+		}
+
+		.method public abstract findAndCopyValue(B[BS)S 8 {
+		}
+
+		.method public abstract findAndCopyValue(BBS[BSS)S 9 {
+		}
+
+		.method public abstract findAndCompareValue(B[BS)B 10 {
+		}
+
+		.method public abstract findAndCompareValue(BBS[BSS)B 11 {
+		}
+
+		.method public abstract getCapacity()S 12 {
+		}
+
+		.method public abstract clear()V 13 {
+		}
+
+		.method public abstract appendArray([BSS)V 14 {
+		}
+
+		.method public abstract appendTLV(B[BSS)V 15 {
+		}
+
+		.method public abstract appendTLV(BB)V 16 {
+		}
+
+		.method public abstract appendTLV(BS)V 17 {
+		}
+
+		.method public abstract appendTLV(BBB)V 18 {
+		}
+
+		.method public abstract appendTLV(BBS)V 19 {
+		}
+
+		.method public abstract appendTLV(BSS)V 20 {
+		}
+
+		.method public abstract appendTLV(BB[BSS)V 21 {
+		}
+
+		.method public abstract appendTLV(B[BSS[BSS)V 22 {
+		}
+
+		.method public abstract post(Z)V 23 {
+		}
+
+		.method public abstract postAsBERTLV(ZB)V 24 {
+		}
+
+	}
+
+	.interface public abstract ProactiveHandler 5 {
+
+		.superInterfaces {
+			ViewHandler;
+			EditHandler;
+		}
+
+		.method public abstract getLength()S 0 {
+		}
+
+		.method public abstract copy([BSS)S 1 {
+		}
+
+		.method public abstract findTLV(BB)B 2 {
+		}
+
+		.method public abstract getValueLength()S 3 {
+		}
+
+		.method public abstract getValueByte(S)B 4 {
+		}
+
+		.method public abstract getValueShort(S)S 5 {
+		}
+
+		.method public abstract copyValue(S[BSS)S 6 {
+		}
+
+		.method public abstract compareValue(S[BSS)B 7 {
+		}
+
+		.method public abstract findAndCopyValue(B[BS)S 8 {
+		}
+
+		.method public abstract findAndCopyValue(BBS[BSS)S 9 {
+		}
+
+		.method public abstract findAndCompareValue(B[BS)B 10 {
+		}
+
+		.method public abstract findAndCompareValue(BBS[BSS)B 11 {
+		}
+
+		.method public abstract getCapacity()S 12 {
+		}
+
+		.method public abstract clear()V 13 {
+		}
+
+		.method public abstract appendArray([BSS)V 14 {
+		}
+
+		.method public abstract appendTLV(B[BSS)V 15 {
+		}
+
+		.method public abstract appendTLV(BB)V 16 {
+		}
+
+		.method public abstract appendTLV(BS)V 17 {
+		}
+
+		.method public abstract appendTLV(BBB)V 18 {
+		}
+
+		.method public abstract appendTLV(BBS)V 19 {
+		}
+
+		.method public abstract appendTLV(BSS)V 20 {
+		}
+
+		.method public abstract appendTLV(BB[BSS)V 21 {
+		}
+
+		.method public abstract appendTLV(B[BSS[BSS)V 22 {
+		}
+
+		.method public abstract init(BBB)V 23 {
+		}
+
+		.method public abstract send()B 24 {
+		}
+
+		.method public abstract initDisplayText(BB[BSS)V 25 {
+		}
+
+		.method public abstract initGetInkey(BB[BSS)V 26 {
+		}
+
+		.method public abstract initGetInput(BB[BSSSS)V 27 {
+		}
+
+		.method public abstract initCloseChannel(B)V 28 {
+		}
+
+		.method public abstract initMoreTime()V 29 {
+		}
+
+	}
+
+	.interface public abstract ProactiveResponseHandler 6 {
+
+		.superInterfaces {
+			ViewHandler;
+		}
+
+		.method public abstract getLength()S 0 {
+		}
+
+		.method public abstract copy([BSS)S 1 {
+		}
+
+		.method public abstract findTLV(BB)B 2 {
+		}
+
+		.method public abstract getValueLength()S 3 {
+		}
+
+		.method public abstract getValueByte(S)B 4 {
+		}
+
+		.method public abstract getValueShort(S)S 5 {
+		}
+
+		.method public abstract copyValue(S[BSS)S 6 {
+		}
+
+		.method public abstract compareValue(S[BSS)B 7 {
+		}
+
+		.method public abstract findAndCopyValue(B[BS)S 8 {
+		}
+
+		.method public abstract findAndCopyValue(BBS[BSS)S 9 {
+		}
+
+		.method public abstract findAndCompareValue(B[BS)B 10 {
+		}
+
+		.method public abstract findAndCompareValue(BBS[BSS)B 11 {
+		}
+
+		.method public abstract getCapacity()S 12 {
+		}
+
+		.method public abstract getGeneralResult()B 13 {
+		}
+
+		.method public abstract getAdditionalInformationLength()S 14 {
+		}
+
+		.method public abstract copyAdditionalInformation([BSS)S 15 {
+		}
+
+		.method public abstract getItemIdentifier()B 16 {
+		}
+
+		.method public abstract getTextStringLength()S 17 {
+		}
+
+		.method public abstract getTextStringCodingScheme()B 18 {
+		}
+
+		.method public abstract copyTextString([BS)S 19 {
+		}
+
+		.method public abstract getChannelIdentifier()B 20 {
+		}
+
+		.method public abstract getChannelStatus(B)S 21 {
+		}
+
+		.method public abstract copyChannelData([BSS)S 22 {
+		}
+
+	}
+
+	.interface public abstract ToolkitConstants 7 {
+
+		.fields {
+			public static final short EVENT_PROFILE_DOWNLOAD = 1;		// S
+			public static final short EVENT_MENU_SELECTION = 7;		// S
+			public static final short EVENT_MENU_SELECTION_HELP_REQUEST = 8;		// S
+			public static final short EVENT_CALL_CONTROL_BY_NAA = 9;		// S
+			public static final short EVENT_TIMER_EXPIRATION = 11;		// S
+			public static final short EVENT_EVENT_DOWNLOAD_MT_CALL = 12;		// S
+			public static final short EVENT_EVENT_DOWNLOAD_CALL_CONNECTED = 13;		// S
+			public static final short EVENT_EVENT_DOWNLOAD_CALL_DISCONNECTED = 14;		// S
+			public static final short EVENT_EVENT_DOWNLOAD_LOCATION_STATUS = 15;		// S
+			public static final short EVENT_EVENT_DOWNLOAD_USER_ACTIVITY = 16;		// S
+			public static final short EVENT_EVENT_DOWNLOAD_IDLE_SCREEN_AVAILABLE = 17;		// S
+			public static final short EVENT_EVENT_DOWNLOAD_CARD_READER_STATUS = 18;		// S
+			public static final short EVENT_STATUS_COMMAND = 19;		// S
+			public static final short EVENT_EVENT_DOWNLOAD_LANGUAGE_SELECTION = 20;		// S
+			public static final short EVENT_EVENT_DOWNLOAD_BROWSER_TERMINATION = 21;		// S
+			public static final short EVENT_EVENT_DOWNLOAD_DATA_AVAILABLE = 22;		// S
+			public static final short EVENT_EVENT_DOWNLOAD_CHANNEL_STATUS = 23;		// S
+			public static final short EVENT_EVENT_DOWNLOAD_ACCESS_TECHNOLOGY_CHANGE = 25;		// S
+			public static final short EVENT_EVENT_DOWNLOAD_DISPLAY_PARAMETER_CHANGED = 26;		// S
+			public static final short EVENT_EVENT_DOWNLOAD_LOCAL_CONNECTION = 27;		// S
+			public static final short EVENT_EVENT_DOWNLOAD_NETWORK_SEARCH_MODE_CHANGE = 28;		// S
+			public static final short EVENT_EVENT_BROWSING_STATUS = 29;		// S
+			public static final short EVENT_EVENT_DOWNLOAD_HCI_CONNECTIVITY = 32;		// S
+			public static final short EVENT_EVENT_DOWNLOAD_FRAMES_INFORMATION_CHANGED = 34;		// S
+			public static final short EVENT_EVENT_DOWNLOAD_CONTACTLESS_STATE_REQUEST = 35;		// S
+			public static final short EVENT_EVENT_POLL_INTERVAL_NEGOTIATION = 36;		// S
+			public static final short EVENT_PROACTIVE_HANDLER_AVAILABLE = 123;		// S
+			public static final short EVENT_EXTERNAL_FILE_UPDATE = 124;		// S
+			public static final short EVENT_REMOTE_FILE_UPDATE = 125;		// S
+			public static final short EVENT_APPLICATION_DESELECT = 126;		// S
+			public static final short EVENT_FIRST_COMMAND_AFTER_ATR = 127;		// S
+			public static final short EVENT_EVENT_DOWNLOAD_ACCESS_TECHNOLOGY_CHANGE_MULTIPLE = 128;		// S
+			public static final short EVENT_MEMORY_FAILURE = 129;		// S
+			public static final short EVENT_TERMINAL_APPLICATIONS = 130;		// S
+			public static final short EVENT_TERMINAL_CAPABILITY = 131;		// S
+			public static final short EVENT_UNRECOGNIZED_ENVELOPE = -1;		// S
+			public static final byte BTAG_PROACTIVE_UICC_COMMAND = -48;		// B
+			public static final byte BTAG_MENU_SELECTION = -45;		// B
+			public static final byte BTAG_CALL_CONTROL = -44;		// B
+			public static final byte BTAG_EVENT_DOWNLOAD = -42;		// B
+			public static final byte BTAG_TIMER_EXPIRATION = -41;		// B
+			public static final byte TAG_COMMAND_DETAILS = 1;		// B
+			public static final byte TAG_DEVICE_IDENTITIES = 2;		// B
+			public static final byte TAG_RESULT = 3;		// B
+			public static final byte TAG_DURATION = 4;		// B
+			public static final byte TAG_ALPHA_IDENTIFIER = 5;		// B
+			public static final byte TAG_ADDRESS = 6;		// B
+			public static final byte TAG_CAPABILITY_CONFIGURATION_PARAMETERS = 7;		// B
+			public static final byte TAG_CALLED_PARTY_SUBADDRESS = 8;		// B
+			public static final byte TAG_TEXT_STRING = 13;		// B
+			public static final byte TAG_TONE = 14;		// B
+			public static final byte TAG_ITEM = 15;		// B
+			public static final byte TAG_ITEM_IDENTIFIER = 16;		// B
+			public static final byte TAG_RESPONSE_LENGTH = 17;		// B
+			public static final byte TAG_FILE_LIST = 18;		// B
+			public static final byte TAG_LOCATION_INFORMATION = 19;		// B
+			public static final byte TAG_IMEI = 20;		// B
+			public static final byte TAG_HELP_REQUEST = 21;		// B
+			public static final byte TAG_NETWORK_MEASUREMENT_RESULTS = 22;		// B
+			public static final byte TAG_DEFAULT_TEXT = 23;		// B
+			public static final byte TAG_ITEMS_NEXT_ACTION_INDICATOR = 24;		// B
+			public static final byte TAG_EVENT_LIST = 25;		// B
+			public static final byte TAG_LOCATION_STATUS = 27;		// B
+			public static final byte TAG_ICON_IDENTIFIER = 30;		// B
+			public static final byte TAG_ITEM_ICON_IDENTIFIER_LIST = 31;		// B
+			public static final byte TAG_CARD_READER_STATUS = 32;		// B
+			public static final byte TAG_CARD_ATR = 33;		// B
+			public static final byte TAG_C_APDU = 34;		// B
+			public static final byte TAG_R_APDU = 35;		// B
+			public static final byte TAG_TIMER_IDENTIFIER = 36;		// B
+			public static final byte TAG_TIMER_VALUE = 37;		// B
+			public static final byte TAG_DATE_TIME_AND_TIME_ZONE = 38;		// B
+			public static final byte TAG_CALL_CONTROL_REQUESTED_ACTION = 39;		// B
+			public static final byte TAG_AT_COMMAND = 40;		// B
+			public static final byte TAG_AT_RESPONSE = 41;		// B
+			public static final byte TAG_IMMEDIATE_RESPONSE = 43;		// B
+			public static final byte TAG_DTMF_STRING = 44;		// B
+			public static final byte TAG_LANGUAGE = 45;		// B
+			public static final byte TAG_AID = 47;		// B
+			public static final byte TAG_BROWSER_IDENTITY = 48;		// B
+			public static final byte TAG_URL = 49;		// B
+			public static final byte TAG_URI = 49;		// B
+			public static final byte TAG_BEARER = 50;		// B
+			public static final byte TAG_PROVISION_REFERENCE_FILE = 51;		// B
+			public static final byte TAG_BROWSER_TERMINATION = 52;		// B
+			public static final byte TAG_SUPPORTED_RADIO_ACCESS_TECHNOLOGIES = 52;		// B
+			public static final byte TAG_BEARER_DESCRIPTION = 53;		// B
+			public static final byte TAG_CHANNEL_DATA = 54;		// B
+			public static final byte TAG_CHANNEL_DATA_LENGTH = 55;		// B
+			public static final byte TAG_CHANNEL_DATA_STATUS = 56;		// B
+			public static final byte TAG_BUFFER_SIZE = 57;		// B
+			public static final byte TAG_CARD_READER_ID = 58;		// B
+			public static final byte TAG_UICC_TERMINAL_TRANSPORT_LEVEL = 60;		// B
+			public static final byte TAG_OTHER_DATA_DESTINATION_ADDRESS = 62;		// B
+			public static final byte TAG_ACCESS_TECHNOLOGY = 63;		// B
+			public static final byte TAG_DISPLAY_PARAMETERS = 64;		// B
+			public static final byte TAG_DNS_SERVER_ADDRESS = 64;		// B
+			public static final byte TAG_SERVICE_RECORD = 65;		// B
+			public static final byte TAG_DEVICE_FILTER = 66;		// B
+			public static final byte TAG_SERVICE_SEARCH = 67;		// B
+			public static final byte TAG_ATTRIBUTE_INFORMATION = 68;		// B
+			public static final byte TAG_SERVICE_AVAILABILITY = 69;		// B
+			public static final byte TAG_ESN = 70;		// B
+			public static final byte TAG_NETWORK_ACCESS_NAME = 71;		// B
+			public static final byte TAG_REMOTE_ENTITY_ADDRESS = 73;		// B
+			public static final byte TAG_TEXT_ATTRIBUTE_TAG = 80;		// B
+			public static final byte TAG_ITEM_TEXT_ATTRIBUTE_LIST = 81;		// B
+			public static final byte TAG_CONTACTLESS_STATE_REQUEST = 83;		// B
+			public static final byte TAG_IMEISV = 98;		// B
+			public static final byte TAG_BATTERY_STATE = 99;		// B
+			public static final byte TAG_BROWSING_STATUS = 100;		// B
+			public static final byte TAG_NETWORK_SEARCH_MODE = 101;		// B
+			public static final byte TAG_SET_CR = -128;		// B
+			public static final byte TAG_SET_NO_CR = 127;		// B
+			public static final byte TLV_LENGTH_CODED_2BYTES = -127;		// B
+			public static final byte TLV_NOT_FOUND = 0;		// B
+			public static final byte TLV_FOUND_CR_SET = 1;		// B
+			public static final byte TLV_FOUND_CR_NOT_SET = 2;		// B
+			public static final byte PRO_CMD_REFRESH = 1;		// B
+			public static final byte PRO_CMD_MORE_TIME = 2;		// B
+			public static final byte PRO_CMD_SET_UP_CALL = 16;		// B
+			public static final byte PRO_CMD_SEND_SHORT_MESSAGE = 19;		// B
+			public static final byte PRO_CMD_SEND_DTMF = 20;		// B
+			public static final byte PRO_CMD_LAUNCH_BROWSER = 21;		// B
+			public static final byte PRO_CMD_PLAY_TONE = 32;		// B
+			public static final byte PRO_CMD_DISPLAY_TEXT = 33;		// B
+			public static final byte PRO_CMD_GET_INKEY = 34;		// B
+			public static final byte PRO_CMD_GET_INPUT = 35;		// B
+			public static final byte PRO_CMD_SELECT_ITEM = 36;		// B
+			public static final byte PRO_CMD_PROVIDE_LOCAL_INFORMATION = 38;		// B
+			public static final byte PRO_CMD_TIMER_MANAGEMENT = 39;		// B
+			public static final byte PRO_CMD_SET_UP_IDLE_MODE_TEXT = 40;		// B
+			public static final byte PRO_CMD_PERFORM_CARD_APDU = 48;		// B
+			public static final byte PRO_CMD_POWER_ON_CARD = 49;		// B
+			public static final byte PRO_CMD_POWER_OFF_CARD = 50;		// B
+			public static final byte PRO_CMD_GET_READER_STATUS = 51;		// B
+			public static final byte PRO_CMD_RUN_AT_COMMAND = 52;		// B
+			public static final byte PRO_CMD_LANGUAGE_NOTIFICATION = 53;		// B
+			public static final byte PRO_CMD_OPEN_CHANNEL = 64;		// B
+			public static final byte PRO_CMD_CLOSE_CHANNEL = 65;		// B
+			public static final byte PRO_CMD_RECEIVE_DATA = 66;		// B
+			public static final byte PRO_CMD_SEND_DATA = 67;		// B
+			public static final byte PRO_CMD_GET_CHANNEL_STATUS = 68;		// B
+			public static final byte PRO_CMD_SERVICE_SEARCH = 69;		// B
+			public static final byte PRO_CMD_GET_SERVICE_INFORMATION = 70;		// B
+			public static final byte PRO_CMD_DECLARE_SERVICE = 71;		// B
+			public static final byte PRO_CMD_ACTIVATE = 112;		// B
+			public static final byte PRO_CMD_CONTACTLESS_STATE_CHANGED = 113;		// B
+			public static final byte DEV_ID_KEYPAD = 1;		// B
+			public static final byte DEV_ID_DISPLAY = 2;		// B
+			public static final byte DEV_ID_EARPIECE = 3;		// B
+			public static final byte DEV_ID_ADDITIONAL_CARD_READER_0 = 16;		// B
+			public static final byte DEV_ID_ADDITIONAL_CARD_READER_1 = 17;		// B
+			public static final byte DEV_ID_ADDITIONAL_CARD_READER_2 = 18;		// B
+			public static final byte DEV_ID_ADDITIONAL_CARD_READER_3 = 19;		// B
+			public static final byte DEV_ID_ADDITIONAL_CARD_READER_4 = 20;		// B
+			public static final byte DEV_ID_ADDITIONAL_CARD_READER_5 = 21;		// B
+			public static final byte DEV_ID_ADDITIONAL_CARD_READER_6 = 22;		// B
+			public static final byte DEV_ID_ADDITIONAL_CARD_READER_7 = 23;		// B
+			public static final byte DEV_ID_CHANNEL_BASE = 32;		// B
+			public static final byte DEV_ID_CHANNEL_1 = 33;		// B
+			public static final byte DEV_ID_CHANNEL_2 = 34;		// B
+			public static final byte DEV_ID_CHANNEL_3 = 35;		// B
+			public static final byte DEV_ID_CHANNEL_4 = 36;		// B
+			public static final byte DEV_ID_CHANNEL_5 = 37;		// B
+			public static final byte DEV_ID_CHANNEL_6 = 38;		// B
+			public static final byte DEV_ID_CHANNEL_7 = 39;		// B
+			public static final byte DEV_ID_UICC = -127;		// B
+			public static final byte DEV_ID_TERMINAL = -126;		// B
+			public static final byte DEV_ID_NETWORK = -125;		// B
+			public static final byte POLL_NO_DURATION = 0;		// B
+			public static final byte POLL_SYSTEM_DURATION = -1;		// B
+			public static final byte RES_CMD_PERF = 0;		// B
+			public static final byte RES_CMD_PERF_PARTIAL_COMPR = 1;		// B
+			public static final byte RES_CMD_PERF_MISSING_INFO = 2;		// B
+			public static final byte RES_CMD_PERF_REFRESH_ADD_EF_READ = 3;		// B
+			public static final byte RES_CMD_PERF_REQ_ICON_NOT_DISP = 4;		// B
+			public static final byte RES_CMD_PERF_MODIF_CC_NAA = 5;		// B
+			public static final byte RES_CMD_PERF_LIMITED_SERVICE = 6;		// B
+			public static final byte RES_CMD_PERF_WITH_MODIFICATION = 7;		// B
+			public static final byte RES_REFRESH_PERF_NO_NAA_ACTIVE = 8;		// B
+			public static final byte RES_CMD_PERF_SESSION_TERM_USER = 16;		// B
+			public static final byte RES_CMD_PERF_BACKWARD_MOVE_REQ = 17;		// B
+			public static final byte RES_CMD_PERF_NO_RESP_FROM_USER = 18;		// B
+			public static final byte RES_CMD_PERF_HELP_INFO_REQ = 19;		// B
+			public static final byte RES_TEMP_PB_TERMINAL_UNABLE_PROC = 32;		// B
+			public static final byte RES_TEMP_PB_SESSION_TERM_USER = 33;		// B
+			public static final byte RES_TEMP_PB_USER_REJECT_CALL_REQ = 34;		// B
+			public static final byte RES_TEMP_PB_USER_CLEAR_CALL = 35;		// B
+			public static final byte RES_TEMP_PB_IN_CONTR_TIMER_STATE = 36;		// B
+			public static final byte RES_TEMP_PB_INTERACT_CC_BY_NAA = 37;		// B
+			public static final byte RES_ERROR_LAUNCH_BROWSE_GENERIC_CODE = 38;		// B
+			public static final byte RES_ERROR_CMD_BEYOND_TERMINAL_CAPAB = 48;		// B
+			public static final byte RES_ERROR_CMD_TYP_NOT_UNDERSTOOD = 49;		// B
+			public static final byte RES_ERROR_CMD_DATA_NOT_UNDERSTOOD = 50;		// B
+			public static final byte RES_ERROR_CMD_NUMBER_NOT_KNOWN = 51;		// B
+			public static final byte RES_ERROR_REQ_VALUES_MISS = 54;		// B
+			public static final byte RES_ERROR_MULTIPLE_CARD_ERROR = 56;		// B
+			public static final byte RES_ERROR_INTERACT_CC_SMSMO_BY_NAA = 57;		// B
+			public static final byte RES_ERROR_BEARER_INDEPENDENT_PROTOCOL_ERROR = 58;		// B
+			public static final byte RES_ERROR_ACCESS_TECH_ERROR = 59;		// B
+		}
+
+	}
+
+	.interface public abstract ToolkitInterface 8 {
+
+		.shareable;
+
+		.superInterfaces {
+			1.2;		// javacard/framework/Shareable
+		}
+
+		.method public abstract processToolkit(S)V 0 {
+		}
+
+	}
+
+	.interface public abstract ToolkitRegistry 9 {
+
+		.method public abstract setEvent(S)V 0 {
+		}
+
+		.method public abstract setEventList([SSS)V 1 {
+		}
+
+		.method public abstract clearEvent(S)V 2 {
+		}
+
+		.method public abstract isEventSet(S)Z 3 {
+		}
+
+		.method public abstract disableMenuEntry(B)V 4 {
+		}
+
+		.method public abstract enableMenuEntry(B)V 5 {
+		}
+
+		.method public abstract initMenuEntry([BSSBZBS)B 6 {
+		}
+
+		.method public abstract changeMenuEntry(B[BSSBZBS)V 7 {
+		}
+
+		.method public abstract allocateTimer()B 8 {
+		}
+
+		.method public abstract releaseTimer(B)V 9 {
+		}
+
+		.method public abstract requestPollInterval(S)V 10 {
+		}
+
+		.method public abstract getPollInterval()S 11 {
+		}
+
+		.method public abstract allocateServiceIdentifier()B 12 {
+		}
+
+		.method public abstract releaseServiceIdentifier(B)V 13 {
+		}
+
+		.method public abstract registerFileEvent(S[BSS[BSB)V 14 {
+		}
+
+		.method public abstract deregisterFileEvent(S[BSS[BSB)V 15 {
+		}
+
+		.method public abstract registerFileEvent(SLuicc/access/FileView;)V 16 {
+			.descriptor	Luicc/access/FileView;	2.0;
+
+		}
+
+		.method public abstract deregisterFileEvent(SLuicc/access/FileView;)V 17 {
+			.descriptor	Luicc/access/FileView;	2.0;
+
+		}
+
+		.method public abstract setMenuEntryTextAttribute(B[BSS)V 18 {
+		}
+
+	}
+
+	.interface public abstract BERTLVEditHandler 10 {
+
+		.superInterfaces {
+			ViewHandler;
+			EditHandler;
+			BERTLVViewHandler;
+		}
+
+		.method public abstract getLength()S 0 {
+		}
+
+		.method public abstract copy([BSS)S 1 {
+		}
+
+		.method public abstract findTLV(BB)B 2 {
+		}
+
+		.method public abstract getValueLength()S 3 {
+		}
+
+		.method public abstract getValueByte(S)B 4 {
+		}
+
+		.method public abstract getValueShort(S)S 5 {
+		}
+
+		.method public abstract copyValue(S[BSS)S 6 {
+		}
+
+		.method public abstract compareValue(S[BSS)B 7 {
+		}
+
+		.method public abstract findAndCopyValue(B[BS)S 8 {
+		}
+
+		.method public abstract findAndCopyValue(BBS[BSS)S 9 {
+		}
+
+		.method public abstract findAndCompareValue(B[BS)B 10 {
+		}
+
+		.method public abstract findAndCompareValue(BBS[BSS)B 11 {
+		}
+
+		.method public abstract getCapacity()S 12 {
+		}
+
+		.method public abstract clear()V 13 {
+		}
+
+		.method public abstract appendArray([BSS)V 14 {
+		}
+
+		.method public abstract appendTLV(B[BSS)V 15 {
+		}
+
+		.method public abstract appendTLV(BB)V 16 {
+		}
+
+		.method public abstract appendTLV(BS)V 17 {
+		}
+
+		.method public abstract appendTLV(BBB)V 18 {
+		}
+
+		.method public abstract appendTLV(BBS)V 19 {
+		}
+
+		.method public abstract appendTLV(BSS)V 20 {
+		}
+
+		.method public abstract appendTLV(BB[BSS)V 21 {
+		}
+
+		.method public abstract appendTLV(B[BSS[BSS)V 22 {
+		}
+
+		.method public abstract getTag()B 23 {
+		}
+
+		.method public abstract getSize()S 24 {
+		}
+
+		.method public abstract setTag(B)V 25 {
+		}
+
+	}
+
+	.class public final TerminalProfile 11 extends 0.0 {		// extends java/lang/Object
+
+		.fields {
+			public static final short IDX_PROFILE_DOWNLOAD = 0;		// S
+			public static final short IDX_SMS_PP_DOWNLOAD = 1;		// S
+			public static final short IDX_CELL_BROADCAST_DOWNLOAD = 2;		// S
+			public static final short IDX_MENU_SELECTION = 3;		// S
+			public static final short IDX_TIMER_EXPIRATION = 5;		// S
+			public static final short IDX_CALL_CONTROLL_BY_NAA = 7;		// S
+			public static final short IDX_COMMAND_RESULT = 8;		// S
+			public static final short IDX_UCS2_ENTRY = 13;		// S
+			public static final short IDX_UCS2_DISPLAY = 14;		// S
+			public static final short IDX_DISPLAY_TEXT = 15;		// S
+			public static final short IDX_PROACTIVE_UICC_DISPLAY_TEXT = 16;		// S
+			public static final short IDX_PROACTIVE_UICC_GET_INKEY = 17;		// S
+			public static final short IDX_PROACTIVE_UICC_GET_INPUT = 18;		// S
+			public static final short IDX_PROACTIVE_UICC_MORE_TIME = 19;		// S
+			public static final short IDX_PROACTIVE_UICC_PLAY_TONE = 20;		// S
+			public static final short IDX_PROACTIVE_UICC_POLL_INTERVAL = 21;		// S
+			public static final short IDX_PROACTIVE_UICC_POLLING_OFF = 22;		// S
+			public static final short IDX_PROACTIVE_UICC_REFRESH = 23;		// S
+			public static final short IDX_PROACTIVE_UICC_SELECT_ITEM = 24;		// S
+			public static final short IDX_PROACTIVE_UICC_SEND_SS = 26;		// S
+			public static final short IDX_PROACTIVE_UICC_SET_UP_CALL = 28;		// S
+			public static final short IDX_PROACTIVE_UICC_SET_UP_MENU = 29;		// S
+			public static final short IDX_PROACTIVE_UICC_PROVIDE_LOCAL_INFORMATION_MCC_MNC_LAC_CELLID_IMEI = 30;		// S
+			public static final short IDX_PROACTIVE_UICC_PROVIDE_LOCAL_INFORMATION_NMR = 31;		// S
+			public static final short IDX_PROACTIVE_UICC_SET_UP_EVENT_LIST = 32;		// S
+			public static final short IDX_EVENT_MT_CALL = 33;		// S
+			public static final short IDX_EVENT_CALL_CONNECTED = 34;		// S
+			public static final short IDX_EVENT_CALL_DISCONNECTED = 35;		// S
+			public static final short IDX_EVENT_LOCATION_STATTUS = 36;		// S
+			public static final short IDX_EVENT_USER_ACTIVITY = 37;		// S
+			public static final short IDX_EVENT_IDLE_SCREEN_AVAILABLE = 38;		// S
+			public static final short IDX_EVENT_CARD_READER_STATUS = 39;		// S
+			public static final short IDX_EVENT_LANGUAGAE_SELECTION = 40;		// S
+			public static final short IDX_EVENT_BROWSER_TERMINATION = 41;		// S
+			public static final short IDX_EVENT_DATA_AVAILABLE = 42;		// S
+			public static final short IDX_EVENT_CHANNEL_STATUS = 43;		// S
+			public static final short IDX_EVENT_ACCESS_TECHNOLOGY_CHANGE = 44;		// S
+			public static final short IDX_EVENT_DISPLAY_PARAMETER_CHANGED = 45;		// S
+			public static final short IDX_EVENT_LOCAL_CONNECTION = 46;		// S
+			public static final short IDX_EVENT_NRETWORK_SEARCH_MODE_CHANGE = 47;		// S
+			public static final short IDX_PROACTIVE_UICC_POWER_ON_CARD = 48;		// S
+			public static final short IDX_PROACTIVE_UICC_POWER_OFF_CARD = 49;		// S
+			public static final short IDX_PROACTIVE_UICC_PERFORM_CARD_APDU = 50;		// S
+			public static final short IDX_PROACTIVE_UICC_GET_READER_STATUS_STATUS = 51;		// S
+			public static final short IDX_PROACTIVE_UICC_GET_READER_STATUS_IDENTIFIER = 52;		// S
+			public static final short IDX_PROACTIVE_UICC_TIMER_MANAGEMENT_START_STOP = 56;		// S
+			public static final short IDX_PROACTIVE_UICC_TIMER_MANAGEMENT_CUR_VALUE = 57;		// S
+			public static final short IDX_PROACTIVE_UICC_PROVIDE_LOCAL_INFORMATION_DATE_TIME = 58;		// S
+			public static final short IDX_PROACTIVE_UICC_RUN_AT_COMMAND = 61;		// S
+			public static final short IDX_SETUP_CALL = 62;		// S
+			public static final short IDX_SEND_DTMF = 65;		// S
+			public static final short IDX_PROACTIVE_UICC_PROVIDE_LOCAL_INFORMATION_LANGUAGE = 67;		// S
+			public static final short IDX_PROACTIVE_UICC_PROVIDE_LOCAL_INFORMATION_TIMING = 68;		// S
+			public static final short IDX_PROACTIVE_UICC_LANGUAGE_NOTIFICATION = 69;		// S
+			public static final short IDX_PROACTIVE_UICC_LAUNCH_BROWSER = 70;		// S
+			public static final short IDX_PROACTIVE_UICC_PROVIDE_LOCAL_INFORMATION_ACCESS_TECHNOLOGY = 71;		// S
+			public static final short IDX_SOFT_KEYS_SELECT_ITEM = 72;		// S
+			public static final short IDX_SOFT_KEYS_SET_UP_MENU = 73;		// S
+			public static final short IDX_PROACTIVE_UICC_OPEN_CHANNEL = 88;		// S
+			public static final short IDX_PROACTIVE_UICC_CLOSE_CHANNEL = 89;		// S
+			public static final short IDX_PROACTIVE_UICC_RECEIVE_DATA = 90;		// S
+			public static final short IDX_PROACTIVE_UICC_SEND_DATA = 91;		// S
+			public static final short IDX_PROACTIVE_UICC_GET_CHANNEL_STATUS = 92;		// S
+			public static final short IDX_PROACTIVE_UICC_SERVICE_SEARCH = 93;		// S
+			public static final short IDX_PROACTIVE_UICC_GET_SERVICE_INFORMATION = 94;		// S
+			public static final short IDX_PROACTIVE_UICC_DECLARE_SERVICE = 95;		// S
+			public static final short IDX_CSD = 96;		// S
+			public static final short IDX_GPRS = 97;		// S
+			public static final short IDX_BLUETOOTH = 98;		// S
+			public static final short IDX_IRDA = 99;		// S
+			public static final short IDX_RS232 = 100;		// S
+			public static final short IDX_SCREEN_SIZING = 111;		// S
+			public static final short IDX_VARIABLE_SIZE_FONTS = 119;		// S
+			public static final short IDX_DISPLAY_RESIZE = 120;		// S
+			public static final short IDX_TEXT_WRAPPING = 121;		// S
+			public static final short IDX_TEXT_SCROLLING = 122;		// S
+			public static final short IDX_TEXT_ATTRIBUTE = 123;		// S
+			public static final short IDX_TCP = 128;		// S
+			public static final short IDX_UDP = 129;		// S
+			public static final short IDX_PROACTIVE_UICC_DISPLAY_TEXT_VARIABLE_TIMEOUT = 136;		// S
+			public static final short IDX_PROACTIVE_UICC_GET_INKEY_HELP_SUPPORTED = 137;		// S
+			public static final short IDX_USB = 138;		// S
+			public static final short IDX_PROACTIVE_UICC_GET_INKEY_VARIABLE_TIMEOUT = 139;		// S
+			public static final short IDX_PROVIDE_LOCAL_INFORMATION_ESN = 140;		// S
+			public static final short IDX_PROVIDE_LOCAL_INFORMATION_IMEISV = 142;		// S
+			public static final short IDX_PROVIDE_LOCAL_INFORMATION_SEARCH_MODE_CHANGE = 143;		// S
+			public static final short IDX_WML_BROWSER_SUPPORTED = 160;		// S
+			public static final short IDX_XHTML_BROWSER_SUPPORTED = 161;		// S
+			public static final short IDX_HTML_BROWSER_SUPPORTED = 162;		// S
+			public static final short IDX_CHTML_BROWSER_SUPPORTED = 163;		// S
+			public static final short IDX_PROVIDE_LOCAL_INFORMATION_BATTERY_STATE = 169;		// S
+			public static final short IDX_PLAY_TONE_MELODY_THEMED_TONES = 170;		// S
+			public static final short IDX_MULTI_MEDIA_CALL_IN_SET_UP_CALL = 171;		// S
+			public static final short IDX_SET_FRAMES = 176;		// S
+			public static final short IDX_GET_FRAMES_STATUS = 177;		// S
+			public static final short IDX_EVENT_BROWSING_STATUS = 192;		// S
+			public static final short IDX_MULTIPLE_ACCESS_TECHNOLOGIES_SUPPORT = 199;		// S
+			public static final short IDX_ALIGNMENT_LEFT = 216;		// S
+			public static final short IDX_ALIGNMENT_CENTER = 217;		// S
+			public static final short IDX_ALIGNMENT_RIGHT = 218;		// S
+			public static final short IDX_FONT_SIZE_NORMAL = 219;		// S
+			public static final short IDX_FONT_SIZE_LARGE = 220;		// S
+			public static final short IDX_FONT_SIZE_SMALL = 221;		// S
+			public static final short IDX_STYLE_NORMAL = 224;		// S
+			public static final short IDX_STYLE_BOLD = 225;		// S
+			public static final short IDX_STYLE_ITALIC = 226;		// S
+			public static final short IDX_STYLE_UNDERLINED = 227;		// S
+			public static final short IDX_STYLE_STRIKETHROUGH = 228;		// S
+			public static final short IDX_STYLE_TEXT_FOREGROUND_COLOUR = 229;		// S
+			public static final short IDX_STYLE_TEXT_BACKGROUND_COLOUR = 230;		// S
+			public static final short IDX_TERMINAL_APPLICATIONS = 234;		// S
+			public static final short IDX_PROACTIVE_UICC_ACTIVATE = 236;		// S
+			public static final short IDX_PROACTIVE_UICC_PROVIDE_LOCAL_INFORMATION_BROADCAST_NETWORK = 238;		// S
+			public static final short IDX_PROACTIVE_UICC_CONTACTLESS_STATE_CHANGED = 240;		// S
+			public static final short IDX_OPEN_CHANNEL_COFIRMATION_PARAMETER = 242;		// S
+			public static final short IDX_OPEN_CHANNEL_CONFIRMATION_PARAMETER = 242;		// S
+			public static final short IDX_CAT_SUPPORTED = 244;		// S
+			public static final short IDX_CONTAINER_AND_SESSION_CONTROL = 247;		// S
+			public static final short IDX_LAUNCH_PARAMETERS_FOR_OPEN_CHANNEL = 251;		// S
+			public static final short IDX_DIRECT_COMMUNICATION_FOR_OPEN_CHANNEL = 252;		// S
+			public static final short IDX_SECURE_CONTAINER_AND_SESSION_CONTROL = 253;		// S
+			public static final short IDX_REFRESH_ENFORCEMENT_POLICY = 255;		// S
+			public static final short IDX_DNS_SERVER_ADDRESS_OPEN_CHANNEL = 256;		// S
+			public static final short IDX_NETWORK_ACCESS_NAME_REUSE_CLOSE_CHANNEL = 257;		// S
+			public static final short IDX_EVENT_POLL_INTERVAL_NEGOTIATION = 258;		// S
+			public static final short IDX_PROVIDE_LOCAL_INFORMATION_SUPPORTED_RADIO_ACCESS_TECHNOLOGIES = 260;		// S
+			public static final short IDX_REFRESH_eUICC_PROFILE_STATE_CHANGE = 269;		// S
+			public static final short IDX_REFRESH_eUICC_PROFILE_OPERATION = 271;		// S
+			public static final short IDX_GET_INPUT_VARIABLE_TIMEOUT = 272;		// S
+		}
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method private <init>()V {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 0;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public static check(B)Z 0 {
+			.stack 1;
+			.locals 1;
+
+				L0:	sload_0;
+					invokestatic 1;		// mmar/nativo/InternalNativo.check1(B)S
+					invokestatic 2;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					sstore_1;
+					sload_1;
+					ifne L2;
+				L1:	sconst_0;
+					sreturn;
+				L2:	sconst_1;
+					sreturn;
+		}
+
+		.method public static check([BSS)Z 1 {
+			.stack 3;
+			.locals 1;
+
+				L0:	aload_0;
+					invokestatic 3;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					aload_0;
+					sload_1;
+					sload_2;
+					invokestatic 4;		// mmar/nativo/InternalNativo.check2([BSS)S
+					invokestatic 2;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					sstore_3;
+					sload_3;
+					ifne L2;
+				L1:	sconst_0;
+					sreturn;
+				L2:	sconst_1;
+					sreturn;
+		}
+
+		.method public static check(S)Z 2 {
+			.stack 1;
+			.locals 1;
+
+				L0:	sload_0;
+					invokestatic 5;		// mmar/nativo/InternalNativo.check3(S)S
+					invokestatic 2;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					sstore_1;
+					sload_1;
+					ifne L2;
+				L1:	sconst_0;
+					sreturn;
+				L2:	sconst_1;
+					sreturn;
+		}
+
+		.method public static getValue(SS)S 3 {
+			.stack 3;
+			.locals 0;
+
+				L0:	sspush 768;
+					invokestatic 6;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					getstatic_a 7;		// reference uicc/cat_re/Dispatcher.variablesSistema
+					bspush 6;
+					baload;
+					ifne L2;
+				L1:	bspush 9;
+					invokestatic 8;		// uicc/toolkit/ToolkitException.throwIt(S)V
+				L2:	sload_0;
+					sload_1;
+					bspush 16;
+					sadd;
+					if_scmpge L6;
+				L3:	sload_0;
+					sload_1;
+					if_scmplt L6;
+				L4:	sload_0;
+					iflt L6;
+				L5:	sload_1;
+					ifge L7;
+				L6:	bspush 14;
+					invokestatic 8;		// uicc/toolkit/ToolkitException.throwIt(S)V
+				L7:	sload_0;
+					sload_1;
+					invokestatic 9;		// mmar/nativo/InternalNativo.getValue(SS)S
+					sreturn;
+		}
+
+		.method public static copy(S[BSS)S 4 {
+			.stack 4;
+			.locals 0;
+
+				L0:	aload_1;
+					invokestatic 3;		// mmar/nativojc/InternalNativoJavaCard.accesoGrupo2Native(Ljava/lang/Object;)V
+					sload_0;
+					aload_1;
+					sload_2;
+					sload_3;
+					invokestatic 10;		// mmar/nativo/InternalNativo.meCopy(S[BSS)S
+					invokestatic 2;		// uicc/cat_re/Dispatcher.lanzaExcepcion3G(S)S
+					sreturn;
+		}
+
+	}
+
+	.class public final EnvelopeHandlerSystem 12 extends 0.0 {		// extends java/lang/Object
+
+		.fields {
+			private static EnvelopeHandler oSystemInstance;		// Luicc/toolkit/EnvelopeHandler;
+		}
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method private <init>()V {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 0;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public static getTheHandler()Luicc/toolkit/EnvelopeHandler; 0 {
+			.stack 2;
+			.locals 0;
+
+				L0:	sspush 768;
+					invokestatic 6;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					getstatic_a 7;		// reference uicc/cat_re/Dispatcher.variablesSistema
+					sconst_1;
+					baload;
+					ifne L2;
+				L1:	sconst_2;
+					invokestatic 8;		// uicc/toolkit/ToolkitException.throwIt(S)V
+				L2:	getstatic_a 11;		// reference uicc/toolkit/EnvelopeHandlerSystem.oSystemInstance
+					areturn;
+		}
+
+	}
+
+	.class public ToolkitException 13 extends 1.5 {		// extends javacard/framework/CardRuntimeException
+
+		.fields {
+			public static final short HANDLER_OVERFLOW = 1;		// S
+			public static final short HANDLER_NOT_AVAILABLE = 2;		// S
+			public static final short UNAVAILABLE_ELEMENT = 3;		// S
+			public static final short MENU_ENTRY_NOT_FOUND = 4;		// S
+			public static final short REGISTRY_ERROR = 5;		// S
+			public static final short EVENT_NOT_SUPPORTED = 6;		// S
+			public static final short EVENT_ALREADY_REGISTERED = 7;		// S
+			public static final short OUT_OF_TLV_BOUNDARIES = 8;		// S
+			public static final short TERMINAL_PROFILE_NOT_AVAILABLE = 9;		// S
+			public static final short ALLOWED_LENGTH_EXCEEDED = 10;		// S
+			public static final short NO_TIMER_AVAILABLE = 11;		// S
+			public static final short INVALID_TIMER_ID = 12;		// S
+			public static final short EVENT_NOT_ALLOWED = 13;		// S
+			public static final short BAD_INPUT_PARAMETER = 14;		// S
+			public static final short COMMAND_NOT_ALLOWED = 15;		// S
+			public static final short NO_SERVICE_ID_AVAILABLE = 16;		// S
+			public static final short INVALID_SERVICE_ID = 17;		// S
+			public static final short TAR_NOT_DEFINED = 18;		// S
+			private static ToolkitException systemInstance;		// Luicc/toolkit/ToolkitException;
+		}
+
+		.publicMethodTable 3 {
+			equals(Ljava/lang/Object;)Z;
+			getReason()S;
+			setReason(S)V;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method public <init>(S)V 0 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					sload_1;
+					invokespecial 12;		// javacard/framework/CardRuntimeException.<init>(S)V
+					return;
+		}
+
+		.method public static throwIt(S)V 1 {
+			.stack 2;
+			.locals 0;
+
+				L0:	getstatic_a 13;		// reference uicc/toolkit/ToolkitException.systemInstance
+					sload_0;
+					invokevirtual 14;		// setReason(S)V
+					getstatic_a 13;		// reference uicc/toolkit/ToolkitException.systemInstance
+					athrow;
+		}
+
+	}
+
+	.class public final ProactiveHandlerSystem 14 extends 0.0 {		// extends java/lang/Object
+
+		.fields {
+			private static ProactiveHandler oSystemInstance;		// Luicc/toolkit/ProactiveHandler;
+		}
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method private <init>()V {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 0;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public static getTheHandler()Luicc/toolkit/ProactiveHandler; 0 {
+			.stack 2;
+			.locals 0;
+
+				L0:	sspush 768;
+					invokestatic 6;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					getstatic_a 7;		// reference uicc/cat_re/Dispatcher.variablesSistema
+					sconst_0;
+					baload;
+					sconst_1;
+					if_scmpne L2;
+				L1:	sconst_2;
+					invokestatic 8;		// uicc/toolkit/ToolkitException.throwIt(S)V
+				L2:	getstatic_a 7;		// reference uicc/cat_re/Dispatcher.variablesSistema
+					bspush 6;
+					baload;
+					ifne L4;
+				L3:	sconst_2;
+					invokestatic 8;		// uicc/toolkit/ToolkitException.throwIt(S)V
+				L4:	getstatic_a 15;		// reference uicc/toolkit/ProactiveHandlerSystem.oSystemInstance
+					areturn;
+		}
+
+	}
+
+	.class public final EnvelopeResponseHandlerSystem 15 extends 0.0 {		// extends java/lang/Object
+
+		.fields {
+			private static EnvelopeResponseHandler oSystemInstance;		// Luicc/toolkit/EnvelopeResponseHandler;
+		}
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method private <init>()V {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 0;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public static getTheHandler()Luicc/toolkit/EnvelopeResponseHandler; 0 {
+			.stack 2;
+			.locals 0;
+
+				L0:	sspush 768;
+					invokestatic 6;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					getstatic_a 7;		// reference uicc/cat_re/Dispatcher.variablesSistema
+					sconst_2;
+					baload;
+					ifne L2;
+				L1:	sconst_2;
+					invokestatic 8;		// uicc/toolkit/ToolkitException.throwIt(S)V
+				L2:	getstatic_a 16;		// reference uicc/toolkit/EnvelopeResponseHandlerSystem.oSystemInstance
+					areturn;
+		}
+
+	}
+
+	.class public final ToolkitRegistrySystem 16 extends 0.0 {		// extends java/lang/Object
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method private <init>()V {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 0;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public static getEntry()Luicc/toolkit/ToolkitRegistry; 0 {
+			.stack 3;
+			.locals 3;
+
+				L0:	invokestatic 17;		// mmar/nativo/InternalNativo.registerOK()S
+					sconst_1;
+					if_scmpne L2;
+				L1:	aconst_null;
+					areturn;
+				L2:	invokestatic 18;		// mmar/nativojc/InternalNativoJavaCard.getCurrentFrameContext()S
+					sstore_1;
+					sload_1;
+					invokestatic 19;		// mmar/nativojc/InternalNativoJavaCard.findAppletByContext(S)S
+					sstore_0;
+					sload_0;
+					ifne L4;
+				L3:	sconst_5;
+					invokestatic 8;		// uicc/toolkit/ToolkitException.throwIt(S)V
+				L4:	sspush 768;
+					invokestatic 6;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					sload_0;
+					bspush 32;
+					invokestatic 20;		// mmar/nativo/InternalNativo.obtenerEntradaRegistro(SB)Ljava/lang/Object;
+					checkcast 0 21;		// T_CLASSORINTERFACE uicc/toolkit/ToolkitRegistry
+					astore_2;
+					aload_2;
+					ifnonnull L6;
+				L5:	sload_1;
+					invokestatic 6;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					new 22;		// uicc/cat_re/ClassToolkitRegistry
+					dup;
+					sload_1;
+					invokespecial 23;		// uicc/cat_re/ClassToolkitRegistry.<init>(S)V
+					astore_2;
+					sspush 768;
+					invokestatic 6;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					aload_2;
+					sload_0;
+					bspush 32;
+					invokestatic 24;		// mmar/nativo/InternalNativo.almacenaEntradaRegistro(Ljava/lang/Object;SB)V
+					aload_2;
+					sconst_0;
+					sconst_1;
+					invokestatic 25;		// mmar/nativojc/InternalNativoJavaCard.setAsJCREEntryPoint(Ljava/lang/Object;BB)S
+					pop;
+				L6:	aload_2;
+					areturn;
+		}
+
+		.method public static isPrioritizedProactiveHandlerAvailableEventSet()Z 1 {
+			.stack 1;
+			.locals 0;
+
+				L0:	invokestatic 26;		// mmar/nativo/InternalNativo.isPrioritizedProactiveHandlerAvailableEventSet()S
+					ifne L2;
+				L1:	sconst_0;
+					sreturn;
+				L2:	sconst_1;
+					sreturn;
+		}
+
+	}
+
+	.class public final ProactiveResponseHandlerSystem 17 extends 0.0 {		// extends java/lang/Object
+
+		.fields {
+			private static ProactiveResponseHandler oSystemInstance;		// Luicc/toolkit/ProactiveResponseHandler;
+		}
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method private <init>()V {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 0;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public static getTheHandler()Luicc/toolkit/ProactiveResponseHandler; 0 {
+			.stack 2;
+			.locals 0;
+
+				L0:	sspush 768;
+					invokestatic 6;		// mmar/nativojc/InternalNativoJavaCard.switchContext(S)V
+					getstatic_a 7;		// reference uicc/cat_re/Dispatcher.variablesSistema
+					sconst_0;
+					baload;
+					sconst_1;
+					if_scmpne L2;
+				L1:	sconst_2;
+					invokestatic 8;		// uicc/toolkit/ToolkitException.throwIt(S)V
+				L2:	getstatic_a 7;		// reference uicc/cat_re/Dispatcher.variablesSistema
+					bspush 6;
+					baload;
+					ifne L4;
+				L3:	sconst_2;
+					invokestatic 8;		// uicc/toolkit/ToolkitException.throwIt(S)V
+				L4:	getstatic_a 27;		// reference uicc/toolkit/ProactiveResponseHandlerSystem.oSystemInstance
+					areturn;
+		}
+
+	}
+
+}

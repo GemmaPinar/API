@@ -1,0 +1,2132 @@
+// converted by version  [v3.0.2]
+// on Tue Jun 02 08:37:26 CEST 2026
+
+.package mmar/nativo {
+	.aid 0x4D:0x2E:0x4D:0x41:0x52:0x0:0x0:0x2;
+	.version 1.0;
+
+	.imports {
+		0xA0:0x0:0x0:0x0:0x62:0x0:0x1 1.0;		//java/lang
+		0xA0:0x0:0x0:0x0:0x62:0x1:0x1 1.6;		//javacard/framework
+	}
+
+	.constantPool {
+		// 0
+		staticMethodRef 0.0.0()V;		// java/lang/Object.<init>()V
+		// 1
+		.classRef 1.3;		// javacard/framework/Applet
+	}
+
+	.class public final InternalNativo 0 extends 0.0 {		// extends java/lang/Object
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method public <init>()V 0 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 0;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public static getTipoAplicacion([BSS)B 1 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static setAccessRight([BSS[BB)B 2 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static setDefaultPath(B[B)V 3 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public static convertToBuffer(Ljavacard/framework/AID;[B)S 4 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljavacard/framework/AID;	1.6;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static FVA_deleteFile([B[BS)S 5 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static FVA_createFile([B[BLjava/lang/Object;)S 6 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static FVA_resizeFile([B[BLjava/lang/Object;)S 7 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static FV_select1([B[BS[BSS)S 8 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static FV_select2([B[BS)S 9 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static FV_select3([B[BB)S 10 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static FV_status([B[B[BSS)S 11 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static FV_readBinary([B[BS[BSS)S 12 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static FV_updateBinary([B[BS[BSS)S 13 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static FV_readRecord([B[BSBS[BSS)S 14 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static FV_updateRecord([B[BSBS[BSS)S 15 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static FV_searchRecord([B[BBSS[BSS[SSS)S 16 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static FV_increase([B[B[BSS[BS)S 17 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static FV_deactivateFile([B[B)S 18 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static FV_activateFile([B[B)S 19 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static FS_select1([B[BS[BSS)S 20 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static FS_select2([B[BS)S 21 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static FS_status([B[B[BSS)S 22 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static FS_readBinary([B[BS[BSS)S 23 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static FS_updateBinary([B[BS[BSS)S 24 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static FS_readRecord([B[BSBS[BSS)S 25 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static FS_updateRecord([B[BSBS[BSS)S 26 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static FS_seek([B[BB[BSS)S 27 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static FS_increase([B[B[BS[BS)S 28 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static FS_invalidate([B[B)S 29 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static FS_rehabilitate([B[B)S 30 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static cambiaTipo([B)[S 31 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static obtenerEntradaRegistro(SB)Ljava/lang/Object; 32 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static almacenaEntradaRegistro(Ljava/lang/Object;SB)V 33 {
+			.stack 0;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	return;
+		}
+
+		.method public static check1(B)S 34 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static check2([BSS)S 35 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static check3(S)S 36 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getValue(SS)S 37 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static meCopy(S[BSS)S 38 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static postAsBERTLV(BB)S 39 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static generateRP(BB)S 40 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static appendArray(S[BSS)S 41 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static appendTLV1(SBBBB)S 42 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static appendTLV2(SBB[BSS)S 43 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static appendTLV3(SBB)S 44 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static appendTLV4(SBBB)S 45 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static appendTLV5(SB[BSS)S 46 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static appendTLV6(SBS)S 47 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static appendTLV7(SBBS)S 48 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static appendTLV8(SBSS)S 49 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static appendTLV9(SB[BSS[BSS)S 50 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static clear(S)S 51 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static copy(S[BSS)S 52 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static copyValue(SS[BSS)S 53 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static compareValue(SS[BSS)S 54 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static findAndCompareValue1(SB[BS)S 55 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static findAndCompareValue2(SBBS[BSS)S 56 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static findAndCopyValue2(SBBS[BSS)S 57 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static findAndCopyValue1(SB[BS)S 58 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static findTLV(SBB)S 59 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getLength(S)S 60 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getValueByte(SS)S 61 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getValueShort(SSB)S 62 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getValueLength(S)S 63 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static registerOK()S 64 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getItemIdentifier(S)S 65 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static init(BBB)S 66 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static initDisplayText(BB[BSS)S 67 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static initGetInKey(BB[BSS)S 68 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static initGetInput(BB[BSSSS)S 69 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static copyAdditionalInformation([BSS)S 70 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static copyTextString([BS)S 71 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getAdditionalInformationLength()S 72 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getGeneralResult()S 73 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getTextStringCodingScheme()S 74 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getChannelStatus(SBB)S 75 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getTextStringLength()S 76 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static sendX(SBB)S 77 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static initCloseChannel(B)S 78 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static initMoreTime()S 79 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getChannelIdentifier(S)S 80 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static copyChannelData([BSS)S 81 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getCapacity(S)S 82 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static setTag(SB)V 83 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public static getTag(S)S 84 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getSize(S)S 85 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static handleT_a_short([B)S 86 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getTPUDLOffset()S 87 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getSecuredDataOffsetLength(B)S 88 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getUserDataLength()S 89 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getShortMessageOffset()S 90 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getShortMessageLength()S 91 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static setEvent(SB)S 92 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static setEventList([SSSB)S 93 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static clearEvent(SB)S 94 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static isEventSet(SB)S 95 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static disableMenuEntry(B)S 96 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static enableMenuEntry(B)S 97 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static initMenuEntry([BSSBZBS)S 98 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static changeMenuEntry(B[BSSBZBS)S 99 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static allocateTimer()S 100 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static releaseTimer(B)S 101 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static requestPollInterval(S)S 102 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getPollInterval()S 103 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static registerFileEvent(S[BSS[BSB)S 104 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static deregisterFileEvent(S[BSS[BSB)S 105 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static registerFileEventFileView(SLjava/lang/Object;)S 106 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static deregisterFileEventFileView(SLjava/lang/Object;)S 107 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static setMenuEntryTextAttribute(B[BSS)S 108 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static allocateServiceIdentifier()S 109 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static releaseServiceIdentifier(B)S 110 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getToolkitInterface()Ljavacard/framework/Applet; 111 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljavacard/framework/Applet;	1.3;
+
+				L0:	aconst_null;
+					checkcast 0 1;		// T_CLASSORINTERFACE javacard/framework/Applet
+					areturn;
+		}
+
+		.method public static respondeBusy(B)V 112 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public static setAsPlugInWib([BSS)V 113 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public static getPlugInInterface()Ljavacard/framework/Applet; 114 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljavacard/framework/Applet;	1.3;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static getPlugInBuffer()[B 115 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static getSecurityInterface()Ljavacard/framework/Applet; 116 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljavacard/framework/Applet;	1.3;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static getSecurityBuffer()[B 117 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static getSecurityOffset()S 118 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getSecurityLength()S 119 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static inicializaAplicacionRemota(B)V 120 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public static getAppInterface()Ljava/lang/Object; 121 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static getAppBuffer()[B 122 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static getAppOffset()S 123 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getAppLength()S 124 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static setResultRemoteInterface(B)B 125 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static setAsRemoteSecurityDomain()V 126 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public static setKeysFile(SSS)V 127 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public static catTp_SetTimerAppIndex()V 128 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public static getTheReferenceArrayGlobal()[B 129 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static findAndCopyKeywordValue([BSS[BSS)S 130 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static findAndCopyKeywordValue(S[BSS)S 131 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getContentLength()I 132 {
+			.stack 2;
+			.locals 0;
+
+				L0:	iconst_0;
+					ireturn;
+		}
+
+		.method public static getRequestHttpVersion()S 133 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getContentType()S 134 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static readContentType([BSS)S 135 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static readContent(I[BSS)S 136 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static finalizeHeader()S 137 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static appendHeaderVariable([BSS[BSS)S 138 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static appendHeaderVariable(S[BSS)S 139 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static appendHeaderVariable([BSS)S 140 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static appendContent([BSS)S 141 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static writeStatusCode(S)S 142 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static flush()S 143 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static sendError(SB)S 144 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getRemainingResponseBufferSize()I 145 {
+			.stack 2;
+			.locals 0;
+
+				L0:	iconst_0;
+					ireturn;
+		}
+
+		.method public static enableChunkMode()S 146 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static setContentType(S)S 147 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static registerSCWS(Ljava/lang/Object;[BSS)S 148 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static deregisterSCWS(Ljava/lang/Object;)S 149 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static SCWSExtensionObject()Ljava/lang/Object; 150 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static httpCommand()B 151 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getHttpRequest()Ljava/lang/Object; 152 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static getHttpResponse()Ljava/lang/Object; 153 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static setHTTPObjectAsJCREEntryPoint(Ljava/lang/Object;B)V 154 {
+			.stack 0;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	return;
+		}
+
+		.method public static reset()S 155 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static mappedKeySetonMemory(BBB[BBB[B)B 156 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getKeySetVersionfromCP()B 157 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static catTpAPI_getReceivedDataLength()I 158 {
+			.stack 2;
+			.locals 0;
+
+				L0:	iconst_0;
+					ireturn;
+		}
+
+		.method public static catTpAPI_copyReceivedData(I[BSS)S 159 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getCatTpObject(B)Ljava/lang/Object; 160 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static setCatTpObjectAsJCREEntryPoint(Ljava/lang/Object;B)V 161 {
+			.stack 0;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	return;
+		}
+
+		.method public static catTpAPI_getConnection()Ljava/lang/Object; 162 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static catTpAPI_getConnection([BSSZ)Ljava/lang/Object; 163 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static catTpAPI_createUICCTransportLink()Ljava/lang/Object; 164 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static catTpAPI_createBIPLink()Ljava/lang/Object; 165 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static CatTpObserverObject()Ljava/lang/Object; 166 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static CatTpEventObject()Ljava/lang/Object; 167 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static catTpAPI_updateConnectionParameters([BSS)S 168 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static catTpAPI_isConnected()B 169 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static bipLink_send([BSS)S 170 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static bipLink_close()S 171 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static bipLink_open()S 172 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static catTpAPI_closeConnection()S 173 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static catTpAPI_disconnect()S 174 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static catTpAPI_connect(IIS[BSS)S 175 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static catTpAPI_sendSDU([BSS)S 176 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static catTpAPI_getInSDUSize()I 177 {
+			.stack 2;
+			.locals 0;
+
+				L0:	iconst_0;
+					ireturn;
+		}
+
+		.method public static catTpAPI_getOutSDUSize()I 178 {
+			.stack 2;
+			.locals 0;
+
+				L0:	iconst_0;
+					ireturn;
+		}
+
+		.method public static catTpAPI_isAlive()S 179 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static catTpAPI_getReason()S 180 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static HCI_API_register(BLjava/lang/Object;)S 181 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static HCI_API_deregister(BLjava/lang/Object;)S 182 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static HCI_API_requestCallbackNotification(BB)S 183 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static HCI_API_activateEvent(BB)S 184 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static HCI_API_deactivateEvent(BB)S 185 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static HCI_API_getEventNotificationStatus(BB)S 186 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static HCI_API_isHeading()B 187 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static HCI_API_isComplete()B 188 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static HCI_API_getType()B 189 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static HCI_API_getInstruction()B 190 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static HCI_API_getReceiveBuffer()[B 191 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static HCI_API_getReceiveOffset()S 192 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static HCI_API_getReceiveLength()S 193 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static HCI_API_checkHCIService(S)S 194 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static HCI_API_get_HCIService(B)Ljava/lang/Object; 195 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static HCI_API_getPowerMode()B 196 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static HCI_API_isHCIServiceAvailable(S)B 197 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static HCI_API_prepareAndSendGetParameterCommand(BB)S 198 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static HCI_API_prepareAndSendSendDataEvent([BSS)S 199 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static HCI_API_selectingMessage()B 200 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static HCI_API_getCardRFType()B 201 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static HCI_API_prepareAndSendConnectivityEvent()S 202 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static HCI_API_prepareAndSendTransactionEvent1([BSS[BSS)S 203 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static HCI_API_prepareAndSendTransactionEvent2([BSS)S 204 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static HCI_API_prepareAndSendWriteXchgDataCommand(B[BSS)S 205 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static HCI_API_restartReaderModeProcedure()S 206 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static HCI_API_getReaderRFType()B 207 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static FV_retrieveData([B[BII[BSS)I 208 {
+			.stack 2;
+			.locals 0;
+
+				L0:	iconst_0;
+					ireturn;
+		}
+
+		.method public static FV_getTAGList([B[BB[ISS)I 209 {
+			.stack 2;
+			.locals 0;
+
+				L0:	iconst_0;
+					ireturn;
+		}
+
+		.method public static FV_setData([B[BIBI[BSS)I 210 {
+			.stack 2;
+			.locals 0;
+
+				L0:	iconst_0;
+					ireturn;
+		}
+
+		.method public static FV_deleteData([B[BI)S 211 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static GEO_API_get_set_GeoLocationObject(BLjava/lang/Object;)Ljava/lang/Object; 212 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static GEO_API_performGeoLocationRequest(BBBBB[BSB)S 213 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static GEO_API_getLatitude()I 214 {
+			.stack 2;
+			.locals 0;
+
+				L0:	iconst_0;
+					ireturn;
+		}
+
+		.method public static GEO_API_getLongitude()I 215 {
+			.stack 2;
+			.locals 0;
+
+				L0:	iconst_0;
+					ireturn;
+		}
+
+		.method public static GEO_API_getAltitude()I 216 {
+			.stack 2;
+			.locals 0;
+
+				L0:	iconst_0;
+					ireturn;
+		}
+
+		.method public static GEO_API_getVelocity(B)I 217 {
+			.stack 2;
+			.locals 0;
+
+				L0:	iconst_0;
+					ireturn;
+		}
+
+		.method public static GEO_API_getResponseBuffer([BSS)S 218 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static SystemAlgorithmChange(BBB)S 219 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static OTASMSResposenByFile(B)S 220 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static isPrioritizedProactiveHandlerAvailableEventSet()S 221 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static setFlagToBlockAllCmds(S)V 222 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public static sendSetUpMenu()B 223 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static sendSetUpEventList()B 224 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static sendPollInterval()B 225 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static sendEUICCNotification(B[BBBS)V 226 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public static getSetProtocolPriority(BB)B 227 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getSetConfirmationFirstNotif(BB)B 228 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getSetConfigParam(BBBB)B 229 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static NAA_API_commit()B 230 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static NAA_API_readAuthCounter([BS)B 231 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static NAA_API_readSqn([BS)B 232 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static NAA_API_setAlgoParameters([BSSSSS)B 233 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static NAA_API_setAuthCounter([BS[BS)B 234 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static NAA_API_setSqnParameters([BSSSS)B 235 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static NAA_API_IAkaParametersObject(BLjava/lang/Object;Ljavacard/framework/AID;)Ljava/lang/Object; 236 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+			.descriptor	Ljavacard/framework/AID;	1.6;
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static SUCI_API_getSUCI([BSS)S 237 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static SUCI_API_registerSUCICalculator(Ljavacard/framework/AID;Ljava/lang/Object;)S 238 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljavacard/framework/AID;	1.6;
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static SUCI_API_registerSUCICalculator_2(Ljava/lang/Object;)S 239 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static SUCI_API_deregisterSUCICalculator(Ljavacard/framework/AID;Ljava/lang/Object;)S 240 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljavacard/framework/AID;	1.6;
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static SUCI_API_deregisterSUCICalculator_2(Ljava/lang/Object;)S 241 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getSUCIAppInterface()Ljava/lang/Object; 242 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static enableProfile_API(B)S 243 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getProfileByMode_API(BLjavacard/framework/AID;)B 244 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljavacard/framework/AID;	1.6;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static registerTestEventFileRead(S[BSS[BSB)S 245 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static deregisterTestEventFileRead(S[BSS[BSB)S 246 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static registerTestEventRxApdu(S[BSS)S 247 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static deregisterTestEventRxApdu(S[BSS)S 248 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static secondsToTime([BSS)S 249 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static timeCompare(BSSBS)S 250 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static timeToSeconds(BS[BS)S 251 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getSuspendMechanismInterface()Ljavacard/framework/Applet; 252 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljavacard/framework/Applet;	1.3;
+
+				L0:	aconst_null;
+					checkcast 0 1;		// T_CLASSORINTERFACE javacard/framework/Applet
+					areturn;
+		}
+
+		.method public static IPAe(B[BSS)S 253 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+	}
+
+}

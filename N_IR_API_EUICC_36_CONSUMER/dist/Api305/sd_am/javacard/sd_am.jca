@@ -1,0 +1,1481 @@
+// converted by version  [v3.0.2]
+// on Tue Jun 02 08:37:32 CEST 2026
+
+.package sd_am {
+	.aid 0xA0:0x0:0x0:0x1:0x51:0x53:0x50;
+	.version 1.0;
+
+	.imports {
+		0xA0:0x0:0x0:0x0:0x62:0x1:0x1 1.6;		//javacard/framework
+		0xA0:0x0:0x0:0x1:0x51:0x0 1.6;		//org/globalplatform
+		0xA0:0x0:0x0:0x0:0x9:0x0:0x3:0xFF:0xFF:0xFF:0xFF:0x89:0x10:0x71:0x0:0x2 2.6;		//sim/toolkit
+		0x4D:0x2E:0x4D:0x41:0x52:0x3:0x3:0x3 1.0;		//org/globalplatform/openprocessor
+		0xA0:0x0:0x0:0x0:0x9:0x0:0x5:0xFF:0xFF:0xFF:0xFF:0x89:0x12:0x0:0x0:0x0 1.12;		//uicc/toolkit
+		0xA0:0x0:0x0:0x0:0x62:0x0:0x1 1.0;		//java/lang
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x0:0x3 1.0;		//mmar/nativojc
+		0xA0:0x0:0x0:0x0:0x62:0x1:0x2 1.6;		//javacard/security
+	}
+
+	.applet {
+		0xA0:0x0:0x0:0x1:0x51:0x53:0x50:0x41 SDx;
+		0xA0:0x0:0x0:0x1:0x51:0x53:0x50:0x43:0x41:0x53:0x44:0x0 CASD;
+	}
+
+	.constantPool {
+		// 0
+		instanceFieldRef 1.7 SDx/CASD;
+		// 1
+		instanceFieldRef 1.5 SDx/GS;
+		// 2
+		instanceFieldRef byte SDx/INITIALIZE;
+		// 3
+		instanceFieldRef byte SDx/EXTERNAL;
+		// 4
+		instanceFieldRef byte SDx/STORE_DATA;
+		// 5
+		instanceFieldRef byte SDx/EVENT_PROCESA_SEGURIDAD_SSD_81;
+		// 6
+		instanceFieldRef byte SDx/EVENT_PROCESA_OPEN_COMMAND;
+		// 7
+		instanceFieldRef short SDx/GLOBAL_PIN_IDENTIFIER;
+		// 8
+		instanceFieldRef 3.0 SDx/systemService;
+		// 9
+		instanceFieldRef 2.9 SDx/reg;
+		// 10
+		instanceFieldRef 3.0 SDx/systemService;
+		// 11
+		instanceFieldRef 2.9 SDx/reg;
+		// 12
+		instanceFieldRef byte CASD/mode_CA;
+		// 13
+		staticFieldRef byte[] SDx/CASD_AID;
+		// 14
+		.classRef CASD;
+		// 15
+		staticMethodRef CASD/<init>()V;
+		// 16
+		.classRef 3.0;		// org/globalplatform/openprocessor/OpenSystem
+		// 17
+		staticMethodRef 3.0.0()V;		// org/globalplatform/openprocessor/OpenSystem.<init>()V
+		// 18
+		staticMethodRef 0.3.0()V;		// javacard/framework/Applet.<init>()V
+		// 19
+		virtualMethodRef 3.0.13()Z;		// CompruebaParametrosToolkit()Z
+		// 20
+		staticMethodRef 2.9.0()Lsim/toolkit/ToolkitRegistry;;		// sim/toolkit/ToolkitRegistry.getEntry()Lsim/toolkit/ToolkitRegistry;
+			.descriptor	Lsim/toolkit/ToolkitRegistry;	2.9;
+
+		// 21
+		staticFieldRef byte[] SDx/SSD_AID;
+		// 22
+		virtualMethodRef 2.9.9(B)V;		// setEvent(B)V
+		// 23
+		virtualMethodRef 3.0.21(B)V;		// inicializaAplicacionRemota(B)V
+		// 24
+		virtualMethodRef 0.3.1()V;		// register()V
+		// 25
+		staticMethodRef 0.16.0([BS[BSS)B;		// javacard/framework/Util.arrayCompare([BS[BSS)B
+		// 26
+		.classRef SDx;
+		// 27
+		virtualMethodRef 0.3.1()V;		// register()V
+		// 28
+		staticMethodRef 4.16.0()Luicc/toolkit/ToolkitRegistry;;		// uicc/toolkit/ToolkitRegistrySystem.getEntry()Luicc/toolkit/ToolkitRegistry;
+			.descriptor	Luicc/toolkit/ToolkitRegistry;	4.9;
+
+		// 29
+		.classRef 4.9;		// uicc/toolkit/ToolkitRegistry
+		// 30
+		virtualMethodRef SDx/entryPointRemoto()S;
+		// 31
+		staticMethodRef 0.7.1(S)V;		// javacard/framework/ISOException.throwIt(S)V
+		// 32
+		staticMethodRef 0.10.5()[B;		// javacard/framework/APDU.getCurrentAPDUBuffer()[B
+		// 33
+		virtualMethodRef 3.0.20()S;		// procesaProtocolo80_81()S
+		// 34
+		virtualMethodRef 3.0.18()Z;		// hayClave()Z
+		// 35
+		staticMethodRef 0.10.4()Ljavacard/framework/APDU;;		// javacard/framework/APDU.getCurrentAPDU()Ljavacard/framework/APDU;
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+		// 36
+		virtualMethodRef SDx/processSecurity(Ljavacard/framework/APDU;)S;
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+		// 37
+		staticMethodRef 1.3.4()Lorg/globalplatform/SecureChannel;;		// org/globalplatform/GPSystem.getSecureChannel()Lorg/globalplatform/SecureChannel;
+			.descriptor	Lorg/globalplatform/SecureChannel;	1.2;
+
+		// 38
+		.classRef 1.2;		// org/globalplatform/SecureChannel
+		// 39
+		virtualMethodRef 3.0.17([BS)S;		// procesaComando([BS)S
+		// 40
+		virtualMethodRef SDx/procesaStoreDataCommand([B)S;
+		// 41
+		staticMethodRef 0.16.4([BS)S;		// javacard/framework/Util.getShort([BS)S
+		// 42
+		.classRef 5.2;		// java/lang/Exception
+		// 43
+		virtualMethodRef 3.0.10([B)S;		// appletProcessaStoreData([B)S
+		// 44
+		virtualMethodRef 3.0.1(S)Ljava/lang/Object;;		// getObjetoApplet(S)Ljava/lang/Object;
+			.descriptor	Ljava/lang/Object;	5.0;
+
+		// 45
+		.classRef 1.8;		// org/globalplatform/Personalization
+		// 46
+		.classRef 1.0;		// org/globalplatform/Application
+		// 47
+		staticMethodRef 0.16.6([BSS)S;		// javacard/framework/Util.setShort([BSS)S
+		// 48
+		virtualMethodRef 3.0.7([BSS)S;		// wrap([BSS)S
+		// 49
+		virtualMethodRef 0.10.1()[B;		// getBuffer()[B
+		// 50
+		virtualMethodRef 3.0.15([B)S;		// procesaCabeceraComando([B)S
+		// 51
+		virtualMethodRef 0.3.3()Z;		// selectingApplet()Z
+		// 52
+		virtualMethodRef 3.0.16([B)S;		// procesaSelectISD([B)S
+		// 53
+		virtualMethodRef 3.0.9()V;		// resetSecurity()V
+		// 54
+		virtualMethodRef 0.10.7()S;		// setOutgoing()S
+		// 55
+		virtualMethodRef 0.10.9(S)V;		// setOutgoingLength(S)V
+		// 56
+		virtualMethodRef 0.10.5([BSS)V;		// sendBytesLong([BSS)V
+		// 57
+		staticMethodRef 1.3.10(Ljavacard/framework/AID;S)Lorg/globalplatform/GlobalService;;		// org/globalplatform/GPSystem.getService(Ljavacard/framework/AID;S)Lorg/globalplatform/GlobalService;
+			.descriptor	Ljavacard/framework/AID;	0.6;
+			.descriptor	Lorg/globalplatform/GlobalService;	1.5;
+
+		// 58
+		staticMethodRef 0.8.3()Ljavacard/framework/AID;;		// javacard/framework/JCSystem.getAID()Ljavacard/framework/AID;
+			.descriptor	Ljavacard/framework/AID;	0.6;
+
+		// 59
+		staticMethodRef 1.3.9(Ljavacard/framework/AID;)Lorg/globalplatform/GPRegistryEntry;;		// org/globalplatform/GPSystem.getRegistryEntry(Ljavacard/framework/AID;)Lorg/globalplatform/GPRegistryEntry;
+			.descriptor	Ljavacard/framework/AID;	0.6;
+			.descriptor	Lorg/globalplatform/GPRegistryEntry;	1.4;
+
+		// 60
+		.classRef 1.5;		// org/globalplatform/GlobalService
+		// 61
+		.classRef 1.7;		// org/globalplatform/Authority
+		// 62
+		virtualMethodRef 3.0.14([BLjava/lang/Object;)S;		// procesaStoreData([BLjava/lang/Object;)S
+			.descriptor	Ljava/lang/Object;	5.0;
+
+		// 63
+		staticMethodRef 0.16.2([BS[BSS)S;		// javacard/framework/Util.arrayCopyNonAtomic([BS[BSS)S
+		// 64
+		virtualMethodRef 3.0.3([B)S;		// processSecurityGP22([B)S
+		// 65
+		staticMethodRef 6.0.202()S;		// mmar/nativojc/InternalNativoJavaCard.getInvResult()S
+		// 66
+		virtualMethodRef 3.0.4([BSSS)S;		// processSecurityX2GP([BSSS)S
+		// 67
+		virtualMethodRef 3.0.6([BSS)S;		// unwrap([BSS)S
+		// 68
+		virtualMethodRef 3.0.8([BSS)S;		// decryptData([BSS)S
+		// 69
+		virtualMethodRef 3.0.5()B;		// getSecurityLevel()B
+		// 70
+		virtualMethodRef 3.0.19(B)S;		// setSecurityLevel(B)S
+		// 71
+		staticMethodRef 3.0.5()S;		// org/globalplatform/openprocessor/OpenSystem.getPreviousContext()S
+		// 72
+		staticMethodRef 3.0.2()S;		// org/globalplatform/openprocessor/OpenSystem.getCurrentFrameContext()S
+		// 73
+		virtualMethodRef 3.0.22(S)V;		// switchContextSD(S)V
+		// 74
+		staticMethodRef 3.0.3(S)S;		// org/globalplatform/openprocessor/OpenSystem.findAppletByContext(S)S
+		// 75
+		.classRef 0.3;		// javacard/framework/Applet
+		// 76
+		staticMethodRef 3.0.4([BSS)V;		// org/globalplatform/openprocessor/OpenSystem.verificaArray([BSS)V
+		// 77
+		staticMethodRef 3.0.6([BSSSS)S;		// org/globalplatform/openprocessor/OpenSystem.requestHTTPsConnection([BSSSS)S
+		// 78
+		virtualMethodRef 0.3.5(Ljavacard/framework/AID;B)Ljavacard/framework/Shareable;;		// getShareableInterfaceObject(Ljavacard/framework/AID;B)Ljavacard/framework/Shareable;
+			.descriptor	Ljavacard/framework/AID;	0.6;
+			.descriptor	Ljavacard/framework/Shareable;	0.2;
+
+		// 79
+		.classRef 1.10;		// org/globalplatform/HTTPReportListener
+		// 80
+		staticMethodRef 3.0.7(Ljava/lang/Object;)V;		// org/globalplatform/openprocessor/OpenSystem.estableceHTTPReportListener(Ljava/lang/Object;)V
+			.descriptor	Ljava/lang/Object;	5.0;
+
+		// 81
+		staticMethodRef SDx/<init>()V;
+		// 82
+		staticMethodRef 7.12.1(S)V;		// javacard/security/CryptoException.throwIt(S)V
+		// 83
+		staticMethodRef 3.0.1([BSS[BSBLjava/lang/Object;)S;		// org/globalplatform/openprocessor/OpenSystem.signRecoveryAuthority([BSS[BSBLjava/lang/Object;)S
+			.descriptor	Ljava/lang/Object;	5.0;
+
+	}
+
+	.class public SDx 0 extends 0.3 {		// extends javacard/framework/Applet
+
+		.shareable;
+
+		.fields {
+			public final byte EVENT_PROCESA_SEGURIDAD_SSD_81 0;		// B
+			public final byte EVENT_PROCESA_OPEN_COMMAND 1;		// B
+			public final short GLOBAL_PIN_IDENTIFIER 2;		// S
+			protected 3.0 systemService 3;		// Lorg/globalplatform/openprocessor/OpenSystem;
+			protected 2.9 reg 4;		// Lsim/toolkit/ToolkitRegistry;
+			 1.7 CASD 5;		// Lorg/globalplatform/Authority;
+			 1.5 GS 6;		// Lorg/globalplatform/GlobalService;
+			final byte INITIALIZE 7;		// B
+			final byte EXTERNAL 8;		// B
+			final byte STORE_DATA 9;		// B
+			public static final short CONTEXTO_JCRE = 768;		// S
+			static final byte[] SSD_AID = {-96,0,0,1,81,83,80,65};		// [B
+			static final byte[] CASD_AID = {-96,0,0,1,81,83,80,67,65,83,68,0};		// [B
+			private static final byte EVENT_FORMATTED_SDU_CAT_TP = 62;		// B
+		}
+
+		.publicMethodTable 5 {
+			equals(Ljava/lang/Object;)Z;
+			register()V;
+			register([BSB)V;
+			selectingApplet()Z;
+			deselect()V;
+			getShareableInterfaceObject(Ljavacard/framework/AID;B)Ljavacard/framework/Shareable;;
+			select()Z;
+			process(Ljavacard/framework/APDU;)V;
+			processToolkit(B)V;
+			getServiceInterface(Lorg/globalplatform/GPRegistryEntry;S[BSS)Ljavacard/framework/Shareable;;
+			entryPointRemoto()S;
+			processData([BSS[BS)S;
+			deselect(Z)V;
+			select(Z)Z;
+			processSecurity(Ljavacard/framework/APDU;)S;
+			processSecurity([BSSS)S;
+			wrap([BSS)S;
+			unwrap([BSS)S;
+			decryptData([BSS)S;
+			encryptData([BSS)S;
+			resetSecurity()V;
+			getSecurityLevel()B;
+			setSecurityLevel(B)V;
+			uninstall()V;
+			requestHTTPAdministrationSession([BSS)V;
+		}
+
+		.packageMethodTable 0 {
+			procesaStoreDataCommand([B)S;
+		}
+
+		.implementedInterfaceInfoTable { 
+			.interface 0.2 { 		// javacard/framework/Shareable
+			}
+
+			.interface 1.8 { 		// org/globalplatform/Personalization
+				11;		// processData([BSS[BS)S
+			}
+
+			.interface 0.17 { 		// javacard/framework/MultiSelectable
+				13;		// select(Z)Z
+				12;		// deselect(Z)V
+			}
+
+			.interface 1.2 { 		// org/globalplatform/SecureChannel
+				14;		// processSecurity(Ljavacard/framework/APDU;)S
+				16;		// wrap([BSS)S
+				17;		// unwrap([BSS)S
+				18;		// decryptData([BSS)S
+				19;		// encryptData([BSS)S
+				20;		// resetSecurity()V
+				21;		// getSecurityLevel()B
+			}
+
+			.interface 1.6 { 		// org/globalplatform/SecureChannelx
+				14;		// processSecurity(Ljavacard/framework/APDU;)S
+				16;		// wrap([BSS)S
+				17;		// unwrap([BSS)S
+				18;		// decryptData([BSS)S
+				19;		// encryptData([BSS)S
+				20;		// resetSecurity()V
+				21;		// getSecurityLevel()B
+				22;		// setSecurityLevel(B)V
+			}
+
+			.interface 1.11 { 		// org/globalplatform/SecureChannelx2
+				14;		// processSecurity(Ljavacard/framework/APDU;)S
+				16;		// wrap([BSS)S
+				17;		// unwrap([BSS)S
+				18;		// decryptData([BSS)S
+				19;		// encryptData([BSS)S
+				20;		// resetSecurity()V
+				21;		// getSecurityLevel()B
+				15;		// processSecurity([BSSS)S
+			}
+
+			.interface 0.18 { 		// javacard/framework/AppletEvent
+				23;		// uninstall()V
+			}
+
+			.interface 2.1 { 		// sim/toolkit/ToolkitInterface
+				8;		// processToolkit(B)V
+			}
+
+			.interface 1.5 { 		// org/globalplatform/GlobalService
+				9;		// getServiceInterface(Lorg/globalplatform/GPRegistryEntry;S[BSS)Ljavacard/framework/Shareable;
+			}
+
+			.interface 1.9 { 		// org/globalplatform/HTTPAdministration
+				24;		// requestHTTPAdministrationSession([BSS)V
+			}
+
+		}
+
+		.method public <init>()V 0 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 18;		// javacard/framework/Applet.<init>()V
+					aload_0;
+					aconst_null;
+					putfield_a 0;		// reference sd_am/SDx.CASD
+					aload_0;
+					aconst_null;
+					putfield_a 1;		// reference sd_am/SDx.GS
+					aload_0;
+					bspush 80;
+					putfield_b 2;		// byte sd_am/SDx.INITIALIZE
+					aload_0;
+					bspush -126;
+					putfield_b 3;		// byte sd_am/SDx.EXTERNAL
+					aload_0;
+					bspush -30;
+					putfield_b 4;		// byte sd_am/SDx.STORE_DATA
+					aload_0;
+					bspush -6;
+					putfield_b 5;		// byte sd_am/SDx.EVENT_PROCESA_SEGURIDAD_SSD_81
+					aload_0;
+					bspush -4;
+					putfield_b 6;		// byte sd_am/SDx.EVENT_PROCESA_OPEN_COMMAND
+					aload_0;
+					bspush 17;
+					putfield_s 7;		// short sd_am/SDx.GLOBAL_PIN_IDENTIFIER
+					return;
+		}
+
+		.method public static install([BSB)V 1 {
+			.stack 5;
+			.locals 3;
+
+				L0:	aconst_null;
+					astore_3;
+					aconst_null;
+					astore 4;
+					aload_0;
+					sload_1;
+					getstatic_a 21;		// reference sd_am/SDx.SSD_AID
+					arraylength;
+					ssub;
+					getstatic_a 21;		// reference sd_am/SDx.SSD_AID
+					sconst_0;
+					getstatic_a 21;		// reference sd_am/SDx.SSD_AID
+					arraylength;
+					invokestatic 25;		// javacard/framework/Util.arrayCompare([BS[BSS)B
+					ifne L2;
+				L1:	new 26;		// sd_am/SDx
+					dup;
+					invokespecial 81;		// sd_am/SDx.<init>()V
+					astore_3;
+					goto L5;
+				L2:	aload_0;
+					sload_1;
+					getstatic_a 13;		// reference sd_am/SDx.CASD_AID
+					arraylength;
+					ssub;
+					getstatic_a 13;		// reference sd_am/SDx.CASD_AID
+					sconst_0;
+					getstatic_a 13;		// reference sd_am/SDx.CASD_AID
+					arraylength;
+					invokestatic 25;		// javacard/framework/Util.arrayCompare([BS[BSS)B
+					ifne L4;
+				L3:	new 14;		// sd_am/CASD
+					dup;
+					invokespecial 15;		// sd_am/CASD.<init>()V
+					astore 4;
+					goto L5;
+				L4:	return;
+				L5:	aload_3;
+					ifnull L9;
+				L6:	aload_3;
+					new 16;		// org/globalplatform/openprocessor/OpenSystem
+					dup;
+					invokespecial 17;		// org/globalplatform/openprocessor/OpenSystem.<init>()V
+					putfield_a 8;		// reference sd_am/SDx.systemService
+					aload_3;
+					getfield_a 8;		// reference sd_am/SDx.systemService
+					invokevirtual 19;		// CompruebaParametrosToolkit()Z
+					sconst_1;
+					if_scmpne L8;
+				L7:	aload_3;
+					invokestatic 20;		// sim/toolkit/ToolkitRegistry.getEntry()Lsim/toolkit/ToolkitRegistry;
+					putfield_a 9;		// reference sd_am/SDx.reg
+					aload_3;
+					getfield_a 9;		// reference sd_am/SDx.reg
+					sconst_1;
+					invokevirtual 22;		// setEvent(B)V
+					aload_3;
+					getfield_a 9;		// reference sd_am/SDx.reg
+					sconst_2;
+					invokevirtual 22;		// setEvent(B)V
+					aload_3;
+					getfield_a 9;		// reference sd_am/SDx.reg
+					sconst_3;
+					invokevirtual 22;		// setEvent(B)V
+					aload_3;
+					getfield_a 9;		// reference sd_am/SDx.reg
+					bspush 24;
+					invokevirtual 22;		// setEvent(B)V
+					aload_3;
+					getfield_a 9;		// reference sd_am/SDx.reg
+					bspush 62;
+					invokevirtual 22;		// setEvent(B)V
+					aload_3;
+					getfield_a 8;		// reference sd_am/SDx.systemService
+					sconst_1;
+					invokevirtual 23;		// inicializaAplicacionRemota(B)V
+				L8:	aload_3;
+					invokevirtual 24;		// register()V
+					goto L13;
+				L9:	aload 4;
+					ifnull L13;
+				L10:	aload 4;
+					new 16;		// org/globalplatform/openprocessor/OpenSystem
+					dup;
+					invokespecial 17;		// org/globalplatform/openprocessor/OpenSystem.<init>()V
+					putfield_a 10;		// reference sd_am/SDx.systemService
+					aload 4;
+					getfield_a 10;		// reference sd_am/SDx.systemService
+					invokevirtual 19;		// CompruebaParametrosToolkit()Z
+					sconst_1;
+					if_scmpne L12;
+				L11:	aload 4;
+					invokestatic 20;		// sim/toolkit/ToolkitRegistry.getEntry()Lsim/toolkit/ToolkitRegistry;
+					putfield_a 11;		// reference sd_am/SDx.reg
+					aload 4;
+					getfield_a 11;		// reference sd_am/SDx.reg
+					sconst_1;
+					invokevirtual 22;		// setEvent(B)V
+					aload 4;
+					getfield_a 11;		// reference sd_am/SDx.reg
+					sconst_2;
+					invokevirtual 22;		// setEvent(B)V
+					aload 4;
+					getfield_a 11;		// reference sd_am/SDx.reg
+					sconst_3;
+					invokevirtual 22;		// setEvent(B)V
+					aload 4;
+					getfield_a 11;		// reference sd_am/SDx.reg
+					bspush 24;
+					invokevirtual 22;		// setEvent(B)V
+					aload 4;
+					getfield_a 11;		// reference sd_am/SDx.reg
+					bspush 62;
+					invokevirtual 22;		// setEvent(B)V
+					aload 4;
+					getfield_a 10;		// reference sd_am/SDx.systemService
+					sconst_1;
+					invokevirtual 23;		// inicializaAplicacionRemota(B)V
+				L12:	aload 4;
+					invokevirtual 27;		// register()V
+				L13:	invokestatic 28;		// uicc/toolkit/ToolkitRegistrySystem.getEntry()Luicc/toolkit/ToolkitRegistry;
+					astore 5;
+					aload 5;
+					bspush 121;
+					invokeinterface 2 29 0;		// uicc/toolkit/ToolkitRegistry
+					return;
+		}
+
+		.method public processToolkit(B)V 8 {
+			.stack 2;
+			.locals 1;
+
+				L0:	sconst_0;
+					sstore_2;
+					sload_1;
+					bspush -4;
+					if_scmpne L2;
+				L1:	aload_0;
+					invokevirtual 30;		// entryPointRemoto()S
+					sstore_2;
+					sload_2;
+					invokestatic 31;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	return;
+		}
+
+		.method public getServiceInterface(Lorg/globalplatform/GPRegistryEntry;S[BSS)Ljavacard/framework/Shareable; 9 {
+			.stack 2;
+			.locals 0;
+
+			.descriptor	Lorg/globalplatform/GPRegistryEntry;	1.4;
+			.descriptor	Ljavacard/framework/Shareable;	0.2;
+
+				L0:	sload_2;
+					sspush -256;
+					sand;
+					sspush -256;
+					if_scmpeq L2;
+				L1:	sload_2;
+					sspush -256;
+					sand;
+					ifne L4;
+				L2:	sload_2;
+					bspush 8;
+					sshl;
+					sstore_2;
+					sload_2;
+					sspush -256;
+					sand;
+					bspush -126;
+					if_scmpne L4;
+				L3:	sinc 2 17;
+				L4:	sload_2;
+					bspush 8;
+					sushr;
+					s2b;
+					bspush -127;
+					if_scmpne L6;
+				L5:	aload_0;
+					areturn;
+				L6:	sload_2;
+					sspush -32239;
+					if_scmpne L8;
+				L7:	aload_0;
+					areturn;
+				L8:	sload_2;
+					bspush 8;
+					sushr;
+					s2b;
+					bspush -124;
+					if_scmpne L10;
+				L9:	aload_0;
+					areturn;
+				L10:	aconst_null;
+					areturn;
+		}
+
+		.method public entryPointRemoto()S 10 {
+			.stack 3;
+			.locals 4;
+
+				L0:	invokestatic 32;		// javacard/framework/APDU.getCurrentAPDUBuffer()[B
+					astore_1;
+					sconst_0;
+					sstore_2;
+					aload_1;
+					sconst_1;
+					baload;
+					sstore_3;
+					getfield_a_this 8;		// reference sd_am/SDx.systemService
+					invokevirtual 33;		// procesaProtocolo80_81()S
+					dup;
+					sstore_2;
+					ifeq L2;
+				L1:	sload_2;
+					sreturn;
+				L2:	sload_3;
+					slookupswitch L6 2 -126 L3 80 L3;
+				L3:	getfield_a_this 8;		// reference sd_am/SDx.systemService
+					invokevirtual 34;		// hayClave()Z
+					sstore 4;
+					sload 4;
+					ifeq L5;
+				L4:	aload_0;
+					invokestatic 35;		// javacard/framework/APDU.getCurrentAPDU()Ljavacard/framework/APDU;
+					invokevirtual 36;		// processSecurity(Ljavacard/framework/APDU;)S
+					sstore_2;
+					goto L6;
+				L5:	invokestatic 37;		// org/globalplatform/GPSystem.getSecureChannel()Lorg/globalplatform/SecureChannel;
+					invokestatic 35;		// javacard/framework/APDU.getCurrentAPDU()Ljavacard/framework/APDU;
+					invokeinterface 2 38 0;		// org/globalplatform/SecureChannel
+					sstore_2;
+				L6:	getfield_a_this 8;		// reference sd_am/SDx.systemService
+					aconst_null;
+					sload_2;
+					invokevirtual 39;		// procesaComando([BS)S
+					sstore_2;
+					sload_3;
+					bspush -30;
+					if_scmpne L12;
+				L7:	sload_2;
+					ifeq L12;
+				L8:	aload_0;
+					aload_1;
+					invokevirtual 40;		// procesaStoreDataCommand([B)S
+					sstore_2;
+					sload_2;
+					ifne L10;
+				L9:	aload_1;
+					sconst_2;
+					invokestatic 41;		// javacard/framework/Util.getShort([BS)S
+					sreturn;
+				L10:	sload_2;
+					sspush -256;
+					sand;
+					ifne L12;
+				L11:	sload_2;
+					sspush 24832;
+					sor;
+					sreturn;
+				L12:	sload_2;
+					sreturn;
+		}
+
+		.method  procesaStoreDataCommand([B)S 128 {
+			.stack 6;
+			.locals 8;
+
+				L0:	sconst_1;
+					sstore 5;
+					aload_1;
+					sconst_2;
+					baload;
+					sconst_1;
+					sand;
+					sconst_1;
+					if_scmpeq L2;
+				L1:	sconst_0;
+					sstore 5;
+				L2:	getfield_a_this 8;		// reference sd_am/SDx.systemService
+					aload_1;
+					invokevirtual 43;		// appletProcessaStoreData([B)S
+					sstore 6;
+					aload_1;
+					sconst_4;
+					baload;
+					sspush 255;
+					sand;
+					sconst_5;
+					sadd;
+					sstore 7;
+					sload 6;
+					ifge L4;
+				L3:	sconst_0;
+					sreturn;
+				L4:	getfield_a_this 8;		// reference sd_am/SDx.systemService
+					sload 6;
+					invokevirtual 44;		// getObjetoApplet(S)Ljava/lang/Object;
+					checkcast 0 45;		// T_CLASSORINTERFACE org/globalplatform/Personalization
+					checkcast 0 45;		// T_CLASSORINTERFACE org/globalplatform/Personalization
+					astore_3;
+				L5:	goto L13;
+				L6:	astore 8;
+				L7:	getfield_a_this 8;		// reference sd_am/SDx.systemService
+					sload 6;
+					invokevirtual 44;		// getObjetoApplet(S)Ljava/lang/Object;
+					checkcast 0 46;		// T_CLASSORINTERFACE org/globalplatform/Application
+					checkcast 0 46;		// T_CLASSORINTERFACE org/globalplatform/Application
+					astore 4;
+				L8:	goto L10;
+				L9:	astore 9;
+					aload_1;
+					sconst_2;
+					sspush 27013;
+					invokestatic 47;		// javacard/framework/Util.setShort([BSS)S
+					pop;
+					sconst_0;
+					sreturn;
+				L10:	aload 4;
+					aload_1;
+					sconst_0;
+					sload 7;
+					invokeinterface 4 46 0;		// org/globalplatform/Application
+					aload_1;
+					sconst_2;
+					sspush -28672;
+					invokestatic 47;		// javacard/framework/Util.setShort([BSS)S
+					pop;
+					getfield_a_this 8;		// reference sd_am/SDx.systemService
+					aload_1;
+					sconst_0;
+					sconst_0;
+					invokevirtual 48;		// wrap([BSS)S
+					sstore_2;
+					sload_2;
+					sconst_m1;
+					if_scmpne L12;
+				L11:	aload_1;
+					sconst_2;
+					invokestatic 41;		// javacard/framework/Util.getShort([BS)S
+					sstore_2;
+					sload_2;
+					invokestatic 31;		// javacard/framework/ISOException.throwIt(S)V
+				L12:	sload_2;
+					sreturn;
+				L13:	aload_3;
+					aload_1;
+					sconst_0;
+					sload 7;
+					aload_1;
+					sconst_5;
+					invokeinterface 6 45 0;		// org/globalplatform/Personalization
+					sstore_2;
+					sload_2;
+					ifeq L16;
+				L14:	sload 5;
+					ifne L16;
+				L15:	sspush 27270;
+					invokestatic 31;		// javacard/framework/ISOException.throwIt(S)V
+				L16:	aload_1;
+					sconst_2;
+					sspush -28672;
+					invokestatic 47;		// javacard/framework/Util.setShort([BSS)S
+					pop;
+					getfield_a_this 8;		// reference sd_am/SDx.systemService
+					aload_1;
+					sconst_0;
+					sload_2;
+					invokevirtual 48;		// wrap([BSS)S
+					sstore_2;
+					sload_2;
+					sconst_m1;
+					if_scmpne L18;
+				L17:	aload_1;
+					sconst_2;
+					invokestatic 41;		// javacard/framework/Util.getShort([BS)S
+					sstore_2;
+					sload_2;
+					invokestatic 31;		// javacard/framework/ISOException.throwIt(S)V
+				L18:	sload_2;
+					sreturn;
+			.exceptionTable {
+				// start_block end_block handler_block catch_type_index
+				L4 L5 L6 42;
+				L7 L8 L9 42;
+			}
+		}
+
+		.method public process(Ljavacard/framework/APDU;)V 7 {
+			.stack 4;
+			.locals 5;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	sconst_0;
+					sstore_2;
+					aload_1;
+					invokevirtual 49;		// getBuffer()[B
+					astore_3;
+					aload_3;
+					sconst_1;
+					baload;
+					sstore 4;
+					sconst_0;
+					sstore 5;
+					sconst_0;
+					sstore 6;
+					getfield_a_this 8;		// reference sd_am/SDx.systemService
+					aload_3;
+					invokevirtual 50;		// procesaCabeceraComando([B)S
+					sstore 5;
+					sload 5;
+					ifeq L2;
+				L1:	sload 5;
+					invokestatic 31;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	aload_0;
+					invokevirtual 51;		// selectingApplet()Z
+					ifeq L6;
+				L3:	getfield_a_this 8;		// reference sd_am/SDx.systemService
+					aload_3;
+					invokevirtual 52;		// procesaSelectISD([B)S
+					sstore 5;
+					sload 5;
+					ifne L5;
+				L4:	aload_3;
+					sconst_2;
+					invokestatic 41;		// javacard/framework/Util.getShort([BS)S
+					invokestatic 31;		// javacard/framework/ISOException.throwIt(S)V
+				L5:	getfield_a_this 8;		// reference sd_am/SDx.systemService
+					invokevirtual 53;		// resetSecurity()V
+					return;
+				L6:	aload_3;
+					sconst_1;
+					baload;
+					slookupswitch L10 2 -126 L7 80 L7;
+				L7:	getfield_a_this 8;		// reference sd_am/SDx.systemService
+					invokevirtual 34;		// hayClave()Z
+					sstore_2;
+					sload_2;
+					ifeq L9;
+				L8:	aload_0;
+					aload_1;
+					invokevirtual 36;		// processSecurity(Ljavacard/framework/APDU;)S
+					sstore 5;
+					goto L13;
+				L9:	invokestatic 37;		// org/globalplatform/GPSystem.getSecureChannel()Lorg/globalplatform/SecureChannel;
+					aload_1;
+					invokeinterface 2 38 0;		// org/globalplatform/SecureChannel
+					sstore 5;
+					goto L13;
+				L10:	getfield_a_this 8;		// reference sd_am/SDx.systemService
+					aload_3;
+					sconst_0;
+					invokevirtual 39;		// procesaComando([BS)S
+					sstore 5;
+					sload 4;
+					bspush -30;
+					if_scmpne L13;
+				L11:	sload 5;
+					ifeq L13;
+				L12:	aload_0;
+					aload_3;
+					invokevirtual 40;		// procesaStoreDataCommand([B)S
+					sstore 5;
+				L13:	aload_3;
+					sconst_2;
+					invokestatic 41;		// javacard/framework/Util.getShort([BS)S
+					sstore 6;
+					sload 5;
+					ifeq L18;
+				L14:	aload_1;
+					invokevirtual 54;		// setOutgoing()S
+					pop;
+					aload_1;
+					sload 5;
+					invokevirtual 55;		// setOutgoingLength(S)V
+					aload_1;
+					aload_3;
+					sconst_5;
+					sload 5;
+					invokevirtual 56;		// sendBytesLong([BSS)V
+					sload 6;
+					sspush 25360;
+					if_scmpne L16;
+				L15:	sload 6;
+					invokestatic 31;		// javacard/framework/ISOException.throwIt(S)V
+				L16:	sload 6;
+					sspush 25600;
+					if_scmpne L19;
+				L17:	sload 6;
+					invokestatic 31;		// javacard/framework/ISOException.throwIt(S)V
+					goto L19;
+				L18:	sload 6;
+					invokestatic 31;		// javacard/framework/ISOException.throwIt(S)V
+				L19:	return;
+		}
+
+		.method public processData([BSS[BS)S 11 {
+			.stack 7;
+			.locals 2;
+
+				L0:	aload_1;
+					sload_2;
+					sconst_2;
+					sadd;
+					s2b;
+					baload;
+					bspush 8;
+					sand;
+					bspush 8;
+					if_scmpne_w L16;
+				L1:	aload_1;
+					sload_2;
+					sconst_5;
+					sadd;
+					invokestatic 41;		// javacard/framework/Util.getShort([BS)S
+					sspush 184;
+					if_scmpeq L4;
+				L2:	aload_1;
+					sload_2;
+					sconst_5;
+					sadd;
+					invokestatic 41;		// javacard/framework/Util.getShort([BS)S
+					sspush 222;
+					if_scmpeq L4;
+				L3:	aload_1;
+					sload_2;
+					sconst_5;
+					sadd;
+					invokestatic 41;		// javacard/framework/Util.getShort([BS)S
+					sspush 166;
+					if_scmpne L16;
+				L4:	getfield_a_this 0;		// reference sd_am/SDx.CASD
+					ifnonnull L15;
+				L5:	aload_0;
+					aconst_null;
+					sspush -32000;
+					invokestatic 57;		// org/globalplatform/GPSystem.getService(Ljavacard/framework/AID;S)Lorg/globalplatform/GlobalService;
+					putfield_a 1;		// reference sd_am/SDx.GS
+				L6:	goto L8;
+				L7:	astore 7;
+					sspush 25600;
+					invokestatic 31;		// javacard/framework/ISOException.throwIt(S)V
+				L8:	getfield_a_this 1;		// reference sd_am/SDx.GS
+					ifnonnull L10;
+				L9:	sspush 27013;
+					invokestatic 31;		// javacard/framework/ISOException.throwIt(S)V
+				L10:	aload_0;
+					getfield_a_this 1;		// reference sd_am/SDx.GS
+					invokestatic 58;		// javacard/framework/JCSystem.getAID()Ljavacard/framework/AID;
+					invokestatic 59;		// org/globalplatform/GPSystem.getRegistryEntry(Ljavacard/framework/AID;)Lorg/globalplatform/GPRegistryEntry;
+					sspush -32000;
+					aconst_null;
+					sconst_0;
+					sconst_0;
+					invokeinterface 6 60 0;		// org/globalplatform/GlobalService
+					checkcast 0 61;		// T_CLASSORINTERFACE org/globalplatform/Authority
+					putfield_a 0;		// reference sd_am/SDx.CASD
+				L11:	goto L13;
+				L12:	astore 7;
+					sspush 25600;
+					invokestatic 31;		// javacard/framework/ISOException.throwIt(S)V
+				L13:	getfield_a_this 0;		// reference sd_am/SDx.CASD
+					ifnonnull L15;
+				L14:	sspush 27264;
+					invokestatic 31;		// javacard/framework/ISOException.throwIt(S)V
+				L15:	getfield_a_this 8;		// reference sd_am/SDx.systemService
+					aload_1;
+					getfield_a_this 0;		// reference sd_am/SDx.CASD
+					invokevirtual 62;		// procesaStoreData([BLjava/lang/Object;)S
+					sstore 6;
+					goto L17;
+				L16:	getfield_a_this 8;		// reference sd_am/SDx.systemService
+					aload_1;
+					aconst_null;
+					invokevirtual 62;		// procesaStoreData([BLjava/lang/Object;)S
+					sstore 6;
+				L17:	aload_1;
+					sconst_0;
+					aload 4;
+					sconst_0;
+					aload_1;
+					arraylength;
+					invokestatic 63;		// javacard/framework/Util.arrayCopyNonAtomic([BS[BSS)S
+					pop;
+					sload 6;
+					s2i;
+					iipush 65280;
+					iand;
+					i2s;
+					ifeq L19;
+				L18:	sload 6;
+					s2i;
+					iipush 65280;
+					iand;
+					i2s;
+					sspush -28672;
+					if_scmpne L20;
+				L19:	sload 6;
+					sspush 255;
+					sand;
+					sreturn;
+				L20:	sload 6;
+					invokestatic 31;		// javacard/framework/ISOException.throwIt(S)V
+					sconst_0;
+					sreturn;
+			.exceptionTable {
+				// start_block end_block handler_block catch_type_index
+				L5 L6 L7 42;
+				L10 L11 L12 42;
+			}
+		}
+
+		.method public deselect(Z)V 12 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public select(Z)Z 13 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_1;
+					sreturn;
+		}
+
+		.method public processSecurity(Ljavacard/framework/APDU;)S 14 {
+			.stack 2;
+			.locals 3;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	sspush 27013;
+					sstore_2;
+					aload_1;
+					invokevirtual 49;		// getBuffer()[B
+					astore_3;
+					getfield_a_this 8;		// reference sd_am/SDx.systemService
+					aload_3;
+					invokevirtual 64;		// processSecurityGP22([B)S
+					sstore_2;
+					invokestatic 65;		// mmar/nativojc/InternalNativoJavaCard.getInvResult()S
+					sstore 4;
+					sload_2;
+					bspush 28;
+					if_scmpne L2;
+				L1:	sload 4;
+					bspush -29;
+					if_scmpeq L8;
+				L2:	sload_2;
+					bspush 32;
+					if_scmpne L4;
+				L3:	sload 4;
+					bspush -33;
+					if_scmpeq L8;
+				L4:	sload_2;
+					bspush 29;
+					if_scmpne L6;
+				L5:	sload 4;
+					bspush -30;
+					if_scmpeq L8;
+				L6:	sload_2;
+					ifne L9;
+				L7:	sload 4;
+					sconst_m1;
+					if_scmpne L9;
+				L8:	sload_2;
+					sreturn;
+				L9:	aload_3;
+					sconst_2;
+					invokestatic 41;		// javacard/framework/Util.getShort([BS)S
+					sstore_2;
+					sload_2;
+					invokestatic 31;		// javacard/framework/ISOException.throwIt(S)V
+					sload_2;
+					sreturn;
+		}
+
+		.method public processSecurity([BSSS)S 15 {
+			.stack 5;
+			.locals 2;
+
+				L0:	sspush 27013;
+					sstore 5;
+					getfield_a_this 8;		// reference sd_am/SDx.systemService
+					aload_1;
+					sload_2;
+					sload_3;
+					sload 4;
+					invokevirtual 66;		// processSecurityX2GP([BSSS)S
+					sstore 5;
+					sload 5;
+					sconst_m1;
+					if_scmpne L2;
+				L1:	sconst_2;
+					sstore 6;
+					sload 6;
+					sload_2;
+					sadd;
+					sstore 6;
+					aload_1;
+					sload 6;
+					invokestatic 41;		// javacard/framework/Util.getShort([BS)S
+					sstore 5;
+					sload 5;
+					invokestatic 31;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	sload 5;
+					sreturn;
+		}
+
+		.method public wrap([BSS)S 16 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public unwrap([BSS)S 17 {
+			.stack 4;
+			.locals 1;
+
+				L0:	getfield_a_this 8;		// reference sd_am/SDx.systemService
+					aload_1;
+					sload_2;
+					sload_3;
+					invokevirtual 67;		// unwrap([BSS)S
+					sstore 4;
+					sload 4;
+					sconst_m1;
+					if_scmpne L2;
+				L1:	aload_1;
+					sload_2;
+					sconst_2;
+					sadd;
+					invokestatic 41;		// javacard/framework/Util.getShort([BS)S
+					sstore 4;
+					sload 4;
+					invokestatic 31;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	sload 4;
+					sreturn;
+		}
+
+		.method public decryptData([BSS)S 18 {
+			.stack 4;
+			.locals 1;
+
+				L0:	getfield_a_this 8;		// reference sd_am/SDx.systemService
+					aload_1;
+					sload_2;
+					sload_3;
+					invokevirtual 68;		// decryptData([BSS)S
+					sstore 4;
+					sload 4;
+					sconst_m1;
+					if_scmpne L2;
+				L1:	aload_1;
+					sconst_2;
+					invokestatic 41;		// javacard/framework/Util.getShort([BS)S
+					sstore 4;
+					sload 4;
+					invokestatic 31;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	sload 4;
+					sreturn;
+		}
+
+		.method public encryptData([BSS)S 19 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public resetSecurity()V 20 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_a_this 8;		// reference sd_am/SDx.systemService
+					invokevirtual 53;		// resetSecurity()V
+					return;
+		}
+
+		.method public getSecurityLevel()B 21 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_a_this 8;		// reference sd_am/SDx.systemService
+					invokevirtual 69;		// getSecurityLevel()B
+					sreturn;
+		}
+
+		.method public setSecurityLevel(B)V 22 {
+			.stack 2;
+			.locals 0;
+
+				L0:	getfield_a_this 8;		// reference sd_am/SDx.systemService
+					sload_1;
+					invokevirtual 70;		// setSecurityLevel(B)S
+					ifne L2;
+				L1:	sspush 27013;
+					invokestatic 31;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	return;
+		}
+
+		.method public uninstall()V 23 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public getShareableInterfaceObject(Ljavacard/framework/AID;B)Ljavacard/framework/Shareable; 5 {
+			.stack 2;
+			.locals 0;
+
+			.descriptor	Ljavacard/framework/AID;	0.6;
+			.descriptor	Ljavacard/framework/Shareable;	0.2;
+
+				L0:	sload_2;
+					bspush -128;
+					if_scmpne L2;
+				L1:	aload_0;
+					areturn;
+				L2:	aconst_null;
+					areturn;
+		}
+
+		.method public requestHTTPAdministrationSession([BSS)V 24 {
+			.stack 5;
+			.locals 7;
+
+				L0:	getfield_a_this 8;		// reference sd_am/SDx.systemService
+					pop;
+					invokestatic 71;		// org/globalplatform/openprocessor/OpenSystem.getPreviousContext()S
+					sstore 4;
+					getfield_a_this 8;		// reference sd_am/SDx.systemService
+					pop;
+					invokestatic 72;		// org/globalplatform/openprocessor/OpenSystem.getCurrentFrameContext()S
+					sstore 5;
+					getfield_a_this 8;		// reference sd_am/SDx.systemService
+					sspush 768;
+					invokevirtual 73;		// switchContextSD(S)V
+					getfield_a_this 8;		// reference sd_am/SDx.systemService
+					pop;
+					sload 4;
+					invokestatic 74;		// org/globalplatform/openprocessor/OpenSystem.findAppletByContext(S)S
+					sstore 6;
+					getfield_a_this 8;		// reference sd_am/SDx.systemService
+					sload 6;
+					invokevirtual 44;		// getObjetoApplet(S)Ljava/lang/Object;
+					checkcast 0 75;		// T_CLASSORINTERFACE javacard/framework/Applet
+					astore 7;
+					getfield_a_this 8;		// reference sd_am/SDx.systemService
+					pop;
+					aload_1;
+					sload_2;
+					sload_3;
+					invokestatic 76;		// org/globalplatform/openprocessor/OpenSystem.verificaArray([BSS)V
+					getfield_a_this 8;		// reference sd_am/SDx.systemService
+					pop;
+					aload_1;
+					sload_2;
+					sload_3;
+					sload 6;
+					sconst_0;
+					invokestatic 77;		// org/globalplatform/openprocessor/OpenSystem.requestHTTPsConnection([BSSSS)S
+					sstore 8;
+					sload 8;
+					sspush 27013;
+					if_scmpeq L2;
+				L1:	sload 8;
+					sspush 27264;
+					if_scmpne L3;
+				L2:	sload 8;
+					invokestatic 31;		// javacard/framework/ISOException.throwIt(S)V
+				L3:	aload 7;
+					aconst_null;
+					bspush -123;
+					invokevirtual 78;		// getShareableInterfaceObject(Ljavacard/framework/AID;B)Ljavacard/framework/Shareable;
+					checkcast 0 79;		// T_CLASSORINTERFACE org/globalplatform/HTTPReportListener
+					astore 9;
+					getfield_a_this 8;		// reference sd_am/SDx.systemService
+					pop;
+					aload 9;
+					invokestatic 80;		// org/globalplatform/openprocessor/OpenSystem.estableceHTTPReportListener(Ljava/lang/Object;)V
+				L4:	goto L6;
+				L5:	astore 10;
+				L6:	getfield_a_this 8;		// reference sd_am/SDx.systemService
+					sload 5;
+					invokevirtual 73;		// switchContextSD(S)V
+					return;
+			.exceptionTable {
+				// start_block end_block handler_block catch_type_index
+				L3 L4 L5 42;
+			}
+		}
+
+	}
+
+	.class public CASD 1 extends SDx {
+
+		.shareable;
+
+		.fields {
+			 byte mode_CA 0;		// B
+		}
+
+		.publicMethodTable 9 {
+			equals(Ljava/lang/Object;)Z;
+			register()V;
+			register([BSB)V;
+			selectingApplet()Z;
+			deselect()V;
+			getShareableInterfaceObject(Ljavacard/framework/AID;B)Ljavacard/framework/Shareable;;
+			select()Z;
+			process(Ljavacard/framework/APDU;)V;
+			processToolkit(B)V;
+			getServiceInterface(Lorg/globalplatform/GPRegistryEntry;S[BSS)Ljavacard/framework/Shareable;;
+			entryPointRemoto()S;
+			processData([BSS[BS)S;
+			deselect(Z)V;
+			select(Z)Z;
+			processSecurity(Ljavacard/framework/APDU;)S;
+			processSecurity([BSSS)S;
+			wrap([BSS)S;
+			unwrap([BSS)S;
+			decryptData([BSS)S;
+			encryptData([BSS)S;
+			resetSecurity()V;
+			getSecurityLevel()B;
+			setSecurityLevel(B)V;
+			uninstall()V;
+			requestHTTPAdministrationSession([BSS)V;
+			init(B)V;
+			sign([BSS[BS)S;
+			update([BSS)V;
+			recoverKey([BSS[BS)S;
+		}
+
+		.packageMethodTable 1 {
+			procesaStoreDataCommand([B)S;
+		}
+
+		.implementedInterfaceInfoTable { 
+			.interface 0.2 { 		// javacard/framework/Shareable
+			}
+
+			.interface 1.7 { 		// org/globalplatform/Authority
+				25;		// init(B)V
+				26;		// sign([BSS[BS)S
+				27;		// update([BSS)V
+				28;		// recoverKey([BSS[BS)S
+			}
+
+		}
+
+		.method public <init>()V 0 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 81;		// sd_am/SDx.<init>()V
+					aload_0;
+					sconst_0;
+					putfield_b 12;		// byte sd_am/CASD.mode_CA
+					return;
+		}
+
+		.method public static install([BSB)V 1 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public init(B)V 25 {
+			.stack 2;
+			.locals 0;
+
+				L0:	sload_1;
+					sconst_1;
+					if_scmpeq L3;
+				L1:	sload_1;
+					sconst_2;
+					if_scmpeq L3;
+				L2:	sconst_4;
+					invokestatic 82;		// javacard/security/CryptoException.throwIt(S)V
+				L3:	aload_0;
+					sload_1;
+					putfield_b 12;		// byte sd_am/CASD.mode_CA
+					return;
+		}
+
+		.method public sign([BSS[BS)S 26 {
+			.stack 7;
+			.locals 0;
+
+				L0:	getfield_b_this 12;		// byte sd_am/CASD.mode_CA
+					sconst_1;
+					if_scmpeq L2;
+				L1:	sconst_4;
+					invokestatic 82;		// javacard/security/CryptoException.throwIt(S)V
+				L2:	aload_1;
+					sload_2;
+					sload_3;
+					aload 4;
+					sload 5;
+					sconst_1;
+					aload_0;
+					invokestatic 83;		// org/globalplatform/openprocessor/OpenSystem.signRecoveryAuthority([BSS[BSBLjava/lang/Object;)S
+					sreturn;
+		}
+
+		.method public update([BSS)V 27 {
+			.stack 7;
+			.locals 0;
+
+				L0:	aload_1;
+					sload_2;
+					sload_3;
+					aconst_null;
+					sconst_0;
+					sconst_0;
+					aload_0;
+					invokestatic 83;		// org/globalplatform/openprocessor/OpenSystem.signRecoveryAuthority([BSS[BSBLjava/lang/Object;)S
+					pop;
+					return;
+		}
+
+		.method public recoverKey([BSS[BS)S 28 {
+			.stack 7;
+			.locals 0;
+
+				L0:	getfield_b_this 12;		// byte sd_am/CASD.mode_CA
+					sconst_2;
+					if_scmpeq L2;
+				L1:	sconst_4;
+					invokestatic 82;		// javacard/security/CryptoException.throwIt(S)V
+				L2:	aload_1;
+					sload_2;
+					sload_3;
+					aload 4;
+					sload 5;
+					sconst_2;
+					aload_0;
+					invokestatic 83;		// org/globalplatform/openprocessor/OpenSystem.signRecoveryAuthority([BSS[BSBLjava/lang/Object;)S
+					sreturn;
+		}
+
+		.method public getServiceInterface(Lorg/globalplatform/GPRegistryEntry;S[BSS)Ljavacard/framework/Shareable; 9 {
+			.stack 2;
+			.locals 0;
+
+			.descriptor	Lorg/globalplatform/GPRegistryEntry;	1.4;
+			.descriptor	Ljavacard/framework/Shareable;	0.2;
+
+				L0:	sload_2;
+					sspush -256;
+					sand;
+					sspush -256;
+					if_scmpeq L2;
+				L1:	sload_2;
+					sspush -256;
+					sand;
+					ifne L4;
+				L2:	sload_2;
+					bspush 8;
+					sshl;
+					sstore_2;
+					sload_2;
+					sspush -256;
+					sand;
+					bspush -126;
+					if_scmpne L4;
+				L3:	sinc 2 17;
+				L4:	sload_2;
+					bspush 8;
+					sushr;
+					s2b;
+					bspush -125;
+					if_scmpne L6;
+				L5:	aload_0;
+					areturn;
+				L6:	sload_2;
+					bspush 8;
+					sushr;
+					s2b;
+					bspush -127;
+					if_scmpne L8;
+				L7:	aload_0;
+					areturn;
+				L8:	sload_2;
+					sspush -32239;
+					if_scmpne L10;
+				L9:	aload_0;
+					areturn;
+				L10:	aconst_null;
+					areturn;
+		}
+
+	}
+
+}

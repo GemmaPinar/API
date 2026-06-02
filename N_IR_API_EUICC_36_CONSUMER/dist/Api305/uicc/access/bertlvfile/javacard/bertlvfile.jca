@@ -1,0 +1,149 @@
+// converted by version  [v3.0.2]
+// on Tue Jun 02 08:37:35 CEST 2026
+
+.package uicc/access/bertlvfile {
+	.aid 0xA0:0x0:0x0:0x0:0x9:0x0:0x5:0xFF:0xFF:0xFF:0xFF:0x89:0x11:0x2:0x0:0x0;
+	.version 1.0;
+
+	.imports {
+		0xA0:0x0:0x0:0x0:0x62:0x0:0x1 1.0;		//java/lang
+		0xA0:0x0:0x0:0x0:0x62:0x1:0x1 1.6;		//javacard/framework
+		0xA0:0x0:0x0:0x0:0x9:0x0:0x5:0xFF:0xFF:0xFF:0xFF:0x89:0x11:0x0:0x0:0x0 1.2;		//uicc/access
+		0xA0:0x0:0x0:0x0:0x9:0x0:0x5:0xFF:0xFF:0xFF:0xFF:0x89:0x11:0x1:0x0:0x0 1.0;		//uicc/access/fileadministration
+		0xA0:0x0:0x0:0x0:0x9:0x0:0x5:0xFF:0xFF:0xFF:0xFF:0x89:0x12:0x0:0x0:0x0 1.12;		//uicc/toolkit
+	}
+
+	.interface public abstract BERTLVFileView 0 {
+
+		.shareable;
+
+		.superInterfaces {
+			1.2;		// javacard/framework/Shareable
+			2.0;		// uicc/access/FileView
+		}
+
+		.method public abstract select(S[BSS)S 0 {
+		}
+
+		.method public abstract select(S)V 1 {
+		}
+
+		.method public abstract select(B)V 2 {
+		}
+
+		.method public abstract status([BSS)S 3 {
+		}
+
+		.method public abstract readBinary(S[BSS)S 4 {
+		}
+
+		.method public abstract updateBinary(S[BSS)V 5 {
+		}
+
+		.method public abstract readRecord(SBS[BSS)S 6 {
+		}
+
+		.method public abstract updateRecord(SBS[BSS)V 7 {
+		}
+
+		.method public abstract searchRecord(BSS[BSS[SSS)S 8 {
+		}
+
+		.method public abstract increase([BSS[BS)S 9 {
+		}
+
+		.method public abstract deactivateFile()V 10 {
+		}
+
+		.method public abstract activateFile()V 11 {
+		}
+
+		.method public abstract retrieveData(II[BSS)I 12 {
+		}
+
+		.method public abstract getTAGList(B[ISS)I 13 {
+		}
+
+		.method public abstract setData(IBI[BSS)I 14 {
+		}
+
+		.method public abstract deleteData(I)V 15 {
+		}
+
+	}
+
+	.interface public abstract AdminBERTLVFileView 1 {
+
+		.shareable;
+
+		.superInterfaces {
+			1.2;		// javacard/framework/Shareable
+			2.0;		// uicc/access/FileView
+			BERTLVFileView;
+			3.0;		// uicc/access/fileadministration/AdminFileView
+		}
+
+		.method public abstract select(S[BSS)S 0 {
+		}
+
+		.method public abstract select(S)V 1 {
+		}
+
+		.method public abstract select(B)V 2 {
+		}
+
+		.method public abstract status([BSS)S 3 {
+		}
+
+		.method public abstract readBinary(S[BSS)S 4 {
+		}
+
+		.method public abstract updateBinary(S[BSS)V 5 {
+		}
+
+		.method public abstract readRecord(SBS[BSS)S 6 {
+		}
+
+		.method public abstract updateRecord(SBS[BSS)V 7 {
+		}
+
+		.method public abstract searchRecord(BSS[BSS[SSS)S 8 {
+		}
+
+		.method public abstract increase([BSS[BS)S 9 {
+		}
+
+		.method public abstract deactivateFile()V 10 {
+		}
+
+		.method public abstract activateFile()V 11 {
+		}
+
+		.method public abstract retrieveData(II[BSS)I 12 {
+		}
+
+		.method public abstract getTAGList(B[ISS)I 13 {
+		}
+
+		.method public abstract setData(IBI[BSS)I 14 {
+		}
+
+		.method public abstract deleteData(I)V 15 {
+		}
+
+		.method public abstract deleteFile(S)V 16 {
+		}
+
+		.method public abstract createFile(Luicc/toolkit/ViewHandler;)V 17 {
+			.descriptor	Luicc/toolkit/ViewHandler;	4.0;
+
+		}
+
+		.method public abstract resizeFile(Luicc/toolkit/ViewHandler;)V 18 {
+			.descriptor	Luicc/toolkit/ViewHandler;	4.0;
+
+		}
+
+	}
+
+}

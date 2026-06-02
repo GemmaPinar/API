@@ -1,0 +1,223 @@
+export file {		// hurricane
+	magic	00FACADE		 // in hex
+	minor_version	1
+	major_version	2
+	constant_pool_count	24
+	constant_pool {
+		Constant_Utf8_info {
+			tag	1
+			length	17
+			bytes	setAlgoParameters
+		}
+		Constant_Utf8_info {
+			tag	1
+			length	10
+			bytes	([BSSSSS)V
+		}
+		Constant_Utf8_info {
+			tag	1
+			length	16
+			bytes	setSqnParameters
+		}
+		Constant_Utf8_info {
+			tag	1
+			length	9
+			bytes	([BSSSS)V
+		}
+		Constant_Utf8_info {
+			tag	1
+			length	14
+			bytes	setAuthCounter
+		}
+		Constant_Utf8_info {
+			tag	1
+			length	9
+			bytes	([BS[BS)V
+		}
+		Constant_Utf8_info {
+			tag	1
+			length	6
+			bytes	commit
+		}
+		Constant_Utf8_info {
+			tag	1
+			length	3
+			bytes	()V
+		}
+		Constant_Utf8_info {
+			tag	1
+			length	7
+			bytes	readSqn
+		}
+		Constant_Utf8_info {
+			tag	1
+			length	6
+			bytes	([BS)S
+		}
+		Constant_Utf8_info {
+			tag	1
+			length	15
+			bytes	readAuthCounter
+		}
+		Constant_Utf8_info {
+			tag	1
+			length	31
+			bytes	hurricane/IAkaParametersHandler
+		}
+		Constant_Classref_info {
+			tag	7
+			name_index	11		// hurricane/IAkaParametersHandler
+		}
+		Constant_Utf8_info {
+			tag	1
+			length	16
+			bytes	java/lang/Object
+		}
+		Constant_Classref_info {
+			tag	7
+			name_index	13		// java/lang/Object
+		}
+		Constant_Utf8_info {
+			tag	1
+			length	6
+			bytes	<init>
+		}
+		Constant_Utf8_info {
+			tag	1
+			length	23
+			bytes	getAkaParametersHandler
+		}
+		Constant_Utf8_info {
+			tag	1
+			length	59
+			bytes	(Ljavacard/framework/AID;)Lhurricane/IAkaParametersHandler;
+		}
+		Constant_Utf8_info {
+			tag	1
+			length	6
+			bytes	equals
+		}
+		Constant_Utf8_info {
+			tag	1
+			length	21
+			bytes	(Ljava/lang/Object;)Z
+		}
+		Constant_Utf8_info {
+			tag	1
+			length	24
+			bytes	hurricane/MultiSimSystem
+		}
+		Constant_Classref_info {
+			tag	7
+			name_index	20		// hurricane/MultiSimSystem
+		}
+		Constant_Utf8_info {
+			tag	1
+			length	9
+			bytes	hurricane
+		}
+		CONSTANT_Package_info {
+			tag	13
+			flags	1
+			name_index	22		// hurricane
+			minor_version	1
+			major_version	1
+			aid_length	8
+			aid	0xF2:0x12:0x34:0x56:0x70:0x89:0x1:0x2
+		}
+	}
+	this_package	23
+	export_class_count	2
+	export_classes {
+		class_info {		// hurricane/IAkaParametersHandler
+			token	0
+			access_flags	public abstract interface
+			name_index	12		// hurricane/IAkaParametersHandler
+			export_supers_count	1
+			supers {
+				constant_pool_index	14		// java/lang/Object
+			}
+			export_interfaces_count	0
+			interfaces {
+			}
+			export_fields_count	0
+			fields {
+			}
+			export_methods_count	6
+			methods {
+				method_info {
+					token	0
+					access_flags	public abstract
+					name_index	0		// setAlgoParameters
+					Descriptor_Index	1		// ([BSSSSS)V
+				}
+				method_info {
+					token	1
+					access_flags	public abstract
+					name_index	2		// setSqnParameters
+					Descriptor_Index	3		// ([BSSSS)V
+				}
+				method_info {
+					token	2
+					access_flags	public abstract
+					name_index	4		// setAuthCounter
+					Descriptor_Index	5		// ([BS[BS)V
+				}
+				method_info {
+					token	3
+					access_flags	public abstract
+					name_index	6		// commit
+					Descriptor_Index	7		// ()V
+				}
+				method_info {
+					token	4
+					access_flags	public abstract
+					name_index	8		// readSqn
+					Descriptor_Index	9		// ([BS)S
+				}
+				method_info {
+					token	5
+					access_flags	public abstract
+					name_index	10		// readAuthCounter
+					Descriptor_Index	9		// ([BS)S
+				}
+			}
+		}
+		class_info {		// hurricane/MultiSimSystem
+			token	1
+			access_flags	public
+			name_index	21		// hurricane/MultiSimSystem
+			export_supers_count	1
+			supers {
+				constant_pool_index	14		// java/lang/Object
+			}
+			export_interfaces_count	0
+			interfaces {
+			}
+			export_fields_count	0
+			fields {
+			}
+			export_methods_count	3
+			methods {
+				method_info {
+					token	0
+					access_flags	public
+					name_index	15		// <init>
+					Descriptor_Index	7		// ()V
+				}
+				method_info {
+					token	1
+					access_flags	public static
+					name_index	16		// getAkaParametersHandler
+					Descriptor_Index	17		// (Ljavacard/framework/AID;)Lhurricane/IAkaParametersHandler;
+				}
+				method_info {
+					token	0
+					access_flags	public
+					name_index	18		// equals
+					Descriptor_Index	19		// (Ljava/lang/Object;)Z
+				}
+			}
+		}
+	}
+}

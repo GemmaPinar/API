@@ -1,0 +1,3625 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+*** GENERATED FROM project.xml - DO NOT EDIT  ***
+***         EDIT ../build.xml INSTEAD         ***
+
+For the purpose of easier reading the script
+is divided into following sections:
+
+  - initialization
+  - compilation
+  - jar
+  - execution
+  - debugging
+  - javadoc
+  - junit compilation
+  - junit execution
+  - junit debugging
+  - applet
+  - cleanup
+
+-->
+<project xmlns:j2seproject1="http://www.netbeans.org/ns/j2se-project/1" xmlns:j2seproject3="http://www.netbeans.org/ns/j2se-project/3" xmlns:jaxrpc="http://www.netbeans.org/ns/j2se-project/jax-rpc" basedir=".." default="default" name="JavaCardAPI-impl">
+	<fail message="Please build using Ant 1.7.1 or higher.">
+		<condition>
+			<not>
+				<antversion atleast="1.7.1"/>
+			</not>
+		</condition>
+	</fail>
+	<target depends="test,jar,javadoc" description="Build and test whole project." name="default"/>
+	<!--
+		======================
+		INITIALIZATION SECTION
+		======================
+	-->
+	<target name="-pre-init">
+		<!-- Empty placeholder for easier customization. -->
+		<!-- You can override this target in the ../build.xml file. -->
+
+
+
+
+	</target>
+	<target depends="-pre-init" name="-init-private">
+		<property file="nbproject/private/config.properties"/>
+		<property file="nbproject/private/configs/${config}.properties"/>
+		<property file="nbproject/private/private.properties"/>
+	</target>
+	<target depends="-pre-init,-init-private" name="-init-user">
+		<property file="${user.properties.file}"/>
+		<!-- The two properties below are usually overridden -->
+		<!-- by the active platform. Just a fallback. -->
+		<property name="default.javac.source" value="1.4"/>
+		<property name="default.javac.target" value="1.4"/>
+	</target>
+	<target depends="-pre-init,-init-private,-init-user" name="-init-project">
+		<property file="nbproject/configs/${config}.properties"/>
+		<property file="nbproject/project.properties"/>
+	</target>
+	<target depends="-pre-init,-init-private,-init-user,-init-project,-init-macrodef-property" name="-do-init">
+		<available file="${manifest.file}" property="manifest.available"/>
+		<condition property="main.class.available">
+			<and>
+				<isset property="main.class"/>
+				<not>
+					<equals arg1="${main.class}" arg2="" trim="true"/>
+				</not>
+			</and>
+		</condition>
+		<condition property="manifest.available+main.class">
+			<and>
+				<isset property="manifest.available"/>
+				<isset property="main.class.available"/>
+			</and>
+		</condition>
+		<condition property="do.mkdist">
+			<and>
+				<isset property="libs.CopyLibs.classpath"/>
+				<not>
+					<istrue value="${mkdist.disabled}"/>
+				</not>
+			</and>
+		</condition>
+		<condition property="manifest.available+main.class+mkdist.available">
+			<and>
+				<istrue value="${manifest.available+main.class}"/>
+				<isset property="do.mkdist"/>
+			</and>
+		</condition>
+		<condition property="manifest.available+mkdist.available">
+			<and>
+				<istrue value="${manifest.available}"/>
+				<isset property="do.mkdist"/>
+			</and>
+		</condition>
+		<condition property="manifest.available-mkdist.available">
+			<or>
+				<istrue value="${manifest.available}"/>
+				<isset property="do.mkdist"/>
+			</or>
+		</condition>
+		<condition property="manifest.available+main.class-mkdist.available">
+			<or>
+				<istrue value="${manifest.available+main.class}"/>
+				<isset property="do.mkdist"/>
+			</or>
+		</condition>
+		<condition property="have.tests">
+			<or>
+				<available file="${test.src.dir}"/>
+			</or>
+		</condition>
+		<condition property="have.sources">
+			<or>
+				<available file="${src.dir}"/>
+			</or>
+		</condition>
+		<condition property="netbeans.home+have.tests">
+			<and>
+				<isset property="netbeans.home"/>
+				<isset property="have.tests"/>
+			</and>
+		</condition>
+		<condition property="no.javadoc.preview">
+			<and>
+				<isset property="javadoc.preview"/>
+				<isfalse value="${javadoc.preview}"/>
+			</and>
+		</condition>
+		<property name="run.jvmargs" value=""/>
+		<property name="javac.compilerargs" value=""/>
+		<property name="work.dir" value="${basedir}"/>
+		<condition property="no.deps">
+			<and>
+				<istrue value="${no.dependencies}"/>
+			</and>
+		</condition>
+		<property name="javac.debug" value="true"/>
+		<property name="javadoc.preview" value="true"/>
+		<property name="application.args" value=""/>
+		<property name="source.encoding" value="${file.encoding}"/>
+		<property name="runtime.encoding" value="${source.encoding}"/>
+		<condition property="javadoc.encoding.used" value="${javadoc.encoding}">
+			<and>
+				<isset property="javadoc.encoding"/>
+				<not>
+					<equals arg1="${javadoc.encoding}" arg2=""/>
+				</not>
+			</and>
+		</condition>
+		<property name="javadoc.encoding.used" value="${source.encoding}"/>
+		<property name="includes" value="**"/>
+		<property name="excludes" value=""/>
+		<property name="do.depend" value="false"/>
+		<condition property="do.depend.true">
+			<istrue value="${do.depend}"/>
+		</condition>
+		<path id="endorsed.classpath.path" path="${endorsed.classpath}"/>
+		<condition else="" property="endorsed.classpath.cmd.line.arg" value="-Xbootclasspath/p:'${toString:endorsed.classpath.path}'">
+			<length length="0" string="${endorsed.classpath}" when="greater"/>
+		</condition>
+		<property name="javac.fork" value="false"/>
+	</target>
+	<target name="-post-init">
+		<!-- Empty placeholder for easier customization. -->
+		<!-- You can override this target in the ../build.xml file. -->
+
+		<property location="." name="basedir"/>
+		<property location="${basedir}" name="rootdir"/>
+		<property location="${rootdir}/src" name="truesourcedir"/>
+		<property location="${rootdir}/procesado" name="sourcedir"/>
+		<property location="${rootdir}/lib" name="libdir"/>
+		<property location="${rootdir}/bin/jc305/bin" name="convertdir"/>
+		<property location="${rootdir}/bin/jc305/api_export_files" name="jcexp"/>
+		<property location="${rootdir}/build/classes" name="classdir"/>
+		<property location="${rootdir}/build/classes/javacard/framework" name="classdirframework"/>
+		<property location="${rootdir}/dist" name="capdir"/>
+		<property location="${rootdir}/dist/Api305" name="apidir"/>
+
+
+	</target>
+	<target depends="-pre-init,-init-private,-init-user,-init-project,-do-init" name="-init-check">
+		<fail unless="src.dir">Must set src.dir</fail>
+		<fail unless="test.src.dir">Must set test.src.dir</fail>
+		<fail unless="build.dir">Must set build.dir</fail>
+		<fail unless="dist.dir">Must set dist.dir</fail>
+		<fail unless="build.classes.dir">Must set build.classes.dir</fail>
+		<fail unless="dist.javadoc.dir">Must set dist.javadoc.dir</fail>
+		<fail unless="build.test.classes.dir">Must set build.test.classes.dir</fail>
+		<fail unless="build.test.results.dir">Must set build.test.results.dir</fail>
+		<fail unless="build.classes.excludes">Must set build.classes.excludes</fail>
+		<fail unless="dist.jar">Must set dist.jar</fail>
+	</target>
+	<target name="-init-macrodef-property">
+		<macrodef name="property" uri="http://www.netbeans.org/ns/j2se-project/1">
+			<attribute name="name"/>
+			<attribute name="value"/>
+			<sequential>
+				<property name="@{name}" value="${@{value}}"/>
+			</sequential>
+		</macrodef>
+	</target>
+	<target name="-init-macrodef-javac">
+		<macrodef name="javac" uri="http://www.netbeans.org/ns/j2se-project/3">
+			<attribute default="./procesado" name="srcdir"/>
+			<attribute default="${build.classes.dir}" name="destdir"/>
+			<attribute default="${javac.classpath}" name="classpath"/>
+			<attribute default="${includes}" name="includes"/>
+			<attribute default="${excludes}" name="excludes"/>
+			<attribute default="${javac.debug}" name="debug"/>
+			<attribute default="${empty.dir}" name="sourcepath"/>
+			<attribute default="${empty.dir}" name="gensrcdir"/>
+			<element name="customize" optional="true"/>
+			<sequential>
+				<property location="${build.dir}/empty" name="empty.dir"/>
+				<mkdir dir="${empty.dir}"/>
+				<javac debug="@{debug}" deprecation="${javac.deprecation}" destdir="@{destdir}" encoding="${source.encoding}" excludes="@{excludes}" fork="${javac.fork}" includeantruntime="false" includes="@{includes}" source="${javac.source}" sourcepath="@{sourcepath}" srcdir="@{srcdir}" target="${javac.target}" tempdir="${java.io.tmpdir}">
+					<src>
+						<dirset dir="@{gensrcdir}" erroronmissingdir="false">
+							<include name="*"/>
+						</dirset>
+					</src>
+					<classpath>
+						<path path="@{classpath}"/>
+					</classpath>
+					<compilerarg line="${endorsed.classpath.cmd.line.arg}"/>
+					<compilerarg line="${javac.compilerargs}"/>
+					<customize/>
+				</javac>
+			</sequential>
+		</macrodef>
+		<macrodef name="depend" uri="http://www.netbeans.org/ns/j2se-project/3">
+			<attribute default="${src.dir}" name="srcdir"/>
+			<attribute default="${build.classes.dir}" name="destdir"/>
+			<attribute default="${javac.classpath}" name="classpath"/>
+			<sequential>
+				<depend cache="${build.dir}/depcache" destdir="@{destdir}" excludes="${excludes}" includes="${includes}" srcdir="@{srcdir}">
+					<classpath>
+						<path path="@{classpath}"/>
+					</classpath>
+				</depend>
+			</sequential>
+		</macrodef>
+		<macrodef name="force-recompile" uri="http://www.netbeans.org/ns/j2se-project/3">
+			<attribute default="${build.classes.dir}" name="destdir"/>
+			<sequential>
+				<fail unless="javac.includes">Must set javac.includes</fail>
+				<pathconvert pathsep="," property="javac.includes.binary">
+					<path>
+						<filelist dir="@{destdir}" files="${javac.includes}"/>
+					</path>
+					<globmapper from="*.java" to="*.class"/>
+				</pathconvert>
+				<delete>
+					<files includes="${javac.includes.binary}"/>
+				</delete>
+			</sequential>
+		</macrodef>
+	</target>
+	<target name="-init-macrodef-junit">
+		<macrodef name="junit" uri="http://www.netbeans.org/ns/j2se-project/3">
+			<attribute default="${includes}" name="includes"/>
+			<attribute default="${excludes}" name="excludes"/>
+			<attribute default="**" name="testincludes"/>
+			<sequential>
+				<junit dir="${work.dir}" errorproperty="tests.failed" failureproperty="tests.failed" fork="true" showoutput="true" tempdir="${build.dir}">
+					<batchtest todir="${build.test.results.dir}">
+						<fileset dir="${test.src.dir}" excludes="@{excludes},${excludes}" includes="@{includes}">
+							<filename name="@{testincludes}"/>
+						</fileset>
+					</batchtest>
+					<classpath>
+						<path path="${run.test.classpath}"/>
+					</classpath>
+					<syspropertyset>
+						<propertyref prefix="test-sys-prop."/>
+						<mapper from="test-sys-prop.*" to="*" type="glob"/>
+					</syspropertyset>
+					<formatter type="brief" usefile="false"/>
+					<formatter type="xml"/>
+					<jvmarg line="${endorsed.classpath.cmd.line.arg}"/>
+					<jvmarg line="${run.jvmargs}"/>
+				</junit>
+			</sequential>
+		</macrodef>
+	</target>
+	<target depends="-init-debug-args" name="-init-macrodef-nbjpda">
+		<macrodef name="nbjpdastart" uri="http://www.netbeans.org/ns/j2se-project/1">
+			<attribute default="${main.class}" name="name"/>
+			<attribute default="${debug.classpath}" name="classpath"/>
+			<attribute default="" name="stopclassname"/>
+			<sequential>
+				<nbjpdastart addressproperty="jpda.address" name="@{name}" stopclassname="@{stopclassname}" transport="${debug-transport}">
+					<classpath>
+						<path path="@{classpath}"/>
+					</classpath>
+				</nbjpdastart>
+			</sequential>
+		</macrodef>
+		<macrodef name="nbjpdareload" uri="http://www.netbeans.org/ns/j2se-project/1">
+			<attribute default="${build.classes.dir}" name="dir"/>
+			<sequential>
+				<nbjpdareload>
+					<fileset dir="@{dir}" includes="${fix.classes}">
+						<include name="${fix.includes}*.class"/>
+					</fileset>
+				</nbjpdareload>
+			</sequential>
+		</macrodef>
+	</target>
+	<target name="-init-debug-args">
+		<property name="version-output" value="java version &quot;${ant.java.version}"/>
+		<condition property="have-jdk-older-than-1.4">
+			<or>
+				<contains string="${version-output}" substring="java version &quot;1.0"/>
+				<contains string="${version-output}" substring="java version &quot;1.1"/>
+				<contains string="${version-output}" substring="java version &quot;1.2"/>
+				<contains string="${version-output}" substring="java version &quot;1.3"/>
+			</or>
+		</condition>
+		<condition else="-Xdebug" property="debug-args-line" value="-Xdebug -Xnoagent -Djava.compiler=none">
+			<istrue value="${have-jdk-older-than-1.4}"/>
+		</condition>
+		<condition else="dt_socket" property="debug-transport-by-os" value="dt_shmem">
+			<os family="windows"/>
+		</condition>
+		<condition else="${debug-transport-by-os}" property="debug-transport" value="${debug.transport}">
+			<isset property="debug.transport"/>
+		</condition>
+	</target>
+	<target depends="-init-debug-args" name="-init-macrodef-debug">
+		<macrodef name="debug" uri="http://www.netbeans.org/ns/j2se-project/3">
+			<attribute default="${main.class}" name="classname"/>
+			<attribute default="${debug.classpath}" name="classpath"/>
+			<element name="customize" optional="true"/>
+			<sequential>
+				<java classname="@{classname}" dir="${work.dir}" fork="true">
+					<jvmarg line="${endorsed.classpath.cmd.line.arg}"/>
+					<jvmarg line="${debug-args-line}"/>
+					<jvmarg value="-Xrunjdwp:transport=${debug-transport},address=${jpda.address}"/>
+					<jvmarg value="-Dfile.encoding=${runtime.encoding}"/>
+					<redirector errorencoding="${runtime.encoding}" inputencoding="${runtime.encoding}" outputencoding="${runtime.encoding}"/>
+					<jvmarg line="${run.jvmargs}"/>
+					<classpath>
+						<path path="@{classpath}"/>
+					</classpath>
+					<syspropertyset>
+						<propertyref prefix="run-sys-prop."/>
+						<mapper from="run-sys-prop.*" to="*" type="glob"/>
+					</syspropertyset>
+					<customize/>
+				</java>
+			</sequential>
+		</macrodef>
+	</target>
+	<target name="-init-macrodef-java">
+		<macrodef name="java" uri="http://www.netbeans.org/ns/j2se-project/1">
+			<attribute default="${main.class}" name="classname"/>
+			<attribute default="${run.classpath}" name="classpath"/>
+			<element name="customize" optional="true"/>
+			<sequential>
+				<java classname="@{classname}" dir="${work.dir}" fork="true">
+					<jvmarg line="${endorsed.classpath.cmd.line.arg}"/>
+					<jvmarg value="-Dfile.encoding=${runtime.encoding}"/>
+					<redirector errorencoding="${runtime.encoding}" inputencoding="${runtime.encoding}" outputencoding="${runtime.encoding}"/>
+					<jvmarg line="${run.jvmargs}"/>
+					<classpath>
+						<path path="@{classpath}"/>
+					</classpath>
+					<syspropertyset>
+						<propertyref prefix="run-sys-prop."/>
+						<mapper from="run-sys-prop.*" to="*" type="glob"/>
+					</syspropertyset>
+					<customize/>
+				</java>
+			</sequential>
+		</macrodef>
+	</target>
+	<target name="-init-presetdef-jar">
+		<presetdef name="jar" uri="http://www.netbeans.org/ns/j2se-project/1">
+			<jar compress="${jar.compress}" jarfile="${dist.jar}">
+				<j2seproject1:fileset dir="${build.classes.dir}"/>
+			</jar>
+		</presetdef>
+	</target>
+	<target depends="-pre-init,-init-private,-init-user,-init-project,-do-init,-post-init,-init-check,-init-macrodef-property,-init-macrodef-javac,-init-macrodef-junit,-init-macrodef-nbjpda,-init-macrodef-debug,-init-macrodef-java,-init-presetdef-jar" name="init"/>
+	
+	
+	<!--
+		===================
+		COMPILATION SECTION
+		===================
+	-->
+	
+	
+	
+	<target name="-set_options">
+		
+		<!--Set the Java Version: "JC_21", "JC_22", "JC_30" or "JC_305"/-->
+		<property name="Java_Version" value="JC_305"/>
+		
+		<!--Set the GP Version: "NoApiGP", "GP211", "GP22", "GP23" or "GP_Contactless"/-->
+		<property name="GP_Version" value="GP23"/>                
+				
+		<!--Set the CCM_ADM1: "true" or "false"/-->
+		<property name="CCM_ADM1" value="false"/>
+				
+		<!--Set the CASD: "true" or "false"/-->
+		<property name="CASD" value="false"/>
+		
+		<!--Set the SCP_81: "true" or "false"/-->
+		<property name="SCP_81" value="true"/>
+		
+		<!--Set the EMV Algorithm: "true" or "false"/-->
+		<property name="EMV" value="true"/>		
+		
+		<!--Set the HMAC Algorithm:"true" or "false"/-->
+		<!--if you put true, included all HMAC_Algotihms/-->
+		<property name="HMAC_Algorithm" value="true"/>
+		
+		<!--Set the HMAC_SHA1_ALG: "true" or "false"/-->
+		<property name="HMAC_SHA1_ALG" value="true"/>
+		
+		<!--Set the HMAC_SHA_256_ALG: "true" or "false"/-->
+		<property name="HMAC_SHA_256_ALG" value="true"/>
+		
+		<!--Set the HHMAC_SHA_384_ALG: "true" or "false"/-->
+		<property name="HMAC_SHA_384_ALG" value="true"/>
+		
+		<!--Set the HMAC_SHA_512_ALG: "true" or "false"/-->
+		<property name="HMAC_SHA_512_ALG" value="true"/>
+		
+		<!--Set the HMAC_MD5_ALG: "true" or "false"/-->
+		<property name="HMAC_MD5_ALG" value="true"/>
+		
+		<!--Set the MD5 Algorithm: "true" or "false"/-->
+		<property name="MD5" value="true"/> 
+		
+		<!--Set the RIPEMD160 Algorithm: "true" or "false"/-->
+		<property name="RIPEMD160" value="false"/>
+		
+		<!--Set the AES_Alg Algorithm: "true" or "false"/-->
+		<property name="AES_ALG" value="true"/>
+		
+		<!--Set the AES_GCM Algorithm: "true" or "false"/-->
+		<property name="AES_GCM" value="false"/>
+		
+		<!--Set the AES_CTR Algorithm: "true" or "false"/-->
+		<property name="AES_CTR" value="true"/>
+		
+		<!--Set the AES_CMAC_128 Algorithm: "true" or "false"/-->
+		<property name="AES_CMAC_128" value="true"/>
+		
+		<!--Set the AES_BLOCK_128_CBC_NOPAD Algorithm: "true" or "false"/-->
+		<property name="AES_BLOCK_128_CBC_NOPAD_ALG" value="true"/>
+		
+		<!--Set the AES_BLOCK_128_ECB_NOPAD Algorithm: "true" or "false"/-->
+		<property name="AES_BLOCK_128_ECB_NOPAD_ALG" value="true"/>
+		
+		<!--Set the AES_MAC_128_NOPAD Algorithm: "true" or "false"/-->
+		<property name="AES_MAC_128_NOPAD_ALG" value="true"/>
+		
+		<!--Set the AES_CBC_PKCS5 Algorithm: "true" or "false"/-->
+		<property name="AES_CBC_PKCS5_ALG" value="true"/>
+		
+		<!--Set the AES_ECB_PKCS5 Algorithm: "true" or "false"/-->
+		<property name="AES_ECB_PKCS5_ALG" value="true"/>
+		
+		<!--Set the AES_CBC_ISO9797_M1 Algorithm: "true" or "false"/-->
+		<property name="AES_CBC_ISO9797_M1_ALG" value="true"/>
+		
+		<!--Set the AES_CBC_ISO9797_M2 Algorithm: "true" or "false"/-->
+		<property name="AES_CBC_ISO9797_M2_ALG" value="true"/>
+		
+		<!--Set the AES_ECB_ISO9797_M1 Algorithm: "true" or "false"/-->
+		<property name="AES_ECB_ISO9797_M1_ALG" value="true"/>
+		
+		<!--Set the AES_ECB_ISO9797_M2 Algorithm: "true" or "false"/-->
+		<property name="AES_ECB_ISO9797_M2_ALG" value="true"/>
+				
+		<!--Set the DES_CBC_NOPAD Algorithm: "true" or "false"/-->
+		<property name="DES_CBC_NOPAD_ALG" value="true"/>
+		
+		<!--Set the DES_ECB_NOPAD Algorithm: "true" or "false"/-->
+		<property name="DES_ECB_NOPAD_ALG" value="true"/>
+		
+		<!--Set the DES_CBC_ISO9797_M1 Algorithm: "true" or "false"/-->
+		<property name="DES_CBC_ISO9797_M1_ALG" value="true"/>
+		
+		<!--Set the DES_CBC_ISO9797_M2 Algorithm: "true" or "false"/-->
+		<property name="DES_CBC_ISO9797_M2_ALG" value="true"/>
+		
+		<!--Set the DES_ECB_ISO9797_M1 Algorithm: "true" or "false"/-->
+		<property name="DES_ECB_ISO9797_M1_ALG" value="true"/>
+		
+		<!--Set the DES_ECB_ISO9797_M2 Algorithm: "true" or "false"/-->
+		<property name="DES_ECB_ISO9797_M2_ALG" value="true"/>
+		
+		<!--Set the DES_MAC4_NOPAD Algorithm: "true" or "false"/-->
+		<property name="DES_MAC4_NOPAD_ALG" value="true"/>
+		
+		<!--Set the DES_MAC8_NOPAD Algorithm: "true" or "false"/-->
+		<property name="DES_MAC8_NOPAD_ALG" value="true"/>
+		
+		<!--Set the DES_MAC4_ISO9797_M1 Algorithm: "true" or "false"/-->
+		<property name="DES_MAC4_ISO9797_M1_ALG" value="true"/>
+		
+		<!--Set the DES_MAC8_ISO9797_M1 Algorithm: "true" or "false"/-->
+		<property name="DES_MAC8_ISO9797_M1_ALG" value="true"/>
+		
+		<!--Set the DES_MAC4_ISO9797_M2 Algorithm: "true" or "false"/-->
+		<property name="DES_MAC4_ISO9797_M2_ALG" value="true"/>
+		
+		<!--Set the DES_MAC8_ISO9797_M2 Algorithm: "true" or "false"/-->
+		<property name="DES_MAC8_ISO9797_M2_ALG" value="true"/>
+		
+		<!--Set the DES_MAC4_ISO9797_1_M2_ALG3 Algorithm: "true" or "false"/-->
+		<property name="DES_MAC4_ISO9797_1_M2_ALG3_ALG" value="true"/>
+		
+		<!--Set the DES_MAC8_ISO9797_1_M2_ALG3 Algorithm: "true" or "false"/-->
+		<property name="DES_MAC8_ISO9797_1_M2_ALG3_ALG" value="true"/>
+		
+		<!--Set the DES_MAC4_PKCS5 Algorithm: "true" or "false"/-->
+		<property name="DES_MAC4_PKCS5_ALG" value="true"/>
+		
+		<!--Set the DES_MAC8_PKCS5 Algorithm: "true" or "false"/-->
+		<property name="DES_MAC8_PKCS5_ALG" value="true"/>
+		
+		<!--Set the DES_CBC_PKCS5 Algorithm: "true" or "false"/-->
+		<property name="DES_CBC_PKCS5_ALG" value="true"/>
+		
+		<!--Set the DES_ECB_PKCS5 Algorithm: "true" or "false"/-->
+		<property name="DES_ECB_PKCS5_ALG" value="true"/>
+		
+		<!--Set the SHA_1 Algorithm: "true" or "false"/-->
+		<property name="SHA_1_ALG" value="true"/>
+		
+		<!--Set the SHA_224 Algorithm: "true" or "false"/-->
+		<property name="SHA_224_ALG" value="true"/>
+		
+		<!--Set the SHA_256 Algorithm: "true" or "false"/-->
+		<property name="SHA_256_ALG" value="true"/>
+		
+		<!--Set the SHA_384 Algorithm: "true" or "false"/-->
+		<property name="SHA_384_ALG" value="true"/>
+		
+		<!--Set the SHA_512 Algorithm: "true" or "false"/-->
+		<property name="SHA_512_ALG" value="true"/>
+		
+		<!--Set the ECC Algorithm: "true" or "false"/-->
+		<property name="Ecc_Algorithm" value="true"/>
+		
+		<!--Set the RSA_ALG Algorithm: "true" or "false"/-->
+		<property name="RSA_ALG" value="true"/>
+		
+		<!--Set the RSA_PKCS1 Algorithm: "true" or "false"/-->
+		<property name="RSA_PKCS1_ALG" value="true"/>
+		
+		<!--Set the RSA_OAEP Algorithm: "true" or "false"/-->
+		<property name="RSA_OAEP_ALG" value="true"/>	
+		
+		<!--Set the RSA_NOPAD Algorithm: "true" or "false"/-->
+		<property name="RSA_NOPAD_ALG" value="true"/>
+		
+		<!--Set the RSA_PSS Algorithm: "true" or "false"/-->
+		<property name="RSA_PSS_ALG" value="true"/>
+		
+		<!--Set the RSA_SHA_PKCS1 Algorithm: "true" or "false"/-->
+		<property name="RSA_SHA_PKCS1_ALG" value="true"/>
+		
+		<!--Set the RSA_MD5_PKCS1 Algorithm: "true" or "false"/-->
+		<property name="RSA_MD5_PKCS1_ALG" value="true"/>
+		
+		<!--Set the RSA_SHA_224_PKCS1 Algorithm: "true" or "false"/-->
+		<property name="RSA_SHA_224_PKCS1_ALG" value="true"/>
+		
+		<!--Set the RSA_SHA_256_PKCS1 Algorithm: "true" or "false"/-->
+		<property name="RSA_SHA_256_PKCS1_ALG" value="true"/>
+		
+		<!--Set the RSA_SHA_384_PKCS1 Algorithm: "true" or "false"/-->
+		<property name="RSA_SHA_384_PKCS1_ALG" value="true"/>
+		
+		<!--Set the RSA_SHA_512_PKCS1 Algorithm: "true" or "false"/-->
+		<property name="RSA_SHA_512_PKCS1_ALG" value="true"/>
+		
+		<!--Set the RSA_SHA_RFC2409 Algorithm: "true" or "false"/-->
+		<property name="RSA_SHA_RFC2409_ALG" value="true"/>
+		
+		<!--Set the RSA_MD5_RFC2409 Algorithm: "true" or "false"/-->
+		<property name="RSA_MD5_RFC2409_ALG" value="true"/>
+		
+		<!--Set the RSA_SHA_PKCS1_PSS Algorithm: "true" or "false"/-->
+		<property name="RSA_SHA_PKCS1_PSS_ALG" value="true"/>
+		
+		<!--Set the RSA_MD5_PKCS1_PSS Algorithm: "true" or "false"/-->
+		<property name="RSA_MD5_PKCS1_PSS_ALG" value="true"/>
+		
+		<!--Set the RSA_SHA_224_PKCS1_PSS Algorithm: "true" or "false"/-->
+		<property name="RSA_SHA_224_PKCS1_PSS_ALG" value="true"/>
+		
+		<!--Set the RSA_SHA_256_PKCS1_PSS Algorithm: "true" or "false"/-->
+		<property name="RSA_SHA_256_PKCS1_PSS_ALG" value="true"/>
+		
+		<!--Set the RSA_SHA_384_PKCS1_PSS Algorithm: "true" or "false"/-->
+		<property name="RSA_SHA_384_PKCS1_PSS_ALG" value="true"/>
+		
+		<!--Set the RSA_SHA_512_PKCS1_PSS Algorithm: "true" or "false"/-->
+		<property name="RSA_SHA_512_PKCS1_PSS_ALG" value="true"/>
+		
+		<!--Set the RSA_SHA_ISO9796 Algorithm: "true" or "false"/-->
+		<property name="RSA_SHA_ISO9796_ALG" value="true"/>
+		
+		<!--Set the RSA_SHA_ISO9796_MR Algorithm: "true" or "false"/-->
+		<property name="RSA_SHA_ISO9796_MR_ALG" value="true"/>
+		
+		<!--Set the RSA_KEYS Algorithm: "true" or "false"/-->
+		<property name="RSA_KEYS_ALG" value="true"/>
+		
+		<!--Set the RSA_CRT Algorithm: "true" or "false"/-->
+		<property name="RSA_CRT_ALG" value="true"/>
+		
+		<!--Set the CRC16_CRC32: "true" or "false"/-->
+		<property name="CRC16_CRC32" value="true"/>
+		
+		<!--Set the SERVICE: "true" or "false"/-->
+		<property name="SERVICE" value="false"/>
+		
+		<!--Set the EXTERNAL: "true" or "false"/-->
+		<property name="EXTERNAL" value="false"/>
+		
+		<!--Set the INTX: "true" or "false"/-->
+		<property name="INTX" value="true"/>
+		
+		<!--Set the M4M: "true" or "false"/-->
+		<property name="M4M" value="false"/>
+		
+		<!--Set the CDV: "true" or "false"/-->
+		<property name="CDV" value="true"/>
+                
+    <!--Set the GUOMI: "true" or "false"/-->
+		<property name="GUOMI" value="true"/>
+		
+		<!--Set the VALID_EOL: "true" or "false"/-->
+		<!--Change Version and export_files of UtilRemoto/-->
+		<property name="VALID_EOL" value="false"/> 
+		                    
+                <!--Set the HURRICANE "true" or "false"/-->
+		<!--Change Version and export_files of HURRICANE/-->
+		<property name="HURRICANE" value="false"/> 
+		                    
+		<!--Set the CATRE: "REL6_CATRE", "REL7_CATRE", "REL8_CATRE", "REL9_CATRE", "REL12_CATRE", "REL12_M2M_CATRE","REL15_CATRE"/-->
+		<property name="Release_CATRE" value="REL15_CATRE"/>
+		
+		<!--Set the SUCI_REL15 "true" or "false"/-->
+		<property name="SUCI_REL15" value="true"/>
+		
+		<!--Set the TOOLKIT_TEST "true" or "false"/-->
+		<property name="TOOLKIT_TEST" value="false"/>
+		
+		<!--Set the ELF_UPGRADE "true" or "false"/-->
+		<property name="ELF_UPGRADE" value="true"/>		
+		
+		<!--Set the CAT_TP: "CAT_TP", "CATTP_API" or "CATTP_API_REL11 or "false" "/-->
+		<property name="CATTP_Version" value="CATTP_API"/>
+		
+		<!--Set the ISIM: "true" or "false"/-->
+		<property name="ISIM" value="true"/>
+		
+		<!--Set the SCWS: "true" or "false"/-->
+		<property name="SCWS" value="false"/>
+		
+		<!--Set the HCI: "true" or "false"/-->
+		<property name="HCI" value="false"/>
+		
+		<!--Set the GEOLOCATION "true" or "false"/-->
+		<property name="GEOLOCATION" value="true"/>
+		
+		<!--Set the GEOLOCATION_REL8 "true" or "false"/-->
+		<property name="GEOLOCATION_REL8" value="false"/>
+		
+		<!--Set the GEOLOCATION_REL13 "true" or "false"/-->
+		<property name="GEOLOCATION_REL13" value="true"/>
+		
+		<!--Set the WIB: "true" or "false"/-->
+		<!--Change Version and export_files of UtilRemoto/-->
+		<property name="WIB" value="false"/>
+		
+		<!--Set the DENATRAN: "true" or "false"/-->
+		<property name="DENATRAN" value="true"/>
+		
+		<!--Set the DNS_RESOLVER: "true" or "false"/-->
+		<property name="DNS_RESOLVER" value="true"/>
+		
+		<!--Set the SYSTEM_PROACTIVE_CMDS_BY_APP: "true" or "false"/-->
+		<!--Change Version and export_files of UtilRemoto/-->
+		<property name="SYSTEM_PROACTIVE_CMDS_BY_APP" value="false"/>
+		
+		<!--Set the BLOCK_ALL_COMMANDS: "true" or "false"/-->
+		<!--Change Version and export_files of UtilRemoto/-->
+		<property name="BLOCK_ALL_COMMANDS" value="true"/>
+		
+		<!--Set the RESPONDE_BUSY: "true" or "false"/-->
+		<!--Change Version and export_files of UtilRemoto/-->
+		<property name="RESPONDE_BUSY" value="true"/>
+		
+		<!--Set the DELETE_TOOLKIT_FWK_UTIL: "true" or "false"/-->
+		<!--Change Version and export_files of UtilRemoto/-->
+		<property name="DELETE_TOOLKIT_FWK_UTIL" value="true"/>
+		
+		<!--Set the NETWORK_ATTACHMENT: "true" or "false"/-->
+		<!--Change Version and export_files of UtilRemoto/-->
+		<property name="NETWORK_ATTACHMENT" value="false"/>
+
+		<!--Set the STRONGBOX: "true" or "false"/-->		
+		<!--Change Version and export_files of UtilRemoto/-->
+		<property name="STRONGBOX" value="false"/>
+		
+		<!--Set the CHANGE_PROTOCOL_FROM_SMS_TO_HTTP_WHEN_NO_RECEIVE_CONFIRMATION: "true" or "false"/-->
+		<property name="CHANGE_PROTOCOL_FROM_SMS_TO_HTTP_WHEN_NO_RECEIVE_CONFIRMATION" value="false"/>
+		
+		<!--Set the VALID_DSTIMER: "true" or "false"/-->
+		<property name="VALID_DSTIMER" value="false"/>
+		
+                <!--Set the API_SUSPEND_MECHANISM: "true" or "false"/-->
+		<property name="API_SUSPEND_MECHANISM" value="false"/>
+		
+		<!--Set the VALID_LPAE: "true" or "false"/-->
+		<property name="VALID_LPAE" value="false"/>
+		
+		<!--Set the IPAE_POLLING_APPLET: "true" or "false"/-->
+		<!--Change Version and export_files of UtilRemoto/-->
+		<property name="IPAE_POLLING_APPLET" value="false"/>
+		
+    </target>
+	
+	
+	<target depends="-set_options" name="-java_version" >
+		<!--Definicion de JAVA VERSION-->
+        
+		<condition property="JC_21">
+			<equals arg1="${Java_Version}"  arg2="JC_21" />
+		</condition>	
+		
+		<condition property="JC_22">
+			<equals arg1="${Java_Version}"  arg2="JC_22" />
+		</condition>
+		
+		<condition property="JC_30">
+			<or>
+				 <equals arg1="${Java_Version}"  arg2="JC_30" />
+				 <equals arg1="${Java_Version}"  arg2="JC_305" />
+			</or>
+		</condition>
+		
+		<condition property="JC_305">
+			<equals arg1="${Java_Version}"  arg2="JC_305" />
+		</condition>
+					
+	</target>
+
+	<target depends="-set_options" name="-gp_version">
+		<!--Definicion de GP VERSION-->
+		
+		<condition property="NoApiGP">
+			<equals arg1="${GP_Version}"  arg2="NoApiGP" />
+		</condition>
+				
+		<condition property="GP21">
+			<equals arg1="${GP_Version}"  arg2="GP21" />
+		</condition>
+		
+		<condition property="GP22">
+			<or>
+				<equals arg1="${GP_Version}"  arg2="GP23" />
+				<equals arg1="${GP_Version}"  arg2="GP22" />
+				<equals arg1="${GP_Version}"  arg2="GP_Contactless" />
+				<istrue value="${CCM_ADM1}"/>
+			</or>
+		</condition>
+		
+		<condition property="GP23">
+				<equals arg1="${GP_Version}"  arg2="GP23" />
+		</condition>
+		
+		
+		<!-- si va GPcontactless == true -->
+		<condition property="GPcontactless">
+			<and>
+				<equals arg1="${GP_Version}"  arg2="GP_Contactless" />
+			</and>
+		</condition>
+					
+	</target>
+		
+	<target depends="-set_options" name="-sha_version" >
+		<!--Definicion de SHA VERSION-->
+
+        <condition property="SHA_1">
+			 <or>
+				<equals arg1="${SHA_1_ALG}"  arg2="true" />
+				<istrue value="${RSA_SHA_PKCS1_ALG}"/>
+				<istrue value="${RSA_SHA_RFC2409_ALG}"/>
+				<istrue value="${RSA_SHA_PKCS1_PSS_ALG}"/>
+				<istrue value="${RSA_SHA_ISO9796_ALG}"/>
+				<istrue value="${RSA_SHA_ISO9796_MR_ALG}"/>
+				<istrue value="${HMAC_SHA_1}"/>
+			</or>
+		</condition>	
+		
+		<condition property="SHA_224">
+			 <or>
+				<equals arg1="${SHA_224_ALG}"  arg2="true" />
+				<istrue value="${HMAC_SHA_224}"/>
+				<istrue value="${ECDSA_SHA_224}"/>
+				<istrue value="${RSA_SHA_224_PKCS1_ALG}"/>
+				<istrue value="${RSA_SHA_224_PKCS1_PSS_ALG}"/>
+			</or>
+		</condition>
+		
+		<condition property="SHA_256">
+			 <or>
+				 <equals arg1="${SHA_256_ALG}"  arg2="true" />
+				 <istrue value="${HMAC_SHA_256}"/>
+				 <istrue value="${ECDSA_SHA_256}"/>
+				 <istrue value="${RSA_SHA_256_PKCS1_ALG}"/>
+				 <istrue value="${RSA_SHA_256_PKCS1_PSS_ALG}"/>
+			</or>
+		</condition>
+		
+		<condition property="SHA_384">
+			 <or>
+				<equals arg1="${SHA_384_ALG}"  arg2="true" />
+				 <istrue value="${HMAC_SHA_384}"/>
+				 <istrue value="${ECDSA_SHA_384}"/>
+				 <istrue value="${RSA_SHA_384_PKCS1_ALG}"/>
+				 <istrue value="${RSA_SHA_384_PKCS1_PSS_ALG}"/>
+			</or>
+		</condition>
+		
+		<condition property="SHA_512">
+			 <or>
+				<equals arg1="${SHA_512_ALG}"  arg2="true" />
+				<istrue value="${HMAC_SHA_512}"/>
+				<istrue value="${ECDSA_SHA_512}"/>
+				<istrue value="${RSA_SHA_512_PKCS1_ALG}"/>
+				<istrue value="${RSA_SHA_512_PKCS1_PSS_ALG}"/>
+			</or>
+		</condition>
+		
+	</target>
+								
+	<target depends="-set_options" name="-alg_aes">
+		<!--ALGORITMO AES-->
+
+		<condition property="AES">
+			 <or>
+				 <equals arg1="${AES_ALG}"  arg2="true" />
+				 <istrue value="${AES_BLOCK_128_CBC_NOPAD_ALG}"/>
+				 <istrue value="${AES_BLOCK_128_ECB_NOPAD_ALG}"/>
+				 <istrue value="${AES_MAC_128_NOPAD_ALG}"/>
+				 <istrue value="${AES_CBC_PKCS5_ALG}"/>
+				 <istrue value="${AES_ECB_PKCS5_ALG}"/>
+				 <istrue value="${AES_CBC_ISO9797_M1_ALG}"/>
+				 <istrue value="${AES_CBC_ISO9797_M2_ALG}"/>
+				 <istrue value="${AES_ECB_ISO9797_M1_ALG}"/>
+				 <istrue value="${AES_ECB_ISO9797_M2_ALG}"/>
+				 <istrue value="${AES_GCM}"/>
+				 <istrue value="${AES_CTR}"/>
+				 <istrue value="${AES_CMAC_128}"/>
+			</or>
+		</condition>
+				
+		<condition property="AES_BLOCK_128_CBC_NOPAD">
+			<equals arg1="${AES_BLOCK_128_CBC_NOPAD_ALG}"  arg2="true" />
+		</condition>
+		
+		<condition property="AES_BLOCK_128_ECB_NOPAD">
+			<equals arg1="${AES_BLOCK_128_ECB_NOPAD_ALG}"  arg2="true" />
+		</condition>
+		
+		<condition property="AES_MAC_128_NOPAD">
+			<equals arg1="${AES_MAC_128_NOPAD_ALG}"  arg2="true" />
+		</condition>
+		
+		<condition property="AES_CBC_PKCS5">
+			<equals arg1="${AES_CBC_PKCS5_ALG}"  arg2="true" />
+		</condition>
+		
+		<condition property="AES_ECB_PKCS5">
+			<equals arg1="${AES_ECB_PKCS5_ALG}"  arg2="true" />
+		</condition>
+		
+		<condition property="AES_CBC_ISO9797_M1">
+			<equals arg1="${AES_CBC_ISO9797_M1_ALG}"  arg2="true" />
+		</condition>
+		
+		<condition property="AES_CBC_ISO9797_M2">
+			<equals arg1="${AES_CBC_ISO9797_M2_ALG}"  arg2="true" />
+		</condition>
+		
+		<condition property="AES_ECB_ISO9797_M1">
+			<equals arg1="${AES_ECB_ISO9797_M1_ALG}"  arg2="true" />
+		</condition>
+		
+		<condition property="AES_ECB_ISO9797_M2">
+			<equals arg1="${AES_ECB_ISO9797_M2_ALG}"  arg2="true" />
+		</condition>
+		
+		<condition property="AES_GCM">
+			<equals arg1="${AES_GCM}"  arg2="true" />
+		</condition>
+		
+		<condition property="AES_CTR">
+			<equals arg1="${AES_CTR}"  arg2="true" />
+		</condition>
+		
+		<condition property="AES_CMAC_128">
+			<equals arg1="${AES_CMAC_128}"  arg2="true" />
+		</condition>
+				
+	</target>	
+	
+	<target depends="-set_options" name="-alg_des">
+	
+		<!--ALGORITMOS DES-->
+
+		<condition property="DES_CBC_NOPAD">
+			<equals arg1="${DES_CBC_NOPAD_ALG}"  arg2="true" />
+		</condition>
+
+		<condition property="DES_ECB_NOPAD">
+			<equals arg1="${DES_ECB_NOPAD_ALG}"  arg2="true" />
+		</condition>
+
+		<condition property="DES_CBC_ISO9797_M1">
+			<equals arg1="${DES_CBC_ISO9797_M1_ALG}"  arg2="true" />
+		</condition>
+
+		<condition property="DES_CBC_ISO9797_M2">
+			<equals arg1="${DES_CBC_ISO9797_M2_ALG}"  arg2="true" />
+		</condition>
+
+		<condition property="DES_ECB_ISO9797_M1">
+			<equals arg1="${DES_ECB_ISO9797_M1_ALG}"  arg2="true" />
+		</condition>
+
+		<condition property="DES_ECB_ISO9797_M2">
+			<equals arg1="${DES_ECB_ISO9797_M2_ALG}"  arg2="true" />
+		</condition>
+
+		<condition property="DES_MAC4_NOPAD">
+			<equals arg1="${DES_MAC4_NOPAD_ALG}"  arg2="true" />
+		</condition>
+
+		<condition property="DES_MAC8_NOPAD">
+			<equals arg1="${DES_MAC8_NOPAD_ALG}"  arg2="true" />
+		</condition>
+
+		<condition property="DES_MAC4_ISO9797_M1">
+			<equals arg1="${DES_MAC4_ISO9797_M1_ALG}"  arg2="true" />
+		</condition>
+
+		<condition property="DES_MAC8_ISO9797_M1">
+			<equals arg1="${DES_MAC8_ISO9797_M1_ALG}"  arg2="true" />
+		</condition>
+
+		<condition property="DES_MAC4_ISO9797_M2">
+			<equals arg1="${DES_MAC4_ISO9797_M2_ALG}"  arg2="true" />
+		</condition>
+
+		<condition property="DES_MAC8_ISO9797_M2">
+			<equals arg1="${DES_MAC8_ISO9797_M2_ALG}"  arg2="true" />
+		</condition>
+
+		<condition property="DES_MAC4_ISO9797_1_M2_ALG3">
+			<equals arg1="${DES_MAC4_ISO9797_1_M2_ALG3_ALG}"  arg2="true" />
+		</condition>
+
+		<condition property="DES_MAC8_ISO9797_1_M2_ALG3">
+			<equals arg1="${DES_MAC8_ISO9797_1_M2_ALG3_ALG}"  arg2="true" />
+		</condition>
+
+		<condition property="DES_MAC4_PKCS5">
+			<equals arg1="${DES_MAC4_PKCS5_ALG}"  arg2="true" />
+		</condition>
+
+		<condition property="DES_MAC8_PKCS5">
+			<equals arg1="${DES_MAC8_PKCS5_ALG}"  arg2="true" />
+		</condition>
+
+		<condition property="DES_CBC_PKCS5">
+			<equals arg1="${DES_CBC_PKCS5_ALG}"  arg2="true" />
+		</condition>
+
+		<condition property="DES_ECB_PKCS5">
+			<equals arg1="${DES_ECB_PKCS5_ALG}"  arg2="true" />
+		</condition>
+	</target>
+			
+	<target depends="-set_options" name="-alg_hmac">
+		<!--ALGORITMO HMAC-->
+
+		<condition property="HMAC">
+			 <or>
+				 <equals arg1="${HMAC_Algorithm}"  arg2="true" />
+				 <istrue value="${HMAC_SHA1_ALG}"/>
+				 <istrue value="${HMAC_SHA_256_ALG}"/>
+				 <istrue value="${HMAC_SHA_384_ALG}"/>
+				 <istrue value="${HMAC_SHA_512_ALG}"/>
+				 <istrue value="${HMAC_MD5_ALG}"/>
+			</or>
+		</condition>
+		
+		<condition property="HMAC_SHA1">
+			 <or>
+				 <equals arg1="${HMAC_Algorithm}"  arg2="true" />
+				 <istrue value="${HMAC_SHA1_ALG}"/>
+			</or>
+		</condition>
+		
+		<condition property="HMAC_SHA_256">
+			 <or>
+				 <equals arg1="${HMAC_Algorithm}"  arg2="true" />
+				 <istrue value="${HMAC_SHA_256_ALG}"/>
+			</or>
+		</condition>
+		
+		<condition property="HMAC_SHA_384">
+			 <or>
+				 <equals arg1="${HMAC_Algorithm}"  arg2="true" />
+				 <istrue value="${HMAC_SHA_384_ALG}"/>
+			</or>
+		</condition>
+		
+		<condition property="HMAC_SHA_512">
+			 <or>
+				 <equals arg1="${HMAC_Algorithm}"  arg2="true" />
+				 <istrue value="${HMAC_SHA_512_ALG}"/>
+			</or>
+		</condition>
+		
+		<condition property="HMAC_MD5">
+			<or>
+				 <equals arg1="${HMAC_Algorithm}"  arg2="true" />
+				 <istrue value="${HMAC_MD5_ALG}"/>
+			</or>
+		</condition>
+	</target>	
+	
+	<target depends="-set_options" name="-alg_ecc">
+		<!--ALGORITMO ECC-->
+		<!--Si utilizamos algoritmo ECC entonces value="true"-->
+		<condition property="ECC">
+			<equals arg1="${Ecc_Algorithm}"  arg2="true" />
+		</condition>
+		<condition property="EC_KEYS">
+			<equals arg1="${Ecc_Algorithm}"  arg2="true" />
+		</condition>
+		<condition property="ECDSA_SHA">
+			<equals arg1="${Ecc_Algorithm}"  arg2="true" />
+		</condition>
+		<condition property="ECDSA_SHA_224">
+			<equals arg1="${Ecc_Algorithm}"  arg2="true" />
+		</condition>
+		<condition property="ECDSA_SHA_256">
+			<equals arg1="${Ecc_Algorithm}"  arg2="true" />
+		</condition>
+		<condition property="ECDSA_SHA_384">
+			<equals arg1="${Ecc_Algorithm}"  arg2="true" />
+		</condition>
+		<condition property="ECDSA_SHA_512">
+			<equals arg1="${Ecc_Algorithm}"  arg2="true" />
+		</condition>
+		<condition property="EC_ALG_KEYAGREEMENT">
+			<equals arg1="${Ecc_Algorithm}"  arg2="true" />
+		</condition>			
+		<condition property="EC_ALG_KEYAGREEMENT_305">
+			<and>
+				<equals arg1="${Ecc_Algorithm}"  arg2="true" />
+				<equals arg1="${Java_Version}"  arg2="JC_305" />
+			</and>
+		</condition>
+		
+	</target>
+	
+	<target depends="-set_options" name="-rsa_alg" >
+		
+		<!--ALGORITMO RSA-->
+		
+		<condition property="RSA">
+			<or>
+				 <equals arg1="${RSA_ALG}"  arg2="true" />
+				 <equals arg1="${RSA_PKCS1_ALG}"  arg2="true" />
+				 <equals arg1="${RSA_OAEP_ALG}"  arg2="true" />
+				 <equals arg1="${RSA_NOPAD_ALG}"  arg2="true" />
+				 <equals arg1="${RSA_PSS_ALG}"  arg2="true" />
+				 <equals arg1="${RSA_SHA_PKCS1_ALG}"  arg2="true" />
+				 <equals arg1="${RSA_MD5_PKCS1_ALG}"  arg2="true" />
+				 <equals arg1="${RSA_SHA_224_PKCS1_ALG}"  arg2="true" />
+				 <equals arg1="${RSA_SHA_256_PKCS1_ALG}"  arg2="true" />
+				 <equals arg1="${RSA_SHA_384_PKCS1_ALG}"  arg2="true" />
+				 <equals arg1="${RSA_SHA_512_PKCS1_ALG}"  arg2="true" />
+				 <equals arg1="${RSA_SHA_RFC2409_ALG}"  arg2="true" />
+				 <equals arg1="${RSA_MD5_RFC2409_ALG}"  arg2="true" />
+				 <equals arg1="${RSA_SHA_PKCS1_PSS_ALG}"  arg2="true" />
+				 <equals arg1="${RSA_MD5_PKCS1_PSS_ALG}"  arg2="true" />
+				 <equals arg1="${RSA_SHA_224_PKCS1_PSS_ALG}"  arg2="true" />
+				 <equals arg1="${RSA_SHA_256_PKCS1_PSS_ALG}"  arg2="true" />
+				 <equals arg1="${RSA_SHA_384_PKCS1_PSS_ALG}"  arg2="true" />
+				 <equals arg1="${RSA_SHA_512_PKCS1_PSS_ALG}"  arg2="true" />
+				 <equals arg1="${RSA_SHA_ISO9796_ALG}"  arg2="true" />
+				 <equals arg1="${RSA_SHA_ISO9796_MR_ALG}"  arg2="true" />
+				 <equals arg1="${RSA_KEYS_ALG}"  arg2="true" />
+				 <equals arg1="${RSA_CRT_ALG}"  arg2="true" />
+			</or>
+		</condition>
+		
+		<condition property="RSA_PKCS1">
+			<equals arg1="${RSA_PKCS1_ALG}"  arg2="true" />
+		</condition>
+		
+		<condition property="RSA_OAEP">
+			<equals arg1="${RSA_OAEP_ALG}"  arg2="true" />
+		</condition>
+		
+		<condition property="RSA_NOPAD">
+			<equals arg1="${RSA_NOPAD_ALG}"  arg2="true" />
+		</condition>
+		
+		<condition property="RSA_PSS">
+			<equals arg1="${RSA_PSS_ALG}"  arg2="true" />
+		</condition>
+		
+		<condition property="RSA_SHA_PKCS1">
+			<equals arg1="${RSA_SHA_PKCS1_ALG}"  arg2="true" />
+		</condition>
+		
+		<condition property="RSA_MD5_PKCS1">
+			<equals arg1="${RSA_MD5_PKCS1_ALG}"  arg2="true" />
+		</condition>
+		
+		<condition property="RSA_SHA_224_PKCS1">
+			<equals arg1="${RSA_SHA_224_PKCS1_ALG}"  arg2="true" />
+		</condition>
+		
+		<condition property="RSA_SHA_256_PKCS1">
+			<equals arg1="${RSA_SHA_256_PKCS1_ALG}"  arg2="true" />
+		</condition>
+
+		<condition property="RSA_SHA_384_PKCS1">
+			<equals arg1="${RSA_SHA_384_PKCS1_ALG}"  arg2="true" />
+		</condition>
+		
+		<condition property="RSA_SHA_512_PKCS1">
+			<equals arg1="${RSA_SHA_512_PKCS1_ALG}"  arg2="true" />
+		</condition>	
+		
+		<condition property="RSA_SHA_RFC2409">
+			<equals arg1="${RSA_SHA_RFC2409_ALG}"  arg2="true" />
+		</condition>
+		
+		<condition property="RSA_MD5_RFC2409">
+			<equals arg1="${RSA_MD5_RFC2409_ALG}"  arg2="true" />
+		</condition>
+		
+		<condition property="RSA_SHA_PKCS1_PSS">
+			<equals arg1="${RSA_SHA_PKCS1_PSS_ALG}"  arg2="true" />
+		</condition>
+		
+		<condition property="RSA_MD5_PKCS1_PSS">
+			<equals arg1="${RSA_MD5_PKCS1_PSS_ALG}"  arg2="true" />
+		</condition>
+		
+		<condition property="RSA_SHA_224_PKCS1_PSS">
+			<equals arg1="${RSA_SHA_224_PKCS1_PSS_ALG}"  arg2="true" />
+		</condition>
+		
+		<condition property="RSA_SHA_256_PKCS1_PSS">
+			<equals arg1="${RSA_SHA_256_PKCS1_PSS_ALG}"  arg2="true" />
+		</condition>
+
+		<condition property="RSA_SHA_384_PKCS1_PSS">
+			<equals arg1="${RSA_SHA_384_PKCS1_PSS_ALG}"  arg2="true" />
+		</condition>
+
+		<condition property="RSA_SHA_512_PKCS1_PSS">
+			<equals arg1="${RSA_SHA_512_PKCS1_PSS_ALG}"  arg2="true" />
+		</condition>
+		
+		<condition property="RSA_SHA_ISO9796">
+			<equals arg1="${RSA_SHA_ISO9796_ALG}"  arg2="true" />
+		</condition>
+		
+		<condition property="RSA_SHA_ISO9796_MR">
+			<equals arg1="${RSA_SHA_ISO9796_MR_ALG}"  arg2="true" />
+		</condition>
+		
+		<condition property="RSA_KEYS">
+			<equals arg1="${RSA_KEYS_ALG}"  arg2="true" />
+		</condition>
+						
+	</target>
+			 
+	<target depends="-set_options" name="-catre">
+		<!--RELEASE CATRE-->
+
+		<condition property="API_REL6_CATRE">
+			 <or>
+				 <equals arg1="${Release_CATRE}"  arg2="REL6_CATRE" />
+				 <equals arg1="${Release_CATRE}"  arg2="REL7_CATRE" />
+				 <equals arg1="${Release_CATRE}"  arg2="REL8_CATRE" />
+				 <equals arg1="${Release_CATRE}"  arg2="REL9_CATRE" />
+				 <equals arg1="${Release_CATRE}"  arg2="REL12_CATRE"/>
+				 <equals arg1="${Release_CATRE}"  arg2="REL12_M2M_CATRE" />
+				 <equals arg1="${Release_CATRE}"  arg2="REL15_CATRE"/>
+			</or>
+		</condition>
+		<condition property="API_REL7_CATRE">
+			  <or>
+				 <equals arg1="${Release_CATRE}"  arg2="REL7_CATRE" />
+				 <equals arg1="${Release_CATRE}"  arg2="REL8_CATRE" />
+				 <equals arg1="${Release_CATRE}"  arg2="REL9_CATRE" />
+				 <equals arg1="${Release_CATRE}"  arg2="REL12_CATRE"/>
+				 <equals arg1="${Release_CATRE}"  arg2="REL12_M2M_CATRE" />
+				 <equals arg1="${Release_CATRE}"  arg2="REL15_CATRE"/>
+			</or>
+		</condition>
+		<condition property="API_REL8_CATRE">
+			 <or>
+				 <equals arg1="${Release_CATRE}"  arg2="REL8_CATRE" />
+				 <equals arg1="${Release_CATRE}"  arg2="REL9_CATRE" />
+				 <equals arg1="${Release_CATRE}"  arg2="REL12_CATRE"/>
+				 <equals arg1="${Release_CATRE}"  arg2="REL12_M2M_CATRE" />
+				 <equals arg1="${Release_CATRE}"  arg2="REL15_CATRE"/>
+			</or>
+		</condition>
+		<condition property="API_REL9_CATRE">
+			 <or>
+				 <equals arg1="${Release_CATRE}"  arg2="REL9_CATRE" />
+				 <equals arg1="${Release_CATRE}"  arg2="REL12_CATRE"/>
+				 <equals arg1="${Release_CATRE}"  arg2="REL12_M2M_CATRE" />
+				 <equals arg1="${Release_CATRE}"  arg2="REL15_CATRE"/>
+			</or>
+		</condition>
+		<condition property="API_REL12_CATRE">
+		  <or>
+				 <equals arg1="${Release_CATRE}"  arg2="REL12_CATRE"/>
+				 <equals arg1="${Release_CATRE}"  arg2="REL15_CATRE"/>
+			</or>
+		</condition>
+		<condition property="API_REL12_M2M_CATRE">
+			 <equals arg1="${Release_CATRE}"  arg2="REL12_M2M_CATRE"/>
+		</condition>
+		<condition property="API_REL15_CATRE">
+				 <equals arg1="${Release_CATRE}"  arg2="REL15_CATRE"/>
+		</condition>
+		
+	</target>		
+			
+	<target depends="-set_options" name="-cattp_version" >
+		<!--Definicion de VERSION-->
+		<!--Solo puede estar a "true" una de las versiones-->
+        <condition property="CAT_TP">
+			<or>
+				 <equals arg1="${CATTP_Version}"  arg2="CAT_TP" />
+				 <equals arg1="${CATTP_Version}"  arg2="CATTP_API" />
+				 <equals arg1="${CATTP_Version}"  arg2="CATTP_API_REL11" />
+			</or>
+		</condition>	
+		
+		<condition property="CATTP_API">
+			<or>
+				 <equals arg1="${CATTP_Version}"  arg2="CATTP_API" />
+				 <equals arg1="${CATTP_Version}"  arg2="CATTP_API_REL11" />
+			</or>
+		</condition>
+		
+		<condition property="CATTP_API_REL11">
+			 <equals arg1="${CATTP_Version}"  arg2="CATTP_API_REL11" />
+		</condition>
+							
+	</target>
+	
+	<target depends="-set_options" name="-telecom" >
+            
+    <!-- GUOMI -->
+		<condition property="GUOMI.false">
+			<isfalse value="${GUOMI}"/>
+		</condition>
+		
+		<!-- EOL -->
+		<condition property="VALID_EOL.false">
+			<isfalse value="${VALID_EOL}"/>
+		</condition>
+		
+                <!-- HURRICANE -->
+		<condition property="HURRICANE.false">
+			<isfalse value="${HURRICANE}"/>
+		</condition>
+		
+		<!-- SCWS -->
+		<condition property="SCWS.false">
+			<isfalse value="${SCWS}"/>
+		</condition>
+
+		<!-- HCI -->
+		<condition property="HCI.false">
+			<isfalse value="${HCI}"/>
+		</condition>
+
+
+		<!-- GEOLOCATION -->
+		<condition property="GEOLOCATION.false">
+			<isfalse value="${GEOLOCATION}"/>
+		</condition>
+
+
+		<!-- GEOLOCATION_REL8 -->
+		<condition property="GEOLOCATION_REL8.false">
+			<isfalse value="${GEOLOCATION_REL8}"/>
+		</condition>
+		
+		
+		<!-- GEOLOCATION_REL13 -->
+		<condition property="GEOLOCATION_REL13.false">
+			<isfalse value="${GEOLOCATION_REL13}"/>
+		</condition>
+
+		<!-- SUCI_REL15 -->
+		<condition property="SUCI_REL15.false">
+			<isfalse value="${SUCI_REL15}"/>
+		</condition>
+		
+		<!-- TOOLKIT_TEST -->
+		<condition property="TOOLKIT_TEST.false">
+			<isfalse value="${TOOLKIT_TEST}"/>
+		</condition>
+		
+		<!-- ELF_UPGRADE -->
+		<condition property="ELF_UPGRADE.false">
+			<isfalse value="${ELF_UPGRADE}"/>
+		</condition>		
+
+		<!-- WIB -->
+		<condition property="WIB.false">
+			<isfalse value="${WIB}"/>
+		</condition>
+
+
+		<!-- DENATRAN -->
+		<condition property="DENATRAN.false">
+			<isfalse value="${DENATRAN}"/>
+		</condition>
+
+
+		<!-- DNS_RESOLVER -->
+		<condition property="DNS_RESOLVER.false">
+			<isfalse value="${DNS_RESOLVER}"/>
+		</condition>
+							
+                <!-- API_SUSPEND_MECHANISM -->
+		<condition property="API_SUSPEND_MECHANISM.false">
+			<isfalse value="${API_SUSPEND_MECHANISM}"/>
+		</condition>
+                                                        					
+		<!-- DELETE_TOOLKIT_FWK_UTIL -->
+		<condition property="DELETE_TOOLKIT_FWK_UTIL.false">
+			<and>
+				<isfalse value="${WIB}"/>
+				<isfalse value="${SYSTEM_PROACTIVE_CMDS_BY_APP}"/>
+				<isfalse value="${BLOCK_ALL_COMMANDS}"/>
+				<isfalse value="${RESPONDE_BUSY}"/>
+				<isfalse value="${NETWORK_ATTACHMENT}"/>
+				<isfalse value="${STRONGBOX}"/>
+			</and>
+		</condition>
+		
+		<!-- NETWORK_ATTACHMENT -->
+		<condition property="NETWORK_ATTACHMENT.false">
+			<isfalse value="${NETWORK_ATTACHMENT}"/>
+		</condition>
+		
+		<!-- STRONGBOX -->
+		<condition property="STRONGBOX.false">
+			<isfalse value="${STRONGBOX}"/>
+		</condition>
+		
+		<!-- CHANGE_PROTOCOL_FROM_SMS_TO_HTTP_WHEN_NO_RECEIVE_CONFIRMATION -->
+		<condition property="CHANGE_PROTOCOL_FROM_SMS_TO_HTTP_WHEN_NO_RECEIVE_CONFIRMATION.false">
+			<isfalse value="${CHANGE_PROTOCOL_FROM_SMS_TO_HTTP_WHEN_NO_RECEIVE_CONFIRMATION}"/>
+		</condition>
+		
+		<!-- DSTIMER -->
+		<condition property="VALID_DSTIMER.false">
+			<isfalse value="${VALID_DSTIMER}"/>
+		</condition>
+		
+		<!-- LPAE -->
+		<condition property="VALID_LPAE.false">
+			<isfalse value="${VALID_LPAE}"/>
+		</condition>
+		
+		<!-- IPAE_POLLING_APPLET -->
+		<condition property="IPAE_POLLING_APPLET.false">
+			<isfalse value="${IPAE_POLLING_APPLET}"/>
+		</condition>
+		
+	</target>
+	
+	<target depends="-set_options, -java_version, -gp_version, -alg_aes, -alg_des, -alg_hmac, -alg_ecc, -rsa_alg, -catre, -cattp_version, -telecom, -sha_version" 
+			name="-condiciones">
+				
+		<!--Definicion de Condiciones ALGORITMOS-->
+
+		<condition property="MD5.false">
+			<isfalse value="${MD5}"/>
+		</condition>
+		
+		<condition property="AES_GCM.false">
+			<isfalse value="${AES_GCM}"/>
+		</condition>
+
+		<condition property="RIPEMD160.false">
+			<isfalse value="${RIPEMD160}"/>
+		</condition>
+										
+		<condition property="CRC16_CRC32.false">
+			<isfalse value="${CRC16_CRC32}"/>
+		</condition>
+	 	
+		<!--Definicion de PAQUETES-->
+		
+		<condition property="SERVICE.false">
+			<isfalse value="${SERVICE}"/>
+		</condition>
+
+		<condition property="EXTERNAL.false">
+			<isfalse value="${EXTERNAL}"/>
+		</condition>
+
+		<condition property="INTX.false">
+			<isfalse value="${INTX}"/>
+		</condition>
+
+		<condition property="M4M.false">
+			<isfalse value="${M4M}"/>
+		</condition>
+
+		<condition property="CDV.false">
+			<isfalse value="${CDV}"/>
+		</condition>
+
+		<!-- ccm con adm1-->
+		<!-- solo puede ir con GP22 activado como minimo-->
+		<condition property="CCM_ADM1.false">
+			<isfalse value="${CCM_ADM1}"/>
+		</condition>
+
+		<condition property="CASD.false">
+			<isfalse value="${CASD}"/>
+		</condition>
+
+		<condition property="SCP_81.false">
+			<isfalse value="${SCP_81}"/>
+		</condition>
+		
+		<!-- SSD (Value = true se borra la compilacion generada. Value = false no se borra la compilacion generada) -->
+		<condition property="SSD">
+			<istrue value="false"/>
+		</condition>
+		
+	</target>
+	
+	<target depends="-post-init, -condiciones" name="-preprocesado">
+									
+		<echo> ¡¡¡¡¡¡¡¡¡  PRE-PROCESANDO  !!!!!!!!!!!!!! </echo>
+		<taskdef classname="org.osfry.jappo.JappoTask" classpath="${libdir}/jappo.jar" name="jappo"/>
+		<delete dir="./procesado" failonerror="false"/>
+		<mkdir dir="./procesado"/>
+		<jappo config="${libdir}/jappo.xml" destdir="${sourcedir}" includes="**/*.java" listfiles="on" srcdir="${truesourcedir}"/>
+
+	</target>
+
+    <target depends="-post-init,-preprocesado" name="-jc305" unless="JC_305">
+        <!-- Borrado de paquetes fuera de la compilacion -->
+        <echo> ¡¡¡¡¡¡¡¡¡  BORRADO JC_305!!!!!!!!!!!!!! </echo>
+        <delete file="./procesado/javacard/framework/OwnerPINx.java" failonerror="true"/>
+        <delete file="./procesado/javacard/framework/OwnerPINxWithPredecrement.java" failonerror="true"/>
+        <delete file="./procesado/javacard/framework/OwnerPINBuilder.java" failonerror="true"/>
+        <delete file="./procesado/javacard/framework/SensitiveArrays.java" failonerror="true"/>
+        <delete file="./procesado/javacard/security/DHKey.java" failonerror="true"/>
+        <delete file="./procesado/javacard/security/DHPrivateKey.java" failonerror="true"/>
+        <delete file="./procesado/javacard/security/DHPublicKey.java" failonerror="true"/>
+        <delete file="./procesado/javacardx/crypto/AEADCipher.java" failonerror="true"/>
+    </target>
+
+	<target depends="-post-init,-preprocesado" name="-javacard_service" if="SERVICE.false">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO SERVICE !!!!!!!!!!!!!! </echo>
+		<delete dir="./procesado/javacard/framework/service" failonerror="false"/>
+	</target>
+	
+	<target depends="-post-init,-preprocesado" name="-javacard_external" if="EXTERNAL.false">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO EXTERNAL  !!!!!!!!!!!!!! </echo>
+		<delete dir="./procesado/javacardx/external" failonerror="false"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-javacardx_intx" if="INTX.false">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO INTX  !!!!!!!!!!!!!! </echo>
+		<delete dir="./procesado/javacardx/framework/" failonerror="false"/>
+		<delete dir="./procesado/javacardx/framework/util/" failonerror="false"/>
+		<delete dir="./procesado/javacardx/framework/util/intx" failonerror="false"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-mifare4mobile_hostinterface" if="M4M.false">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO M4M  !!!!!!!!!!!!!! </echo>
+		<delete dir="./procesado/org/mifare4mobile" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-cdv" if="CDV.false">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO CDV  !!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/internal/ISDP.java" failonerror="true"/>
+                <delete file="./procesado/internal/ISDR.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-valid_eol" if="VALID_EOL.false">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO VALID_EOL  !!!!!!!!!!!!!! </echo>
+		<delete dir="./procesado/valid/EOL" failonerror="false"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-valid_dstimer" if="VALID_DSTIMER.false">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO VALID_DSTIMER  !!!!!!!!!!!!!! </echo>
+		<delete dir="./procesado/valid/DSTimer" failonerror="false"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-valid_lpae" if="VALID_LPAE.false">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO VALID_LPAE  !!!!!!!!!!!!!! </echo>
+		<delete dir="./procesado/valid/LPAe" failonerror="false"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-valid_ipae" if="IPAE_POLLING_APPLET.false">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO IPAE_POLLING_APPLET !!!!!!!!!!!!!! </echo>
+		<delete dir="./procesado/valid/IPAe" failonerror="false"/>
+	</target>
+        
+        <target depends="-post-init,-preprocesado" name="-guomi" if="GUOMI.false">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO GUOMI  !!!!!!!!!!!!!! </echo>
+		<delete dir="./procesado/com/guomi" failonerror="false"/>
+	</target>	
+
+        <target depends="-post-init,-preprocesado" name="-hurricane" if="HURRICANE.false">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO HURRICANE  !!!!!!!!!!!!!! </echo>
+		<delete dir="./procesado/hurricane" failonerror="false"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-md5" if="MD5.false">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO MD5!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/MD_MD5.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/MD_MD5_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-aes_gcm" if="AES_GCM.false">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO AES_GCM!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacardx/crypto/NormalCipherAEAD.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-ripemd160" if="RIPEMD160.false">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO RIPEMD!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/MD_RIPEMD160.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/MD_RIPEMD160_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-s224" unless="SHA_224">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO SHA_224!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/MD_SHA_224.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/MD_SHA_224_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-s256" unless="SHA_256">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO SHA_256!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/MD_SHA_256.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/MD_SHA_256_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-s384" unless="SHA_384">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO SHA_384!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/MD_SHA_384.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/MD_SHA_384_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-s512" unless="SHA_512">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO SHA_512!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/MD_SHA_512.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/MD_SHA_512_Shareable.java" failonerror="true"/>
+	</target>
+	
+	<target depends="-post-init,-preprocesado" name="-ecc" unless="ECC">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO ECC!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/NormalSignatureECDSA.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/ECKeyAgreement.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/ECPrivate.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/ECPublic.java" failonerror="true"/>
+	</target>
+	<target depends="-post-init,-preprocesado" name="-ecdsa" unless="ECDSA_SHA">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO ECDSA_SHA!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/ECDSA_SHA.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/ECDSA_SHA_Shareable.java" failonerror="true"/>
+	</target>
+	<target depends="-post-init,-preprocesado" name="-ecdsa224" unless="ECDSA_SHA_224">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO ECDSA_SHA224!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/ECDSA_SHA_224.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/ECDSA_SHA_224_Shareable.java" failonerror="true"/>
+	</target>
+	<target depends="-post-init,-preprocesado" name="-ecdsa256" unless="ECDSA_SHA_256">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO ECDSA_SHA256!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/ECDSA_SHA_256.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/ECDSA_SHA_256_Shareable.java" failonerror="true"/>
+	</target>
+	<target depends="-post-init,-preprocesado" name="-ecdsa384" unless="ECDSA_SHA_384">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO ECDSA_SHA384!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/ECDSA_SHA_384.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/ECDSA_SHA_384_Shareable.java" failonerror="true"/>
+	</target>
+	<target depends="-post-init,-preprocesado" name="-ecdsa512" unless="ECDSA_SHA_512">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO ECDSA_SHA512!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/ECDSA_SHA_512.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/ECDSA_SHA_512_Shareable.java" failonerror="true"/>
+	</target>
+	<target depends="-post-init,-preprocesado" name="-ecdh" unless="EC_ALG_KEYAGREEMENT">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO ECCKEYAGREEMENT!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/EC_SVDP_DH_KDF.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/EC_SVDP_DH_KDF_Shareable.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/EC_SVDP_DHC_KDF.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/EC_SVDP_DHC_KDF_Shareable.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/EC_SVDP_DH_PLAIN.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/EC_SVDP_DH_PLAIN_Shareable.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/EC_SVDP_DHC_PLAIN.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/EC_SVDP_DHC_PLAIN_Shareable.java" failonerror="true"/>
+	</target>
+	<target depends="-post-init,-preprocesado" name="-ecKa_305" unless="EC_ALG_KEYAGREEMENT_305">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO ECCKEYAGREEMENT_305!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/ECKeyParameters.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/EC_PACE_GM.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/EC_PACE_GM_Shareable.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/EC_SVDP_DH_PLAIN_XY.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/EC_SVDP_DH_PLAIN_XY_Shareable.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/EC_DH_PLAIN.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/EC_DH_PLAIN_Shareable.java" failonerror="true"/>
+	</target>
+	
+		<!-- Borrado de paquetes fuera de la compilacion -->
+	<target depends="-post-init,-preprocesado" name="-rsa" unless="RSA">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO RSA!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/NormalSignatureRSA.java" failonerror="true"/>
+		<delete file="./procesado/javacardx/crypto/NormalCipherRSA.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-rsapkcs1" unless="RSA_PKCS1">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO RSA_PKCS1!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacardx/crypto/RSA_PKCS1.java" failonerror="true"/>
+		<delete file="./procesado/javacardx/crypto/RSA_PKCS1_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-rsaoaep" unless="RSA_OAEP">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO RSA_OAEP!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacardx/crypto/RSA_OAEP.java" failonerror="true"/>
+		<delete file="./procesado/javacardx/crypto/RSA_OAEP_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-rsanp" unless="RSA_NOPAD">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO RSA_NOPAD!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacardx/crypto/RSA_NOPAD.java" failonerror="true"/>
+		<delete file="./procesado/javacardx/crypto/RSA_NOPAD_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-rsapss" unless="RSA_PSS">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO RSA_PSS!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/NormalSignatureRSA_PSS.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-rsaspkcs1" unless="RSA_SHA_PKCS1">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO RSA_SHA_PKCS1!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/RSA_SHA_PKCS1.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/RSA_SHA_PKCS1_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-rsamd5pkcs1" unless="RSA_MD5_PKCS1">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO RSA_MD5_PKCS1!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/RSA_MD5_PKCS1.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/RSA_MD5_PKCS1_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-rsas224pkcs1" unless="RSA_SHA_224_PKCS1">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO RSA_SHA_224_PKCS1!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/RSA_SHA_224_PKCS1.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/RSA_SHA_224_PKCS1_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-rsas256pkcs1" unless="RSA_SHA_256_PKCS1">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO RSA_SHA_256_PKCS1!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/RSA_SHA_256_PKCS1.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/RSA_SHA_256_PKCS1_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-rsas384pkcs1" unless="RSA_SHA_384_PKCS1">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO RSA_SHA_384_PKCS1!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/RSA_SHA_384_PKCS1.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/RSA_SHA_384_PKCS1_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-rsas512pkcs1" unless="RSA_SHA_512_PKCS1">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO RSA_SHA_512_PKCS1!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/RSA_SHA_512_PKCS1.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/RSA_SHA_512_PKCS1_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-rsasrfc2409" unless="RSA_SHA_RFC2409">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO RSA_SHA_RFC2409!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/RSA_SHA_RFC2409.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/RSA_SHA_RFC2409_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-rsamd5rfc2409" unless="RSA_MD5_RFC2409">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO RSA_MD5_RFC2409!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/RSA_MD5_RFC2409.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/RSA_MD5_RFC2409_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-rsaspkcs1pss" unless="RSA_SHA_PKCS1_PSS">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO RSA_SHA_PKCS1_PSS!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/RSA_SHA_PKCS1_PSS.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/RSA_SHA_PKCS1_PSS_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-rsamd5pkcs1pss" unless="RSA_MD5_PKCS1_PSS">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO RSA_MD5_PKCS1_PSS!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/RSA_MD5_PKCS1_PSS.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/RSA_MD5_PKCS1_PSS_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-rsas224pkcs1pss" unless="RSA_SHA_224_PKCS1_PSS">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO RSA_SHA_224_PKCS1_PSS!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/RSA_SHA_224_PKCS1_PSS.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/RSA_SHA_224_PKCS1_PSS_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-rsas256pkcs1pss" unless="RSA_SHA_256_PKCS1_PSS">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO RSA_SHA_256_PKCS1_PSS!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/RSA_SHA_256_PKCS1_PSS.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/RSA_SHA_256_PKCS1_PSS_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-rsas384pkcs1pss" unless="RSA_SHA_384_PKCS1_PSS">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO RSA_SHA_384_PKCS1_PSS!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/RSA_SHA_384_PKCS1_PSS.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/RSA_SHA_384_PKCS1_PSS_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-rsas512pkcs1pss" unless="RSA_SHA_512_PKCS1_PSS">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO RSA_SHA_512_PKCS1_PSS!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/RSA_SHA_512_PKCS1_PSS.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/RSA_SHA_512_PKCS1_PSS_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-rsasiso9796" unless="RSA_SHA_ISO9796">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO RSA_SHA_ISO9796!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/RSA_SHA_ISO9796.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/RSA_SHA_ISO9796_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-mr" unless="RSA_SHA_ISO9796_MR">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO RSA_SHA_ISO9796_MR!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/RSA_SHA_ISO9796_MR.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/RSA_SHA_ISO9796_MR_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-rsa_keys" unless="RSA_KEYS">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO RSA_KEYS!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/RSAPrivateCRT.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/RSAPrivate.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/RSAPublic.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-crc16_crc32" if="CRC16_CRC32.false">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO CRC16_CRC32!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/NormalChecksum.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/ShareableChecksum.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-aes" unless="AES">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO AES!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/AES.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/NormalSignatureAES.java" failonerror="true"/>
+		<delete file="./procesado/javacardx/crypto/NormalCipherAES.java" failonerror="true"/>
+	</target>
+
+
+	<target depends="-post-init,-preprocesado" name="-ab128cbcnp" unless="AES_BLOCK_128_CBC_NOPAD">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO AES_BLOCK_128_CBC_NOPAD!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacardx/crypto/AES_BLOCK_128_CBC_NOPAD.java" failonerror="true"/>
+		<delete file="./procesado/javacardx/crypto/AES_BLOCK_128_CBC_NOPAD_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-ab128ecbnp" unless="AES_BLOCK_128_ECB_NOPAD">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO AES_BLOCK_128_ECB_NOPAD!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacardx/crypto/AES_BLOCK_128_ECB_NOPAD.java" failonerror="true"/>
+		<delete file="./procesado/javacardx/crypto/AES_BLOCK_128_ECB_NOPAD_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-am128np" unless="AES_MAC_128_NOPAD">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO AES_MAC_128_NOPAD!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/AES_MAC_128_NOPAD.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/AES_MAC_128_NOPAD_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-acbcpkcs5" unless="AES_CBC_PKCS5">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO AES_CBC_PKCS5!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacardx/crypto/AES_CBC_PKCS5.java" failonerror="true"/>
+		<delete file="./procesado/javacardx/crypto/AES_CBC_PKCS5_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-aecbpkcs5" unless="AES_ECB_PKCS5">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO AES_ECB_PKCS5!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacardx/crypto/AES_ECB_PKCS5.java" failonerror="true"/>
+		<delete file="./procesado/javacardx/crypto/AES_ECB_PKCS5_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-acbciso9797m1" unless="AES_CBC_ISO9797_M1">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO AES_CBC_ISO9797_M1!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacardx/crypto/AES_CBC_ISO9797_M1.java" failonerror="true"/>
+		<delete file="./procesado/javacardx/crypto/AES_CBC_ISO9797_M1_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-acbciso9797m2" unless="AES_CBC_ISO9797_M2">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO AES_CBC_ISO9797_M2!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacardx/crypto/AES_CBC_ISO9797_M2.java" failonerror="true"/>
+		<delete file="./procesado/javacardx/crypto/AES_CBC_ISO9797_M2_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-aecbiso9797m1" unless="AES_ECB_ISO9797_M1">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO AES_ECB_ISO9797_M1!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacardx/crypto/AES_ECB_ISO9797_M1.java" failonerror="true"/>
+		<delete file="./procesado/javacardx/crypto/AES_ECB_ISO9797_M1_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-aecbiso9797m2" unless="AES_ECB_ISO9797_M2">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO AES_ECB_ISO9797_M2!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacardx/crypto/AES_ECB_ISO9797_M2.java" failonerror="true"/>
+		<delete file="./procesado/javacardx/crypto/AES_ECB_ISO9797_M2_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-hmac" unless="HMAC">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO HMAC!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/HMAC.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/NormalSignatureHMAC.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-hmacs1" unless="HMAC_SHA1">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO HMAC_SHA1!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/HMAC_SHA1.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/HMAC_SHA1_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-hmacs256" unless="HMAC_SHA_256">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO HMAC_SHA_256!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/HMAC_SHA_256.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/HMAC_SHA_256_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-hmacs384" unless="HMAC_SHA_384">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO HMAC_SHA_384!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/HMAC_SHA_384.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/HMAC_SHA_384_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-hmacs512" unless="HMAC_SHA_512">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO HMAC_SHA_512!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/HMAC_SHA_512.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/HMAC_SHA_512_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-hmacmd5" unless="HMAC_MD5">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO HMAC_MD5!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/HMAC_MD5.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/HMAC_MD5_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-dcbcnp" unless="DES_CBC_NOPAD">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO ALGORITMO DES_CBC_NOPAD!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacardx/crypto/DES_CBC_NOPAD.java" failonerror="true"/>
+		<delete file="./procesado/javacardx/crypto/DES_CBC_NOPAD_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-decbnp" unless="DES_ECB_NOPAD">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO ALGORITMO DES_ECB_NOPAD!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacardx/crypto/DES_ECB_NOPAD.java" failonerror="true"/>
+		<delete file="./procesado/javacardx/crypto/DES_ECB_NOPAD_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-dcbciso9797m1" unless="DES_CBC_ISO9797_M1">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO ALGORITMO DES_CBC_ISO9797_M1!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacardx/crypto/DES_CBC_ISO9797_M1.java" failonerror="true"/>
+		<delete file="./procesado/javacardx/crypto/DES_CBC_ISO9797_M1_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-dcbciso9797m2" unless="DES_CBC_ISO9797_M2">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO ALGORITMO DES_CBC_ISO9797_M2!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacardx/crypto/DES_CBC_ISO9797_M2.java" failonerror="true"/>
+		<delete file="./procesado/javacardx/crypto/DES_CBC_ISO9797_M2_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-decbiso9797m1" unless="DES_ECB_ISO9797_M1">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO ALGORITMO DES_ECB_ISO9797_M1!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacardx/crypto/DES_ECB_ISO9797_M1.java" failonerror="true"/>
+		<delete file="./procesado/javacardx/crypto/DES_ECB_ISO9797_M1_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-decbiso9797m2" unless="DES_ECB_ISO9797_M2">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO ALGORITMO DES_ECB_ISO9797_M2!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacardx/crypto/DES_ECB_ISO9797_M2.java" failonerror="true"/>
+		<delete file="./procesado/javacardx/crypto/DES_ECB_ISO9797_M2_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-dm4np" unless="DES_MAC4_NOPAD">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO ALGORITMO DES_MAC4_NOPAD!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/DES_MAC4_NOPAD.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/DES_MAC4_NOPAD.java_Shareable" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-dm8np" unless="DES_MAC8_NOPAD">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO ALGORITMO DES_MAC8_NOPAD!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/DES_MAC8_NOPAD.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/DES_MAC8_NOPAD_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-dm4iso9797m1" unless="DES_MAC4_ISO9797_M1">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO ALGORITMO DES_MAC4_ISO9797_M1!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/DES_MAC4_ISO9797_M1.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/DES_MAC4_ISO9797_M1_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-dm8iso9797m1" unless="DES_MAC8_ISO9797_M1">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO ALGORITMO DES_MAC8_ISO9797_M1!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/DES_MAC8_ISO9797_M1.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/DES_MAC8_ISO9797_M1_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-dm4iso9797m2" unless="DES_MAC4_ISO9797_M2">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO ALGORITMO DES_MAC4_ISO9797_M2!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/DES_MAC4_ISO9797_M2.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/DES_MAC4_ISO9797_M2_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-dm8iso9797m2" unless="DES_MAC8_ISO9797_M2">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO ALGORITMO DES_MAC8_ISO9797_M2!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/DES_MAC8_ISO9797_M2.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/DES_MAC8_ISO9797_M2_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-dm4iso97971m2" unless="DES_MAC4_ISO9797_1_M2_ALG3">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO ALGORITMO DES_MAC4_ISO9797_1_M2_ALG3!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/DES_MAC4_ISO9797_1_M2_ALG3.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/DES_MAC4_ISO9797_1_M2_ALG3_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-dm8iso97971m2" unless="DES_MAC8_ISO9797_1_M2_ALG3">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO ALGORITMO DES_MAC8_ISO9797_1_M2_ALG3!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/DES_MAC8_ISO9797_1_M2_ALG3.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/DES_MAC8_ISO9797_1_M2_ALG3_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-dm4pkcs5" unless="DES_MAC4_PKCS5">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO ALGORITMO DES_MAC4_PKCS5!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/DES_MAC4_PKCS5.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/DES_MAC4_PKCS5_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-dm8pkcs5" unless="DES_MAC8_PKCS5">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO ALGORITMO DES_MAC8_PKCS5!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/security/DES_MAC8_PKCS5.java" failonerror="true"/>
+		<delete file="./procesado/javacard/security/DES_MAC8_PKCS5_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-dcbcpkcs5" unless="DES_CBC_PKCS5">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO ALGORITMO DES_CBC_PKCS5!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacardx/crypto/DES_CBC_PKCS5.java" failonerror="true"/>
+		<delete file="./procesado/javacardx/crypto/DES_CBC_PKCS5_Shareable.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-decbpkcs5" unless="DES_ECB_PKCS5">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO ALGORITMO DES_ECB_PKCS5!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacardx/crypto/DES_ECB_PKCS5.java" failonerror="true"/>
+		<delete file="./procesado/javacardx/crypto/DES_ECB_PKCS5_Shareable.java" failonerror="true"/>
+	</target>
+	
+	<target depends="-post-init,-preprocesado, -javacard_service" name="-gp_contactless" unless="GPcontactless">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO DE PAQUETES GLOBALPLATFORM CONTACTLESS!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/javacard/framework/NormalGPCLRegistryEntry.java" failonerror="true"/>
+		<delete dir="./procesado/org/globalplatform/contactless" failonerror="false"/>
+
+	</target>
+		
+	<target depends="-post-init,-preprocesado, -javacard_service,-gp_contactless" name="-gp_contactless_true" if="GPcontactless">
+		<delete file="./procesado/javacard/framework/NormalGPRegistryEntry.java" failonerror="true"/>
+	</target>	
+	
+	<target depends="-post-init,-preprocesado, -javacard_service,-gp_contactless,-gp_contactless_true" name="-gp_22" unless="GP22">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO DE PAQUETES GLOBALPLATFORM v2.2.1!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/org/globalplatform/Personalization.java" failonerror="true"/>
+		<delete file="./procesado/org/globalplatform/SecureChannelx.java" failonerror="true"/>
+		<delete file="./procesado/org/globalplatform/SecureChannelx2.java" failonerror="true"/>
+		<delete file="./procesado/org/globalplatform/HTTPReportListener.java" failonerror="true"/>
+		<delete file="./procesado/org/globalplatform/HTTPAdministration.java" failonerror="true"/>
+		<delete file="./procesado/org/globalplatform/GPRegistryEntry.java" failonerror="true"/>
+		<delete file="./procesado/org/globalplatform/GlobalService.java" failonerror="true"/>
+		<delete file="./procesado/org/globalplatform/Authority.java" failonerror="true"/>
+		<delete file="./procesado/javacard/framework/NormalGPRegistryEntry.java" failonerror="true"/>
+		<delete dir="./procesado/org/globalplatform/openprocessor" failonerror="false"/>
+		<delete dir="./procesado/org/globalplatform/upgrade" failonerror="false"/>
+		<delete dir="./procesado/org/globalplatform/casd" failonerror="false"/>
+		<!--<delete dir="./procesado/org/globalplatform/casd_rsa" failonerror="false"/>-->
+		<delete dir="./procesado/internal" failonerror="false"/>
+		<delete dir="./procesado/sdUICC" failonerror="false"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado, -javacard_service,-gp_contactless,-gp_contactless_true, -gp_22" name="-gp_211" unless="GP211">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO DE PAQUETES GLOBALPLATFORM v2.1.1!!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/org/globalplatform/IssuerSecurityDomain.java" failonerror="true"/>
+		<delete file="./procesado/org/globalplatform/CVM_Class.java" failonerror="true"/>
+		
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO DE Instalador Remoto  !!!!!!!!!!!!!! </echo>
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<delete file="./procesado/mmar/applets/InstaladorRemoto.java" failonerror="false"/>
+	</target>
+
+	<target depends="-gp_211" name="-sin_apiGP" if="NoApiGP">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO DEL API GLOBALPLATFORM!!!!!!!!!!!!!! </echo>
+		<delete dir="./procesado/org/globalplatform" failonerror="true"/>
+		<delete dir="./procesado/internal" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado, -javacard_service,-gp_contactless,-gp_contactless_true, -gp_22" name="-casd" if="CASD.false">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO DEL CASD  !!!!!!!!!!!!!! </echo>
+		<delete dir="./procesado/org/globalplatform/casd" failonerror="false"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-sin_scp_81" if="SCP_81.false">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO SCP_81 !!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/org/globalplatform/openprocessor/Protocolo_81.java" failonerror="true"/>
+		<delete file="./procesado/org/globalplatform/openprocessor/NormalProtocolo_81.java" failonerror="true"/>
+		<delete file="./procesado/internal/NormalHTTPAdministration.java" failonerror="true"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-sd_am" if="SSD">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO SSD !!!!!!!!!!!!!! </echo>
+		<delete dir="./procesado/sd_am" failonerror="false"/>
+	</target>
+	
+	<!-- BORRADO PAQUETES Y CLASES DEL CATRE EN FUNCION DEL RELEASE UTILIZADO -->
+	<target depends="-post-init,-preprocesado" name="-release5_api" unless="API_REL6_CATRE"  >
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO DE PAQUETES UICC API  !!!!!!!!!!!!!! </echo>
+		<delete dir="./procesado/uicc/access" failonerror="false"/>
+		<delete dir="./procesado/uicc/connection" failonerror="false"/>
+		<delete dir="./procesado/uicc/hci" failonerror="false"/>
+		<delete dir="./procesado/uicc/isim" failonerror="false"/>
+		<delete dir="./procesado/uicc/scws" failonerror="false"/>
+		<delete dir="./procesado/uicc/system" failonerror="false"/>
+		<delete dir="./procesado/uicc/toolkit" failonerror="false"/>
+		<delete dir="./procesado/uicc/usim" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/AdminFileView_Class.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassBERTLVEditHandler.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassBERTLVViewHandler.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassBIPLink.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassCardEmulationMessage.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassCardEmulationService.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassConnection.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassConnectionClosed.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassConnectivityMessage.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassConnectivityService.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassDataReceived.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassEditHandler.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassEnvelopeHandler.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassEnvelopeResponseHandler.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassEvent.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassGeoLocation.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassGeoLocationInfo.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassHCIMessage.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassHCIService.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassHttpRequest.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassHttpResponse.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassProactiveHandler.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassProactiveResponseHandler.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassReaderMessage.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassReaderService.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassToolkitRegistry.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassUICCTransportLink.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassUICCTransportLinkDisconnected.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassUSATEnvelopeHandler.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassViewHandler.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/FileView_Class.java" failonerror="false"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-release6_api" unless="API_REL7_CATRE">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO DE PAQUETES UICC API  !!!!!!!!!!!!!! </echo>
+		<delete dir="./procesado/uicc/access/bertlvfile" failonerror="false"/>
+		<delete dir="./procesado/uicc/usim/geolocation" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassGeoLocation.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassGeoLocationInfo.java" failonerror="false"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-release7_api" unless="API_REL8_CATRE">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO DE PAQUETES UICC API  !!!!!!!!!!!!!! </echo>
+		<delete dir="./procesado/uicc/usim/geolocation" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassGeoLocation.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassGeoLocationInfo.java" failonerror="false"/>
+	</target>
+	
+	 <target depends="-post-init,-preprocesado" name="-release12_M2M_api" unless="API_REL12_M2M_CATRE">
+      <!-- Borrado de paquetes fuera de la compilacion -->
+      <echo> ¡¡¡¡¡¡¡¡¡  BORRADO DE PAQUETES UICC API  !!!!!!!!!!!!!! </echo>
+      <delete dir="./procesado/uicc/services" failonerror="false"/>
+   </target>
+    
+    <target depends="-post-init,-preprocesado" name="-release12_api" unless="API_REL12_CATRE">
+      <!-- Borrado de paquetes fuera de la compilacion -->
+      <echo> ¡¡¡¡¡¡¡¡¡  BORRADO DE PAQUETES UICC API  !!!!!!!!!!!!!! </echo>
+      <delete dir="./procesado/uicc/services" failonerror="false"/>
+      <delete file="./procesado/uicc/system/ServiceConstants.java" failonerror="false"/>
+    </target>
+    
+     <target depends="-post-init,-preprocesado" name="-release15_api" unless="API_REL15_CATRE">
+      <!-- Borrado de paquetes fuera de la compilacion -->
+      <echo> ¡¡¡¡¡¡¡¡¡  BORRADO DE PAQUETES UICC API  !!!!!!!!!!!!!! </echo>
+      <delete dir="./procesado/uicc/usim/suci" failonerror="false"/>
+      <delete file="./procesado/uicc/usim/suci/SUCICalculator.java" failonerror="false"/>
+      <delete file="./procesado/uicc/usim/suci/SUCIException.java" failonerror="false"/>
+      <delete file="./procesado/uicc/usim/suci/SUCIRegistry.java" failonerror="false"/>
+    </target>
+    
+	<!-- FIN BORRADO PAQUETES Y CLASES DEL CATRE EN FUNCION DEL RELEASE UTILIZADO -->
+
+	<!-- BORRADO PAQUETE GEOLOCATION -->
+	<target depends="-post-init,-preprocesado" name="-geolocation_api" if="GEOLOCATION.false">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO DEL PAQUETE GEOLOCATION  !!!!!!!!!!!!!! </echo>
+		<delete dir="./procesado/uicc/usim/geolocation" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassGeoLocation.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassGeoLocationInfo.java" failonerror="false"/>
+	</target>
+	
+	<target depends="-post-init,-preprocesado" name="-geolocation_api_rel13" if="GEOLOCATION_REL13.false">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO DEL PAQUETE GEOLOCATION  !!!!!!!!!!!!!! </echo>
+		<delete file="./procesado/uicc/usim/geolocation/GeoLocationEventListener.java" failonerror="false"/>
+	</target>
+	<!-- FIN BORRADO PAQUETE GEOLOCATION -->
+	
+	<target depends="-post-init,-preprocesado" name="-deleteISIM" if="ISIM.false">
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO DE ISIM  !!!!!!!!!!!!!! </echo>
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<delete dir="./procesado/uicc/isim/" failonerror="false"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-deleteToolkitTest" if="TOOLKIT_TEST.false">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO EXTERNAL  !!!!!!!!!!!!!! </echo>
+		<delete dir="./procesado/uicc/toolkit/test" failonerror="false"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-deleteELF_Upgrade" if="ELF_UPGRADE.false">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO EXTERNAL  !!!!!!!!!!!!!! </echo>
+		<delete dir="./procesado/org/globalplatform/upgrade" failonerror="false"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-deleteCATTP" unless="CAT_TP">
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO DE CATTP  !!!!!!!!!!!!!! </echo>
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<delete file="./procesado/mmar/applets/CatTpTimer.java" failonerror="false"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-deleteCATTPAPI" unless="CATTP_API">
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO DE CATTP API  !!!!!!!!!!!!!! </echo>
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<delete dir="./procesado/uicc/connection/" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassBIPLink.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassConnection.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassConnectionClosed.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassDataReceived.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassEvent.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassUICCTransportLink.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassUICCTransportLinkDisconnected.java" failonerror="false"/>
+	</target>
+
+   <target depends="-post-init,-preprocesado" name="-deleteCATTPAPI_REL11" unless="CATTP_API_REL11">
+       <echo> ¡¡¡¡¡¡¡¡¡  BORRADO DE CATTP API  REL 11!!!!!!!!!!!!!! </echo>
+        <!-- Borrado de paquetes fuera de la compilacion -->
+        <delete file="./procesado/uicc/cat_re/ClassSCP81Connection.java" failonerror="false"/>
+        <delete file="./procesado/uicc/cat_re/ClassSCP81ConnectionStatus.java" failonerror="false"/>
+   </target>
+
+	<target depends="-post-init,-preprocesado" name="-deleteSCWS" if="SCWS.false">
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO DE SCWS  !!!!!!!!!!!!!! </echo>
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<delete dir="./procesado/uicc/scws/" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassHttpRequest.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassHttpResponse.java" failonerror="false"/>
+		<delete file="./procesado/mmar/applets/Scws.java" failonerror="false"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-deleteDENATRAN" if="DENATRAN.false">
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO DE DENATRAN  !!!!!!!!!!!!!! </echo>
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<delete file="./procesado/uicc/utilremoto/InternalServices.java" failonerror="false"/>
+	</target>
+
+        <target depends="-post-init,-preprocesado" name="-deleteAPI_SUSPEND_MECHANISM" if="API_SUSPEND_MECHANISM.false">
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO DE API_SUSPEND_MECHANISM  !!!!!!!!!!!!!! </echo>
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<delete dir="./procesado/uicc/suspendresume/" failonerror="false"/>
+		<delete file="./procesado/uicc/suspendresume/SuspendConstants.java" failonerror="false"/>
+		<delete file="./procesado/uicc/suspendresume/SuspendException.java" failonerror="false"/>
+		<delete file="./procesado/uicc/suspendresume/SuspendMechanism.java" failonerror="false"/>		
+		<delete file="./procesado/uicc/suspendresume/SuspendUtil.java" failonerror="false"/>
+	</target>
+        
+	<target depends="-post-init,-preprocesado" name="-deleteHCI" if="HCI.false">
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO DE HCI  !!!!!!!!!!!!!! </echo>
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<delete dir="./procesado/uicc/hci/" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassHCIMessage.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassHCIService.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassCardEmulationMessage.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassCardEmulationService.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassConnectivityMessage.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassConnectivityService.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassReaderMessage.java" failonerror="false"/>
+		<delete file="./procesado/uicc/cat_re/ClassReaderService.java" failonerror="false"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-deleteWIB" if="WIB.false">
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO DE WIB  !!!!!!!!!!!!!! </echo>
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<delete file="./procesado/mmar/applets/Wib13_1.java" failonerror="false"/>
+		<delete file="./procesado/mmar/applets/Wib13_2.java" failonerror="false"/>
+	</target>
+
+	<target depends="-post-init,-preprocesado" name="-deleteToolKitFrameworkUtil" if="DELETE_TOOLKIT_FWK_UTIL.false">
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO DE ToolkitFrameworkUtil  !!!!!!!!!!!!!! </echo>
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<delete file="./procesado/uicc/utilremoto/ToolkitFrameworkUtil.java" failonerror="false"/>
+	</target>
+	
+	<target depends="-post-init,-preprocesado" name="-deleteNetworkAttachment" if="NETWORK_ATTACHMENT.false">
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO DE NETWORK ATTACHMENT  !!!!!!!!!!!!!! </echo>
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<delete file="./procesado/mmar/applets/Network_Attachment_Applet.java" failonerror="false"/>
+	</target>
+	
+	<target depends="-post-init,-preprocesado" name="-deleteStrongBox" if="STRONGBOX.false">
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO DE STRONGBOX  !!!!!!!!!!!!!! </echo>
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<delete file="./procesado/uicc/utilremoto/StrongboxNative.java" failonerror="false"/>
+	</target>
+
+	<target name="-deps-jar-init" unless="built-jar.properties">
+		<property location="${build.dir}/built-jar.properties" name="built-jar.properties"/>
+		<delete file="${built-jar.properties}" quiet="true"/>
+	</target>
+	<target if="already.built.jar.${basedir}" name="-warn-already-built-jar">
+		<echo level="warn" message="Cycle detected: JavaCardAPI was already built"/>
+	</target>
+	<target depends="init,-deps-jar-init" name="deps-jar" unless="no.deps">
+		<mkdir dir="${build.dir}"/>
+		<touch file="${built-jar.properties}" verbose="false"/>
+		<property file="${built-jar.properties}" prefix="already.built.jar."/>
+		<antcall target="-warn-already-built-jar"/>
+		<propertyfile file="${built-jar.properties}">
+			<entry key="${basedir}" value=""/>
+		</propertyfile>
+	</target>
+	<target depends="init,-check-automatic-build,-clean-after-automatic-build" name="-verify-automatic-build"/>
+	<target depends="init" name="-check-automatic-build">
+		<available file="${build.classes.dir}/.netbeans_automatic_build" property="netbeans.automatic.build"/>
+	</target>
+	<target depends="init" if="netbeans.automatic.build" name="-clean-after-automatic-build">
+		<antcall target="clean"/>
+	</target>
+	<target depends="init,deps-jar" name="-pre-pre-compile">
+		<mkdir dir="${build.classes.dir}"/>
+	</target>
+	<target name="-pre-compile">
+		<!-- Empty placeholder for easier customization. -->
+		<!-- You can override this target in the ../build.xml file. -->
+	</target>
+	<target if="do.depend.true" name="-compile-depend">
+		<pathconvert property="build.generated.subdirs">
+			<dirset dir="${build.generated.sources.dir}" erroronmissingdir="false">
+				<include name="*"/>
+			</dirset>
+		</pathconvert>
+		<j2seproject3:depend srcdir="${src.dir}:${build.generated.subdirs}"/>
+	</target>
+	<target depends="init,deps-jar,-pre-pre-compile,-pre-compile,-compile-depend" if="have.sources" name="-do-compile">
+		<j2seproject3:javac gensrcdir="${build.generated.sources.dir}"/>
+		<copy todir="${build.classes.dir}">
+			<fileset dir="${src.dir}" excludes="${build.classes.excludes},${excludes}" includes="${includes}"/>
+		</copy>
+	</target>
+	<target name="-post-compile">
+		<!-- Empty placeholder for easier customization. -->
+		<!-- You can override this target in the ../build.xml file. -->
+
+		<dirname file="${dist.jar}" property="dist.jar.dir"/>
+		<delete dir="${dist.jar.dir}" failonerror="false"/>
+		<mkdir dir="${dist.jar.dir}"/>
+		<mkdir dir="${apidir}"/>
+
+		<echo> ¡¡¡¡¡¡¡¡¡  CONVIRTIENDO  !!!!!!!!!!!!!! </echo>
+
+
+		<echo>   Convertir mmar.nativojc   </echo>
+		<exec executable="${convertdir}/converter.bat">
+
+			<arg line="-v" />
+			<!--arg line="-Xdebug" /-->
+			<arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}'" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-i" />
+			<arg line="-useproxyclass" />
+			<arg line="mmar.nativojc 0x4D:0x2E:0x4D:0x41:0x52:0x00:0x00:0x03 1.0"/>
+
+		</exec>
+		<rename  src="${apidir}/mmar/nativojc/javacard/nativojc.cap" dest="${apidir}/mmar/nativojc/javacard/nativojc.zip" />
+		<unzip src="${apidir}/mmar/nativojc/javacard/nativojc.zip" dest="${apidir}"/>
+
+		<echo>   Convertir mmar.nativo   </echo>
+		<exec executable="${convertdir}/converter.bat">
+
+			<arg line="-v" />
+			<!--arg line="-Xdebug" /-->
+			<arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}'" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-useproxyclass" />
+			<arg line="-i" />
+			<arg line="mmar.nativo 0x4D:0x2E:0x4D:0x41:0x52:0x00:0x00:0x02 1.0"/>
+
+		</exec>
+		<rename  src="${apidir}/mmar/nativo/javacard/nativo.cap" dest="${apidir}/mmar/nativo/javacard/nativo.zip" />
+		<unzip src="${apidir}/mmar/nativo/javacard/nativo.zip" dest="${apidir}"/>
+
+		<echo>   Convertir javacard.framework   </echo>
+		<exec executable="${convertdir}/converter.bat">
+
+			<arg line="-v" />
+			<!--arg line="-Xdebug" /-->
+			<arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-exportmap" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-useproxyclass" />
+            <arg line="javacard.framework 0xA0:0x00:0x00:0x00:0x62:0x01:0x01 1.6"/>
+		</exec>
+		<rename  src="${apidir}/javacard/framework/javacard/framework.cap" dest="${apidir}/javacard/framework/javacard/framework.zip" />
+		<unzip src="${apidir}/javacard/framework/javacard/framework.zip" dest="${apidir}"/>
+
+
+		<!--echo>   Convertir javacard.framework.service   </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" />
+			<arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-exportmap" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-useproxyclass" />
+			<arg line="javacard.framework.service 0xA0:0x00:0x00:0x00:0x62:0x01:0x01:0x01 1.0"/>
+		</exec>
+		<rename  src="${apidir}/javacard/framework/service/javacard/service.cap" dest="${apidir}/javacard/framework/service/javacard/service.zip" />
+		<unzip src="${apidir}/javacard/framework/service/javacard/service.zip" dest="${apidir}"/-->
+
+
+		<echo>    Convertir javacard.security     </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" />
+			<!--arg line="-Xdebug" /-->
+			<arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-exportmap" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-useproxyclass" />
+      <arg line="javacard.security 0xA0:0x00:0x00:0x00:0x62:0x01:0x02 1.6"/>
+		</exec>
+		<rename  src="${apidir}/javacard/security/javacard/security.cap" dest="${apidir}/javacard/security/javacard/security.zip" />
+		<unzip src="${apidir}/javacard/security/javacard/security.zip" dest="${apidir}"/>
+
+
+		<echo>    Convertir javacardx.crypto     </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" />
+			<!--arg line="-Xdebug" /-->
+			<arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-exportmap" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-useproxyclass" />
+            <arg line="javacardx.crypto 0xA0:0x00:0x00:0x00:0x62:0x02:0x01 1.6"/>
+		</exec>
+		<rename  src="${apidir}/javacardx/crypto/javacard/crypto.cap" dest="${apidir}/javacardx/crypto/javacard/crypto.zip" />
+		<unzip src="${apidir}/javacardx/crypto/javacard/crypto.zip" dest="${apidir}"/>
+
+
+		<!--echo>   Convertir javacardx.external   </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" />
+			<arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-exportmap" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-i" />
+			<arg line="-useproxyclass" />
+			<arg line="javacardx.external 0xA0:0x00:0x00:0x00:0x62:0x02:0x03 1.0"/>
+		</exec>
+		<rename  src="${apidir}/javacardx/external/javacard/external.cap" dest="${apidir}/javacardx/external/javacard/external.zip" />
+		<unzip src="${apidir}/javacardx/external/javacard/external.zip" dest="${apidir}"/-->  
+
+
+		<echo>   Convertir javacardx.framework.util.intx   </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" />
+			<arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-exportmap" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-i" />
+			<arg line="-useproxyclass" />
+			<arg line="javacardx.framework.util.intx 0xA0:0x00:0x00:0x00:0x62:0x02:0x08:0x01:0x01 1.0"/>
+		</exec>
+		<rename  src="${apidir}/javacardx/framework/util/intx/javacard/intx.cap" dest="${apidir}/javacardx/framework/util/intx/javacard/intx.zip" />
+		<unzip src="${apidir}/javacardx/framework/util/intx/javacard/intx.zip" dest="${apidir}"/>
+ 
+		<!--echo>   Convertir valid.EOL   </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" /-->
+			<!--arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-i" />
+			<arg line="-useproxyclass" />
+			<arg line="valid.EOL 0x56:0x41:0x4C:0x49:0x44:0x2E:0x45:0x4F:0x4C 2.2"/>
+		</exec-->
+		<!--rename  src="${apidir}/valid/EOL/javacard/EOL.cap" dest="${apidir}/valid/EOL/javacard/EOL.zip" />
+		<unzip src="${apidir}/valid/EOL/javacard/EOL.zip" dest="${apidir}"/--> 
+
+		
+		<!--echo>   Convertir valid.DSTimer   </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" />
+			<arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-i" />
+			<arg line="-useproxyclass" />
+			<arg line="valid.DSTimer 0x56:0x41:0x4C:0x49:0x44:0x2E:0x44:0x53:0x54:0x49:0x4D:0x45:0x52 1.0"/>
+		</exec>
+		<rename  src="${apidir}/valid/DSTimer/javacard/DSTimer.cap" dest="${apidir}/valid/DSTimer/javacard/DSTimer.zip" />
+		<unzip src="${apidir}/valid/DSTimer/javacard/DSTimer.zip" dest="${apidir}"/--> 
+
+                <!-- echo>    Convertir hurricane      </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" /-->
+			<!--arg line="-Xdebug" /-->
+			<!--arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-exportmap" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-i" />
+			<arg line="-useproxyclass" />
+			<arg line="hurricane 0xF2:0x12:0x34:0x56:0x70:0x89:0x01:0x02 1.2"/>
+		</exec>
+		<rename  src="${apidir}/hurricane/javacard/hurricane.cap" dest="${apidir}/hurricane/javacard/hurricane.zip" />
+		<unzip src="${apidir}/hurricane/javacard/hurricane.zip" dest="${apidir}"/-->
+
+		<echo>    Convertir org.globalplatform.openprocessor     </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" />
+			<!--arg line="-Xdebug" /-->
+			<arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-useproxyclass" />
+			<arg line="org.globalplatform.openprocessor 0x4D:0x2E:0x4D:0x41:0x52:0x03:0x03:0x03 1.0"/>
+		</exec>
+		<rename  src="${apidir}/org/globalplatform/openprocessor/javacard/openprocessor.cap" dest="${apidir}/org/globalplatform/openprocessor/javacard/openprocessor.zip" />
+		<unzip src="${apidir}/org/globalplatform/openprocessor/javacard/openprocessor.zip" dest="${apidir}"/>
+		
+        <echo>    Convertir org.globalplatform.upgrade     </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" />
+			<!--arg line="-Xdebug" /-->
+			<arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-useproxyclass" />
+			<arg line="org.globalplatform.upgrade 0xA0:0x00:0x00:0x01:0x51:0x07 1.0"/>
+		</exec>
+		<rename  src="${apidir}/org/globalplatform/upgrade/javacard/upgrade.cap" dest="${apidir}/org/globalplatform/upgrade/javacard/upgrade.zip" />
+		<unzip src="${apidir}/org/globalplatform/upgrade/javacard/upgrade.zip" dest="${apidir}"/>
+                
+		<echo>    Convertir org.globalplatform     </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" />
+			<!--arg line="-Xdebug" /-->
+			<arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-exportmap" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-useproxyclass" />
+			<arg line="org.globalplatform 0xA0:0x00:0x00:0x01:0x51:0x00 1.6"/>
+		</exec>
+		<rename  src="${apidir}/org/globalplatform/javacard/globalplatform.cap" dest="${apidir}/org/globalplatform/javacard/globalplatform.zip" />
+		<unzip src="${apidir}/org/globalplatform/javacard/globalplatform.zip" dest="${apidir}"/>
+
+		<!--echo>    Convertir org.mifare4mobile.hostinterface     </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" />
+			<arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-exportmap" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-useproxyclass" />
+			<arg line="org.mifare4mobile.hostinterface 0xA0:0x0:0x0:0x3:0x96:0x4D:0x34:0x4D:0x30 2.2"/>
+		</exec>
+		<rename  src="${apidir}/org/mifare4mobile/hostinterface/javacard/hostinterface.cap" dest="${apidir}/org/mifare4mobile/hostinterface/javacard/hostinterface.zip" />
+		<unzip src="${apidir}/org/mifare4mobile/hostinterface/javacard/hostinterface.zip" dest="${apidir}"/-->
+
+		<echo>    Convertir uicc.utilremoto     </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" />
+			<!--arg line="-Xdebug" /-->
+			<arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-useproxyclass" />
+			<arg line="uicc.utilremoto 0x4D:0x2E:0x4D:0x41:0x52:0x00:0x01:0x02 1.3"/>
+		</exec>
+		<rename  src="${apidir}/uicc/utilremoto/javacard/utilremoto.cap" dest="${apidir}/uicc/utilremoto/javacard/utilremoto.zip" />
+		<unzip src="${apidir}/uicc/utilremoto/javacard/utilremoto.zip" dest="${apidir}"/>
+
+		
+		<!--echo>    Convertir uicc.toolkit.test      </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" /-->
+			<!--arg line="-Xdebug"/-->
+			<!--arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-exportmap" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-useproxyclass" />
+			<arg line="uicc.toolkit.test 0xA0:0x00:0x00:0x00:0x87:0x10:0x05:0xFF:0xFF:0xFF:0xFF:0x89:0x13:0x50:0x00:0x00 1.0"/>
+		</exec>
+		<rename  src="${apidir}/uicc/toolkit/test/javacard/test.cap" dest="${apidir}/uicc/toolkit/test/javacard/test.zip" />
+		<unzip src="${apidir}/uicc/toolkit/test/javacard/test.zip" dest="${apidir}"/-->
+	
+
+		<echo>    Convertir uicc.cat_re     </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" />
+			<!--arg line="-Xdebug" /-->
+			<arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-i" />
+			<arg line="-useproxyclass" />
+			<arg line="uicc.cat_re 0x4D:0x2E:0x4D:0x41:0x52:0x00:0x01:0x01 1.0"/>
+		</exec>
+		<rename  src="${apidir}/uicc/cat_re/javacard/cat_re.cap" dest="${apidir}/uicc/cat_re/javacard/cat_re.zip" />
+		<unzip src="${apidir}/uicc/cat_re/javacard/cat_re.zip" dest="${apidir}"/>
+
+		<!--echo>    Convertir org.globalplatform.contactless     </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" /-->
+			<!--arg line="-Xdebug" /-->
+			<!--arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-exportmap" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-useproxyclass" />
+			<arg line="org.globalplatform.contactless 0xA0:0x00:0x00:0x01:0x51:0x02 1.2"/>
+		</exec>
+		<rename  src="${apidir}/org/globalplatform/contactless/javacard/contactless.cap" dest="${apidir}/org/globalplatform/contactless/javacard/contactless.zip" />
+		<unzip src="${apidir}/org/globalplatform/contactless/javacard/contactless.zip" dest="${apidir}"/-->
+
+
+		<!--echo>    Convertir casd     </echo>
+	<exec executable="${convertdir}\converter.bat">
+		<arg line="-v" /-->
+		<!--arg line="-Xdebug" /-->
+		<!--arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-i" />
+			<arg line="-useproxyclass" />
+			<arg line="-applet 0xA0:0x00:0x00:0x01:0x51:0x53:0x50:0x43:0x41:0x53:0x44:0x00 CASD"/>
+			<arg line="org.globalplatform.casd 0xA0:0x00:0x00:0x01:0x51:0x53:0x50:0x43:0x41:0x53:0x44 1.0"/>
+		</exec>
+		<rename  src="${apidir}/org/globalplatform/casd/javacard/casd.cap" dest="${apidir}/org/globalplatform/casd/javacard/internal.zip" />
+		<unzip src="${apidir}/org/globalplatform/casd/javacard/internal.zip" dest="${apidir}"/-->
+
+		
+		<echo>    Convertir internal     </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" />
+			<!--arg line="-Xdebug" /-->
+			<arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-i" />
+			<arg line="-useproxyclass" />
+			<arg line="-applet 0xA0:0x00:0x00:0x05:0x59:0x10:0x10:0xFF:0xFF:0xFF:0xFF:0x89:0x00:0x00:0x0E:0x00 ISDx"/> <!--ISDR, ECASD-->
+			<!--arg line="-applet 0xA0:0x00:0x00:0x01:0x51:0x00:0x00:0x00 MNOSD"/--> <!--MNOSD-->
+			<!--arg line="-applet 0xA0:0x00:0x00:0x01:0x51:0x00:0x00:0xB2:0x01:0x00 ISDremoto"/-->
+			<arg line="internal 0xA0:0x00:0x00:0x05:0x59:0x10:0x10:0xFF:0xFF:0xFF:0xFF:0x89:0x00:0x00:0x0D:0x00 1.0"/>
+		</exec>
+		<rename  src="${apidir}/internal/javacard/internal.cap" dest="${apidir}/internal/javacard/internal.zip" />
+		<unzip src="${apidir}/internal/javacard/internal.zip" dest="${apidir}"/>
+
+		<echo>    Convertir SSD-CASD    </echo>
+		<exec executable="${convertdir}\converter.bat">
+			<arg line="-v" />
+			<!--arg line="-Xdebug" /-->
+			<arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-i" />
+			<arg line="-useproxyclass" />
+			<arg line="-applet 0xA0:0x00:0x00:0x01:0x51:0x53:0x50:0x41 SDx"/>
+			<arg line="-applet 0xA0:0x00:0x00:0x01:0x51:0x53:0x50:0x43:0x41:0x53:0x44:0x00 CASD"/>
+			<arg line="sd_am 0xA0:0x00:0x00:0x01:0x51:0x53:0x50 1.0"/>
+		</exec>
+		<rename  src="${apidir}/sd_am/javacard/sd_am.cap" dest="${apidir}/sd_am/javacard/sd_am.zip" />
+		<unzip src="${apidir}/sd_am/javacard/sd_am.zip" dest="${apidir}"/>
+
+
+		<echo>    Convertir sim.access     </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" />
+			<!--arg line="-Xdebug" /-->
+			<arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-exportmap" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-useproxyclass" />
+			<arg line="sim.access 0xA0:0x00:0x00:0x00:0x09:0x00:0x03:0xFF:0xFF:0xFF:0xFF:0x89:0x10:0x71:0x00:0x01 2.2"/>
+		</exec>
+		<rename  src="${apidir}/sim/access/javacard/access.cap" dest="${apidir}/sim/access/javacard/access.zip" />
+		<unzip src="${apidir}/sim/access/javacard/access.zip" dest="${apidir}"/>
+
+
+		<echo>    Convertir sim.toolkit     </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" />
+			<!--arg line="-Xdebug" /-->
+			<arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-exportmap" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-useproxyclass" />
+			<arg line="sim.toolkit 0xA0:0x00:0x00:0x00:0x09:0x00:0x03:0xFF:0xFF:0xFF:0xFF:0x89:0x10:0x71:0x00:0x02 2.6"/>
+		</exec>
+		<rename  src="${apidir}/sim/toolkit/javacard/toolkit.cap" dest="${apidir}/sim/toolkit/javacard/toolkit.zip" />
+		<unzip src="${apidir}/sim/toolkit/javacard/toolkit.zip" dest="${apidir}"/>
+
+
+		<echo>    Convertir uicc.access     </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" />
+			<!--arg line="-Xdebug" /-->
+			<arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-exportmap" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-useproxyclass" />
+			<arg line="uicc.access 0xA0:0x00:0x00:0x00:0x09:0x00:0x05:0xFF:0xFF:0xFF:0xFF:0x89:0x11:0x00:0x00:0x00 1.2"/>
+		</exec>
+		<rename  src="${apidir}/uicc/access/javacard/access.cap" dest="${apidir}/uicc/access/javacard/access.zip" />
+		<unzip src="${apidir}/uicc/access/javacard/access.zip" dest="${apidir}"/>
+
+
+		<echo>    Convertir uicc.access.bertlvfile     </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" />
+			<!--arg line="-Xdebug" /-->
+			<arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-exportmap" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-i" />
+			<arg line="-useproxyclass" />
+			<arg line="uicc.access.bertlvfile 0xA0:0x00:0x00:0x00:0x09:0x00:0x05:0xFF:0xFF:0xFF:0xFF:0x89:0x11:0x02:0x00:0x00 1.0"/>
+		</exec>
+		<rename  src="${apidir}/uicc/access/bertlvfile/javacard/bertlvfile.cap" dest="${apidir}/uicc/access/bertlvfile/javacard/bertlvfile.zip" />
+		<unzip src="${apidir}/uicc/access/bertlvfile/javacard/bertlvfile.zip" dest="${apidir}"/>
+
+
+		<echo>    Convertir uicc.access.fileadministration     </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" />
+			<!--arg line="-Xdebug" /-->
+			<arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-exportmap" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-useproxyclass" />
+			<arg line="uicc.access.fileadministration 0xA0:0x00:0x00:0x00:0x09:0x00:0x05:0xFF:0xFF:0xFF:0xFF:0x89:0x11:0x01:0x00:0x00 1.0"/>
+		</exec>
+		<rename  src="${apidir}/uicc/access/fileadministration/javacard/fileadministration.cap" dest="${apidir}/uicc/access/fileadministration/javacard/fileadministration.zip" />
+		<unzip src="${apidir}/uicc/access/fileadministration/javacard/fileadministration.zip" dest="${apidir}"/>
+
+
+		<echo>    Convertir uicc.connection      </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" />
+			<!--arg line="-Xdebug" /-->
+			<arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-exportmap" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-i" />
+			<arg line="-useproxyclass" />
+			<arg line="uicc.connection 0xA0:0x00:0x00:0x00:0x09:0x00:0x05:0xFF:0xFF:0xFF:0xFF:0x89:0x15:0x00:0x00:0x00 1.0"/>
+		</exec>
+		<rename  src="${apidir}/uicc/connection/javacard/connection.cap" dest="${apidir}/uicc/connection/javacard/connection.zip" />
+		<unzip src="${apidir}/uicc/connection/javacard/connection.zip" dest="${apidir}"/>
+
+
+		<!--echo>    Convertir uicc.hci.framework      </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" /-->
+			<!--arg line="-Xdebug" /-->
+			<!--arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-exportmap" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-useproxyclass" />
+			<arg line="uicc.hci.framework 0xA0:0x00:0x00:0x00:0x09:0x00:0x05:0xFF:0xFF:0xFF:0xFF:0x89:0x16:0x01:0x00:0x00 1.0"/>
+		</exec>
+		<rename  src="${apidir}/uicc/hci/framework/javacard/framework.cap" dest="${apidir}/uicc/hci/framework/javacard/framework.zip" />
+		<unzip src="${apidir}/uicc/hci/framework/javacard/framework.zip" dest="${apidir}"/-->
+
+
+		<!--echo>    Convertir uicc.hci.services.cardemulation      </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" /-->
+			<!--arg line="-Xdebug" /-->
+			<!--arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-exportmap" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-useproxyclass" />
+			<arg line="uicc.hci.services.cardemulation 0xA0:0x00:0x00:0x00:0x09:0x00:0x05:0xFF:0xFF:0xFF:0xFF:0x89:0x16:0x02:0x01:0x00 1.0"/>
+		</exec>
+		<rename  src="${apidir}/uicc/hci/services/cardemulation/javacard/cardemulation.cap" dest="${apidir}/uicc/hci/services/cardemulation/javacard/cardemulation.zip" />
+		<unzip src="${apidir}/uicc/hci/services/cardemulation/javacard/cardemulation.zip" dest="${apidir}"/-->
+
+
+		<!--echo>    Convertir uicc.hci.services.connectivity      </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" /-->
+			<!--arg line="-Xdebug" /-->
+			<!--arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-exportmap" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-useproxyclass" />
+			<arg line="uicc.hci.services.connectivity 0xA0:0x00:0x00:0x00:0x09:0x00:0x05:0xFF:0xFF:0xFF:0xFF:0x89:0x16:0x02:0x02:0x00 1.0"/>
+		</exec>
+		<rename  src="${apidir}/uicc/hci/services/connectivity/javacard/connectivity.cap" dest="${apidir}/uicc/hci/services/connectivity/javacard/connectivity.zip" />
+		<unzip src="${apidir}/uicc/hci/services/connectivity/javacard/connectivity.zip" dest="${apidir}"/-->
+
+
+		<!--echo>    Convertir uicc.hci.services.readermode      </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" /-->
+			<!--arg line="-Xdebug" /-->
+			<!--arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-exportmap" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-useproxyclass" />
+			<arg line="uicc.hci.services.readermode 0xA0:0x00:0x00:0x00:0x09:0x00:0x05:0xFF:0xFF:0xFF:0xFF:0x89:0x16:0x02:0x03:0x00 1.0"/>
+		</exec>
+		<rename  src="${apidir}/uicc/hci/services/readermode/javacard/readermode.cap" dest="${apidir}/uicc/hci/services/readermode/javacard/readermode.zip" />
+		<unzip src="${apidir}/uicc/hci/services/readermode/javacard/readermode.zip" dest="${apidir}"/-->
+
+
+		<echo>    Convertir uicc.isim.access      </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" />
+			<!--arg line="-Xdebug" /-->
+			<arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-exportmap" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-useproxyclass" />
+			<arg line="uicc.isim.access 0xA0:0x00:0x00:0x00:0x87:0x10:0x05:0xFF:0xFF:0xFF:0xFF:0x89:0x14:0x10:0x00:0x00 1.1"/>
+		</exec>
+		<rename  src="${apidir}/uicc/isim/access/javacard/access.cap" dest="${apidir}/uicc/isim/access/javacard/access.zip" />
+		<unzip src="${apidir}/uicc/isim/access/javacard/access.zip" dest="${apidir}"/>
+
+
+		<!--echo>    Convertir uicc.scws      </echo>
+	<exec executable="${convertdir}/converter.bat">
+		<arg line="-v" /-->
+		<!--arg line="-Xdebug" /-->
+		<!--arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-exportmap" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-i" />
+			<arg line="-useproxyclass" />
+			<arg line="uicc.scws 0xA0:0x00:0x00:0x00:0x09:0x00:0x05:0xFF:0xFF:0xFF:0xFF:0x89:0x14:0x00:0x00:0x00 1.1"/>
+		</exec>
+		<rename  src="${apidir}/uicc/scws/javacard/scws.cap" dest="${apidir}/uicc/scws/javacard/scws.zip" />
+		<unzip src="${apidir}/uicc/scws/javacard/scws.zip" dest="${apidir}"/-->
+
+                <!--echo>    Convertir uicc.suspendresume     </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" /-->
+			<!--arg line="-Xdebug" /-->
+			<!--arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-exportmap" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-i" />
+			<arg line="-useproxyclass" />
+			<arg line="uicc.suspendresume 0xA0:0x00:0x00:0x00:0x09:0x00:0x05:0xFF:0xFF:0xFF:0xFF:0x89:0x17:0x00:0x00:0x00 1.0"/>
+		</exec>
+		<rename  src="${apidir}/uicc/suspendresume/javacard/suspendresume.cap" dest="${apidir}/uicc/suspendresume/javacard/suspendresume.zip" />
+		<unzip src="${apidir}/uicc/suspendresume/javacard/suspendresume.zip" dest="${apidir}"/-->
+
+
+
+		<echo>    Convertir uicc.system      </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" />
+			<!--arg line="-Xdebug" /-->
+			<arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-exportmap" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-useproxyclass" />
+			<arg line="uicc.system 0xA0:0x00:0x00:0x00:0x09:0x00:0x05:0xFF:0xFF:0xFF:0xFF:0x89:0x13:0x00:0x00:0x00 1.2"/>
+		</exec>
+		<rename  src="${apidir}/uicc/system/javacard/system.cap" dest="${apidir}/uicc/system/javacard/system.zip" />
+		<unzip src="${apidir}/uicc/system/javacard/system.zip" dest="${apidir}"/>
+
+
+		<echo>    Convertir uicc.toolkit      </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" />
+			<!--arg line="-Xdebug" /-->
+			<arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-exportmap" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-useproxyclass" />
+			<arg line="uicc.toolkit 0xA0:0x00:0x00:0x00:0x09:0x00:0x05:0xFF:0xFF:0xFF:0xFF:0x89:0x12:0x00:0x00:0x00 1.12"/>
+		</exec>
+		<rename  src="${apidir}/uicc/toolkit/javacard/toolkit.cap" dest="${apidir}/uicc/toolkit/javacard/toolkit.zip" />
+		<unzip src="${apidir}/uicc/toolkit/javacard/toolkit.zip" dest="${apidir}"/>
+
+
+		<echo>    Convertir uicc.usim.access      </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" />
+			<!--arg line="-Xdebug" /-->
+			<arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-exportmap" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-useproxyclass" />
+			<arg line="uicc.usim.access 0xA0:0x00:0x00:0x00:0x87:0x10:0x05:0xFF:0xFF:0xFF:0xFF:0x89:0x13:0x10:0x00:0x00 1.4"/>
+		</exec>
+		<rename  src="${apidir}/uicc/usim/access/javacard/access.cap" dest="${apidir}/uicc/usim/access/javacard/access.zip" />
+		<unzip src="${apidir}/uicc/usim/access/javacard/access.zip" dest="${apidir}"/>
+
+
+		<echo>    Convertir uicc.usim.geolocation      </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" />
+			<!--arg line="-Xdebug" /-->
+			<arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-exportmap" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-i" />
+			<arg line="-useproxyclass" />
+			<arg line="uicc.usim.geolocation 0xA0:0x00:0x00:0x00:0x87:0x10:0x05:0xFF:0xFF:0xFF:0xFF:0x89:0x13:0x30:0x00:0x00 2.0"/>
+		</exec>
+		<rename  src="${apidir}/uicc/usim/geolocation/javacard/geolocation.cap" dest="${apidir}/uicc/usim/geolocation/javacard/geolocation.zip" />
+		<unzip src="${apidir}/uicc/usim/geolocation/javacard/geolocation.zip" dest="${apidir}"/>
+
+
+		<echo>    Convertir uicc.usim.toolkit      </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" />
+			<!--arg line="-Xdebug" /-->
+			<arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-exportmap" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-useproxyclass" />
+			<arg line="uicc.usim.toolkit 0xA0:0x00:0x00:0x00:0x87:0x10:0x05:0xFF:0xFF:0xFF:0xFF:0x89:0x13:0x20:0x00:0x00 1.9"/>
+		</exec>
+		<rename  src="${apidir}/uicc/usim/toolkit/javacard/toolkit.cap" dest="${apidir}/uicc/usim/toolkit/javacard/toolkit.zip" />
+		<unzip src="${apidir}/uicc/usim/toolkit/javacard/toolkit.zip" dest="${apidir}"/>
+
+                
+                <echo>    Convertir uicc.usim.suci      </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" />
+			<!--arg line="-Xdebug"/-->
+			<arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-exportmap" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-useproxyclass" />
+			<arg line="uicc.usim.suci 0xA0:0x00:0x00:0x00:0x87:0x10:0x05:0xFF:0xFF:0xFF:0xFF:0x89:0x13:0x40:0x00:0x00 1.0"/>
+		</exec>
+		<rename  src="${apidir}/uicc/usim/suci/javacard/suci.cap" dest="${apidir}/uicc/usim/suci/javacard/suci.zip" />
+                <unzip src="${apidir}/uicc/usim/suci/javacard/suci.zip" dest="${apidir}"/>
+
+                <!--echo>    Convertir uicc.services.highupdatearray      </echo>
+                <exec executable="${convertdir}/converter.bat">
+                    <arg line="-v" /-->
+                    <!--arg line="-Xdebug" /-->
+                    <!--arg line="-classdir '${classdir}'" />
+                    <arg line="-exportpath '${jcexp}';'${apidir}'" />
+                    <arg line="-exportmap" />
+                    <arg line="-out CAP EXP JCA" />
+                    <arg line="-d '${apidir}'" />
+                    <arg line="-useproxyclass" />
+                    <arg line="uicc.services.highupdatearray 0xA0:0x00:0x00:0x00:0x09:0x00:0x05:0xFF:0xFF:0xFF:0xFF:0x89:0x18:0x01:0x00:0x00 1.0"/>
+                </exec>
+                <rename  src="${apidir}/uicc/services/highupdatearray/javacard/highupdatearray.cap" dest="${apidir}/uicc/services/highupdatearray/javacard/highupdatearray.zip" />
+                <unzip src="${apidir}/uicc/services/highupdatearray/javacard/highupdatearray.zip" dest="${apidir}"/-->
+  
+                <!--echo>   Convertir valid.LPAe   </echo>
+		<exec executable="${convertdir}/converter.bat">
+                    <arg line="-v" /-->
+                    <!--arg line="-classdir '${classdir}'" />
+                    <arg line="-exportpath '${jcexp}';'${apidir}'" />
+                    <arg line="-out CAP EXP JCA" />
+                    <arg line="-d '${apidir}'" />
+                    <arg line="-i" />
+                    <arg line="-useproxyclass" />
+                    <arg line="valid.LPAe 0x56:0x41:0x4C:0x49:0x44:0x2E:0x4C:0x50:0x41:0x45 1.0"/>			
+		</exec>
+		<rename  src="${apidir}/valid/LPAe/javacard/LPAe.cap" dest="${apidir}/valid/LPAe/javacard/LPAe.zip" />
+		<unzip src="${apidir}/valid/LPAe/javacard/LPAe.zip" dest="${apidir}"/--> 
+
+		<!--echo>    Convertir IPAE_POLLING_APPLET     </echo>
+		<exec executable="${convertdir}\converter.bat">
+                    <arg line="-v" />
+                    <arg line="-classdir '${classdir}'" />
+                    <arg line="-exportpath '${jcexp}';'${apidir}'" />
+                    <arg line="-out CAP EXP JCA" />
+                    <arg line="-d '${apidir}'" />
+                    <arg line="-i" />
+                    <arg line="-useproxyclass" />
+                    <arg line="-applet 0x56:0x41:0x4C:0x49:0x44:0x2E:0x49:0x50:0x41:0x45:0x41:0x50:0x50 IpaePollingApplet"/>
+                    <arg line="valid.IPAe 0x56:0x41:0x4C:0x49:0x44:0x2E:0x49:0x50:0x41:0x45 1.0"/>
+		</exec-->
+		<!--rename src="${apidir}/valid/IPAe/javacard/IPAe.cap" dest="${apidir}/valid/IPAe/javacard/IPAe.zip" /-->
+		<!--unzip src="${apidir}/valid/IPAe/javacard/IPAe.cap" dest="${apidir}"/--> 
+
+		<echo>    Convertir com.guomi      </echo>
+                <exec executable="${convertdir}/converter.bat">
+                    <arg line="-v" />
+                    <!--arg line="-Xdebug" /-->
+                    <arg line="-classdir '${classdir}'" />
+                    <arg line="-exportpath '${jcexp}';'${apidir}'" />
+                    <arg line="-exportmap" />
+                    <arg line="-out CAP EXP JCA" />
+                    <arg line="-d '${apidir}'" />
+                    <arg line="-useproxyclass" />
+                    <arg line="com.guomi 0xA0:0x00:0x00:0x00:0x00:0x53:0x43:0x43:0x41:0x01 1.0"/>
+                </exec>
+                <rename  src="${apidir}/com/guomi/javacard/guomi.cap" dest="${apidir}/com/guomi/javacard/guomi.zip" />
+                <unzip src="${apidir}/com/guomi/javacard/guomi.zip" dest="${apidir}"/>
+                
+		<echo>    Convertir mmar.applets     </echo>
+		<exec executable="${convertdir}/converter.bat">
+			<arg line="-v" />
+			<!--arg line="-Xdebug" /-->
+			<arg line="-classdir '${classdir}'" />
+			<arg line="-exportpath '${jcexp}';'${apidir}'" />
+			<arg line="-out CAP EXP JCA" />
+			<arg line="-d '${apidir}'" />
+			<arg line="-i" />
+			<arg line="-useproxyclass" />
+			<arg line="-applet 0xA0:0x00:0x00:0x00:0x09:0x00:0x02:0xFF:0x34:0x00:0x00:0x89:0xBF:0xFF:0x89:0x01 CatTpTimer"/>
+			<arg line="-applet 0xA0:0x00:0x00:0x00:0x09:0x00:0x02:0xFF:0x34:0x00:0x00:0x89:0xB0:0x00:0x10:0x01 GestionRemota"/>
+			<!--arg line="-applet 0xA0:0x00:0x00:0x00:0x09:0x00:0x02:0xFF:0x34:0x00:0x00:0x89:0x00:0x00:0x00:0x00 InstaladorRemoto"/-->
+			<!--arg line="-applet 0xA0:0x00:0x00:0x00:0x09:0x00:0x05:0xFF:0xFF:0xFF:0xFF:0x89:0x14:0x00:0x00:0x00 Scws"/-->
+			<!--arg line="-applet 0xA0:0x00:0x00:0x00:0x09:0x00:0x02:0xFF:0x34:0x00:0x00:0x89:0xBF:0xFF:0x87:0x01 Wib13_1"/> 
+			<arg line="-applet 0xA0:0x00:0x00:0x00:0x09:0x00:0x02:0xFF:0x34:0x00:0x00:0x89:0xBF:0xFF:0x88:0x01 Wib13_2"/-->
+			<!--arg line="-applet 0xA0:0x00:0x00:0x00:0x09:0x01:0x60:0x1B:0x00:0x00:0x01:0x34:0x45:0x4E:0x41:0x01 Network_Attachment_Applet"/-->
+			<arg line="mmar.applets 0xA0:0x00:0x00:0x00:0x09:0x00:0x00:0x01 1.0"/>
+		</exec>
+		<rename  src="${apidir}/mmar/applets/javacard/applets.cap" dest="${apidir}/mmar/applets/javacard/applets.zip" />
+		<unzip src="${apidir}/mmar/applets/javacard/applets.zip" dest="${apidir}"/>
+
+		<!-- Si hay carpeta APPLET-INF copiamos las clases en su lugar-->
+		<copydir src="${apidir}/APPLET-INF/classes/" dest="${apidir}"/>
+		<deltree dir="${apidir}/APPLET-INF"/>
+		<deltree dir="${apidir}/META-INF"/>
+
+
+		<echo>    INVOKE NATIVE     </echo>
+		<!--copy file="./lib/InvokeNativeJava.jar" todir="./dist/Api305" /-->
+		<java jar="./lib/invokenativejava.jar" fork="true" failonerror="true">
+			<arg line="-dist/Api305" />
+		</java>
+
+		<!-- Si hay carpeta APPLET-INF copiamos las clases en su lugar-->
+		<copydir src="./lib/java" dest="${apidir}/java" />
+
+		<echo>    INVOKE CONSTANT POOL     </echo>
+		<!--copy file="./lib/InvokeNativeJava.jar" todir="./dist/Api305" /-->
+		<java jar="./lib/InvokeConstantPoolJava.jar" fork="true" failonerror="true">
+			<arg line="-dist/Api305" />
+			<arg line="-A000000009000001" />  <!--mmar.applets-->
+			<arg line="-4D2E4D4152000101" />  <!--uicc.catre-->
+			<arg line="-A0000000620002" />  <!--java.io-->
+			<arg line="-A0000000620001" />  <!--java.lang-->
+			<!--arg line="-A0000000620003" /-->  <!--java.rmi-->
+			<arg line="-A0000000620101" />  <!--javacard.framework-->
+			<!--arg line="-A000000062010101" /--> <!--javacard.framework.service-->
+			<arg line="-A0000000620102" />  <!--javacard.security-->
+			<arg line="-A0000000620201" />  <!--javacardx.crypto-->
+			<!--arg line="-A0000000620203" /-->  <!--javacardx.external-->
+			<arg line="-A00000006202080101" />  <!--javacardx.framework.util.intx-->
+			<arg line="-A0000000090003FFFFFFFF8910710001" />  <!--sim.access-->
+			<arg line="-A0000000090003FFFFFFFF8910710002" />  <!--sim.toolkit-->
+			<arg line="-A0000000090005FFFFFFFF8911000000" />  <!--uicc.access-->
+			<arg line="-A0000000090005FFFFFFFF8911010000" />  <!--uicc.access.fileadministration-->
+			<arg line="-A0000000090005FFFFFFFF8911020000" />  <!--uicc.access.bertlvfile-->
+			<arg line="-A0000000090005FFFFFFFF8915000000" />  <!--CATTP--><!--uicc.connection-->
+			<!--arg line="-A0000000090005FFFFFFFF8916010000" /-->  <!--HCI.FRAMEWORK-->
+			<!--arg line="-A0000000090005FFFFFFFF8916020100" /-->  <!--HCI.SERVICES.CARDEMULATION-->
+			<!--arg line="-A0000000090005FFFFFFFF8916020200" /-->  <!--HCI.SERVICES.CONNECTIVITY-->
+			<!--arg line="-A0000000090005FFFFFFFF8916020300" /-->  <!--HCI.SERVICES.READERMODER-->
+			<arg line="-A0000000871005FFFFFFFF8914100000" />  <!--ISIM-->
+			<!--arg line="-A0000000090005FFFFFFFF8914000000" /-->  <!--SCWS-->
+			<!--arg line="-A0000000090005FFFFFFFF8917000000" /-->  <!--uicc.suspendresume-->				
+			<arg line="-A0000000090005FFFFFFFF8913000000" />  <!--uicc.system-->
+			<arg line="-A0000000090005FFFFFFFF8912000000" />  <!--uicc.toolkit-->
+			<!--arg line="-A0000000871005FFFFFFFF8913500000" /-->  <!--uicc.toolkit.test-->
+			<arg line="-A0000000871005FFFFFFFF8913100000" />  <!--uicc.usim.access-->
+			<arg line="-A0000000871005FFFFFFFF8913300000" />  <!--uicc.usim.geolocation-->
+			<arg line="-A0000000871005FFFFFFFF8913200000" />  <!--uicc.usim.toolkit-->
+			<arg line="-A0000000871005FFFFFFFF8913400000" />  <!--uicc.usim.suci-->
+			<!--arg line="-A0000000090005FFFFFFFF8918010000" /-->  <!--uicc.services.highupdatearray-->
+			<arg line="-4D2E4D4152000102" />  <!--uicc.utilremoto-->
+			<arg line="-A00000015100" />  <!--org.globalplatform-->
+			<!--arg line="-A00000015102" /-->  <!--org.globalplatform.contactless-->
+			<arg line="-4D2E4D4152030303" />  <!--org.globalplatform.openprocessor-->
+                        <arg line="-A00000015107" />  <!--org.globalplatform.upgrade-->
+			<!--arg line="-A0000003964D344D30" /-->  <!--org.mifare4mobile.hostinterface-->
+			<!--arg line="-A000000151535043415344" /-->  <!--org.globalplatform.casd-->
+			<!--arg line="-56414C49442E454F4C" /--> <!--valid.EOL-->
+			<!--arg line="-56414C49442E445354494D4552" /--> <!--valid.DSTIMER-->
+			<!--arg line="-56414C49442E4C504145" /--> <!--valid.LPAE-->
+                        <!--arg line="-F212345670890102" /--> <!-- Hurricane-->
+			<!--arg line="-56414C49442E49504145" /--> <!--valid.IPAE-->
+			<arg line="-A0000001510001" /> <!--internal-->
+			<arg line="-A0000001515350" /> <!--SD_AM-->
+                        <arg line="-A0000000005343434101" /> <!--com.guomi-->
+		</java>
+
+
+		<echo>    ¡¡¡¡¡¡¡¡¡ YA TIENES TU API CALENTITO !!!!!!!!!!!     </echo>
+
+	</target>
+
+	<target depends="-post-compile" name="-java_rmi" if="SERVICE.false">
+		<!-- Borrado de paquetes fuera de la compilacion -->
+		<echo> ¡¡¡¡¡¡¡¡¡  BORRADO RMI !!!!!!!!!!!!!! </echo>
+		<delete dir="${apidir}/java/rmi" failonerror="false"/>
+	</target>
+
+	<target depends="-preprocesado,-jc305,-javacard_service,-javacard_external,-javacardx_intx,-guomi, -valid_eol,-valid_dstimer,-valid_lpae,-valid_ipae,-hurricane,-mifare4mobile_hostinterface,-cdv,-md5,-aes_gcm,-ripemd160,-s224,-s256,-s384,-s512,-ecc,-ecdsa,-ecdsa224,-ecdsa256,-ecdsa384,-ecdsa512,-ecdh,-ecKa_305,-rsa,-rsapkcs1,-rsaoaep,-rsanp,-rsapss,-rsaspkcs1,-rsamd5pkcs1,-rsas224pkcs1,-rsas256pkcs1,-rsas384pkcs1,-rsas512pkcs1,-rsasrfc2409,-rsamd5rfc2409,-rsaspkcs1pss,-rsamd5pkcs1pss,-rsas224pkcs1pss,-rsas256pkcs1pss,-rsas384pkcs1pss,-rsas512pkcs1pss,-rsasiso9796,-mr,-rsa_keys,-crc16_crc32,-aes,-ab128cbcnp,-ab128ecbnp,-am128np,-acbcpkcs5,-aecbpkcs5,-acbciso9797m1,-acbciso9797m2,-aecbiso9797m1,-aecbiso9797m2,-hmac,-hmacs1,-hmacs256,-hmacs384,-hmacs512,-hmacmd5,-dcbcnp,-decbnp,-dcbciso9797m1,-dcbciso9797m2,-decbiso9797m1,-decbiso9797m2,-dm4np,-dm8np,-dm4iso9797m1,-dm8iso9797m1,-dm4iso9797m2,-dm8iso9797m2,-dm4iso97971m2,-dm8iso97971m2,-dm4pkcs5,-dm8pkcs5,-dcbcpkcs5,-decbpkcs5,-gp_contactless,-gp_contactless_true,-gp_22,-gp_211,-sin_apiGP,-casd,-sin_scp_81,-sd_am,-release5_api,-release6_api,-release7_api,-release12_api,-release12_M2M_api,-release15_api,-geolocation_api,-geolocation_api_rel13,-deleteISIM,-deleteToolkitTest,-deleteELF_Upgrade,-deleteCATTP,-deleteCATTPAPI,-deleteCATTPAPI_REL11,-deleteSCWS,-deleteDENATRAN,-deleteAPI_SUSPEND_MECHANISM,-deleteHCI,-deleteWIB,-deleteToolKitFrameworkUtil,-deleteNetworkAttachment,-deleteStrongBox,init,deps-jar,-verify-automatic-build,-pre-pre-compile,-pre-compile,-do-compile,-post-compile,-java_rmi" description="Compile project." name="compile"/>
+	<target name="-pre-compile-single">
+		<!-- Empty placeholder for easier customization. -->
+		<!-- You can override this target in the ../build.xml file. -->
+	</target>
+	<target depends="init,deps-jar,-pre-pre-compile" name="-do-compile-single">
+		<fail unless="javac.includes">Must select some files in the IDE or set javac.includes</fail>
+		<j2seproject3:force-recompile/>
+		<j2seproject3:javac excludes="" gensrcdir="${build.generated.sources.dir}" includes="${javac.includes}" sourcepath="${src.dir}"/>
+	</target>
+	<target name="-post-compile-single">
+		<!-- Empty placeholder for easier customization. -->
+		<!-- You can override this target in the ../build.xml file. -->
+
+
+	</target>
+	<target depends="init,deps-jar,-verify-automatic-build,-pre-pre-compile,-pre-compile-single,-do-compile-single,-post-compile-single" name="compile-single"/>
+	<!--
+		====================
+		JAR BUILDING SECTION
+		====================
+	-->
+	<target depends="init" name="-pre-pre-jar">
+
+
+	</target>
+	<target name="-pre-jar">
+		<!-- Empty placeholder for easier customization. -->
+		<!-- You can override this target in the ../build.xml file. -->
+	</target>
+	<target depends="init,compile,-pre-pre-jar,-pre-jar" name="-do-jar-without-manifest" unless="manifest.available-mkdist.available">
+		<j2seproject1:jar/>
+	</target>
+	<target depends="init,compile,-pre-pre-jar,-pre-jar" if="manifest.available" name="-do-jar-with-manifest" unless="manifest.available+main.class-mkdist.available">
+		<j2seproject1:jar manifest="${manifest.file}"/>
+	</target>
+	<target depends="init,compile,-pre-pre-jar,-pre-jar" if="manifest.available+main.class" name="-do-jar-with-mainclass" unless="manifest.available+main.class+mkdist.available">
+		<j2seproject1:jar manifest="${manifest.file}">
+			<j2seproject1:manifest>
+				<j2seproject1:attribute name="Main-Class" value="${main.class}"/>
+			</j2seproject1:manifest>
+		</j2seproject1:jar>
+		<echo>To run this application from the command line without Ant, try:</echo>
+		<property location="${build.classes.dir}" name="build.classes.dir.resolved"/>
+		<property location="${dist.jar}" name="dist.jar.resolved"/>
+		<pathconvert property="run.classpath.with.dist.jar">
+			<path path="${run.classpath}"/>
+			<map from="${build.classes.dir.resolved}" to="${dist.jar.resolved}"/>
+		</pathconvert>
+		<echo>java -cp "${run.classpath.with.dist.jar}" ${main.class}</echo>
+	</target>
+	<target depends="init,compile,-pre-pre-jar,-pre-jar" if="manifest.available+main.class+mkdist.available" name="-do-jar-with-libraries">
+		<property location="${build.classes.dir}" name="build.classes.dir.resolved"/>
+		<pathconvert property="run.classpath.without.build.classes.dir">
+			<path path="${run.classpath}"/>
+			<map from="${build.classes.dir.resolved}" to=""/>
+		</pathconvert>
+		<pathconvert pathsep=" " property="jar.classpath">
+			<path path="${run.classpath.without.build.classes.dir}"/>
+			<chainedmapper>
+				<flattenmapper/>
+				<globmapper from="*" to="lib/*"/>
+			</chainedmapper>
+		</pathconvert>
+		<taskdef classname="org.netbeans.modules.java.j2seproject.copylibstask.CopyLibs" classpath="${libs.CopyLibs.classpath}" name="copylibs"/>
+		<copylibs compress="${jar.compress}" jarfile="${dist.jar}" manifest="${manifest.file}" runtimeclasspath="${run.classpath.without.build.classes.dir}">
+			<fileset dir="${build.classes.dir}"/>
+			<manifest>
+				<attribute name="Main-Class" value="${main.class}"/>
+				<attribute name="Class-Path" value="${jar.classpath}"/>
+			</manifest>
+		</copylibs>
+		<echo>To run this application from the command line without Ant, try:</echo>
+		<property location="${dist.jar}" name="dist.jar.resolved"/>
+		<echo>java -jar "${dist.jar.resolved}"</echo>
+	</target>
+	<target depends="init,compile,-pre-pre-jar,-pre-jar" if="manifest.available+mkdist.available" name="-do-jar-with-libraries-without-mainclass" unless="main.class.available">
+		<property location="${build.classes.dir}" name="build.classes.dir.resolved"/>
+		<pathconvert property="run.classpath.without.build.classes.dir">
+			<path path="${run.classpath}"/>
+			<map from="${build.classes.dir.resolved}" to=""/>
+		</pathconvert>
+		<pathconvert pathsep=" " property="jar.classpath">
+			<path path="${run.classpath.without.build.classes.dir}"/>
+			<chainedmapper>
+				<flattenmapper/>
+				<globmapper from="*" to="lib/*"/>
+			</chainedmapper>
+		</pathconvert>
+		<taskdef classname="org.netbeans.modules.java.j2seproject.copylibstask.CopyLibs" classpath="${libs.CopyLibs.classpath}" name="copylibs"/>
+		<copylibs compress="${jar.compress}" jarfile="${dist.jar}" manifest="${manifest.file}" runtimeclasspath="${run.classpath.without.build.classes.dir}">
+			<fileset dir="${build.classes.dir}"/>
+			<manifest>
+				<attribute name="Class-Path" value="${jar.classpath}"/>
+			</manifest>
+		</copylibs>
+	</target>
+	<target depends="init,compile,-pre-pre-jar,-pre-jar" if="do.mkdist" name="-do-jar-with-libraries-without-manifest" unless="manifest.available">
+		<property location="${build.classes.dir}" name="build.classes.dir.resolved"/>
+		<pathconvert property="run.classpath.without.build.classes.dir">
+			<path path="${run.classpath}"/>
+			<map from="${build.classes.dir.resolved}" to=""/>
+		</pathconvert>
+		<pathconvert pathsep=" " property="jar.classpath">
+			<path path="${run.classpath.without.build.classes.dir}"/>
+			<chainedmapper>
+				<flattenmapper/>
+				<globmapper from="*" to="lib/*"/>
+			</chainedmapper>
+		</pathconvert>
+		<taskdef classname="org.netbeans.modules.java.j2seproject.copylibstask.CopyLibs" classpath="${libs.CopyLibs.classpath}" name="copylibs"/>
+		<copylibs compress="${jar.compress}" jarfile="${dist.jar}" runtimeclasspath="${run.classpath.without.build.classes.dir}">
+			<fileset dir="${build.classes.dir}"/>
+			<manifest>
+				<attribute name="Class-Path" value="${jar.classpath}"/>
+			</manifest>
+		</copylibs>
+	</target>
+	<target name="-post-jar">
+		<!-- Empty placeholder for easier customization. -->
+		<!-- You can override this target in the ../build.xml file. -->
+	</target>
+	<target depends="init,compile,-pre-jar,-do-jar-with-manifest,-do-jar-without-manifest,-do-jar-with-mainclass,-do-jar-with-libraries,-do-jar-with-libraries-without-mainclass,-do-jar-with-libraries-without-manifest,-post-jar" description="Build JAR." name="jar"/>
+	<!--
+		=================
+		EXECUTION SECTION
+		=================
+	-->
+	<target depends="init,compile" description="Run a main class." name="run">
+		<j2seproject1:java>
+			<customize>
+				<arg line="${application.args}"/>
+			</customize>
+		</j2seproject1:java>
+	</target>
+	<target name="-do-not-recompile">
+		<property name="javac.includes.binary" value=""/>
+	</target>
+	<target depends="init,compile-single" name="run-single">
+		<fail unless="run.class">Must select one file in the IDE or set run.class</fail>
+		<j2seproject1:java classname="${run.class}"/>
+	</target>
+	<target depends="init,compile-test-single" name="run-test-with-main">
+		<fail unless="run.class">Must select one file in the IDE or set run.class</fail>
+		<j2seproject1:java classname="${run.class}" classpath="${run.test.classpath}"/>
+	</target>
+	<!--
+		=================
+		DEBUGGING SECTION
+		=================
+	-->
+	<target depends="init" if="netbeans.home" name="-debug-start-debugger">
+		<j2seproject1:nbjpdastart name="${debug.class}"/>
+	</target>
+	<target depends="init" if="netbeans.home" name="-debug-start-debugger-main-test">
+		<j2seproject1:nbjpdastart classpath="${debug.test.classpath}" name="${debug.class}"/>
+	</target>
+	<target depends="init,compile" name="-debug-start-debuggee">
+		<j2seproject3:debug>
+			<customize>
+				<arg line="${application.args}"/>
+			</customize>
+		</j2seproject3:debug>
+	</target>
+	<target depends="init,compile,-debug-start-debugger,-debug-start-debuggee" description="Debug project in IDE." if="netbeans.home" name="debug"/>
+	<target depends="init" if="netbeans.home" name="-debug-start-debugger-stepinto">
+		<j2seproject1:nbjpdastart stopclassname="${main.class}"/>
+	</target>
+	<target depends="init,compile,-debug-start-debugger-stepinto,-debug-start-debuggee" if="netbeans.home" name="debug-stepinto"/>
+	<target depends="init,compile-single" if="netbeans.home" name="-debug-start-debuggee-single">
+		<fail unless="debug.class">Must select one file in the IDE or set debug.class</fail>
+		<j2seproject3:debug classname="${debug.class}"/>
+	</target>
+	<target depends="init,compile-single,-debug-start-debugger,-debug-start-debuggee-single" if="netbeans.home" name="debug-single"/>
+	<target depends="init,compile-test-single" if="netbeans.home" name="-debug-start-debuggee-main-test">
+		<fail unless="debug.class">Must select one file in the IDE or set debug.class</fail>
+		<j2seproject3:debug classname="${debug.class}" classpath="${debug.test.classpath}"/>
+	</target>
+	<target depends="init,compile-test-single,-debug-start-debugger-main-test,-debug-start-debuggee-main-test" if="netbeans.home" name="debug-test-with-main"/>
+	<target depends="init" name="-pre-debug-fix">
+		<fail unless="fix.includes">Must set fix.includes</fail>
+		<property name="javac.includes" value="${fix.includes}.java"/>
+	</target>
+	<target depends="init,-pre-debug-fix,compile-single" if="netbeans.home" name="-do-debug-fix">
+		<j2seproject1:nbjpdareload/>
+	</target>
+	<target depends="init,-pre-debug-fix,-do-debug-fix" if="netbeans.home" name="debug-fix"/>
+	<!--
+		===============
+		JAVADOC SECTION
+		===============
+	-->
+	<target depends="init" name="-javadoc-build">
+		<mkdir dir="${dist.javadoc.dir}"/>
+		<javadoc additionalparam="${javadoc.additionalparam}" author="${javadoc.author}" charset="UTF-8" destdir="${dist.javadoc.dir}" docencoding="UTF-8" encoding="${javadoc.encoding.used}" failonerror="true" noindex="${javadoc.noindex}" nonavbar="${javadoc.nonavbar}" notree="${javadoc.notree}" private="${javadoc.private}" source="${javac.source}" splitindex="${javadoc.splitindex}" use="${javadoc.use}" useexternalfile="true" version="${javadoc.version}" windowtitle="${javadoc.windowtitle}">
+			<classpath>
+				<path path="${javac.classpath}"/>
+			</classpath>
+			<fileset dir="${src.dir}" excludes="${excludes}" includes="${includes}">
+				<filename name="**/*.java"/>
+			</fileset>
+			<fileset dir="${build.generated.sources.dir}" erroronmissingdir="false">
+				<include name="**/*.java"/>
+			</fileset>
+		</javadoc>
+	</target>
+	<target depends="init,-javadoc-build" if="netbeans.home" name="-javadoc-browse" unless="no.javadoc.preview">
+		<nbbrowse file="${dist.javadoc.dir}/index.html"/>
+	</target>
+	<target depends="init,-javadoc-build,-javadoc-browse" description="Build Javadoc." name="javadoc"/>
+	<!--
+		=========================
+		JUNIT COMPILATION SECTION
+		=========================
+	-->
+	<target depends="init,compile" if="have.tests" name="-pre-pre-compile-test">
+		<mkdir dir="${build.test.classes.dir}"/>
+	</target>
+	<target name="-pre-compile-test">
+		<!-- Empty placeholder for easier customization. -->
+		<!-- You can override this target in the ../build.xml file. -->
+	</target>
+	<target if="do.depend.true" name="-compile-test-depend">
+		<j2seproject3:depend classpath="${javac.test.classpath}" destdir="${build.test.classes.dir}" srcdir="${test.src.dir}"/>
+	</target>
+	<target depends="init,compile,-pre-pre-compile-test,-pre-compile-test,-compile-test-depend" if="have.tests" name="-do-compile-test">
+		<j2seproject3:javac classpath="${javac.test.classpath}" debug="true" destdir="${build.test.classes.dir}" srcdir="${test.src.dir}"/>
+		<copy todir="${build.test.classes.dir}">
+			<fileset dir="${test.src.dir}" excludes="${build.classes.excludes},${excludes}" includes="${includes}"/>
+		</copy>
+	</target>
+	<target name="-post-compile-test">
+		<!-- Empty placeholder for easier customization. -->
+		<!-- You can override this target in the ../build.xml file. -->
+	</target>
+	<target depends="init,compile,-pre-pre-compile-test,-pre-compile-test,-do-compile-test,-post-compile-test" name="compile-test"/>
+	<target name="-pre-compile-test-single">
+		<!-- Empty placeholder for easier customization. -->
+		<!-- You can override this target in the ../build.xml file. -->
+	</target>
+	<target depends="init,compile,-pre-pre-compile-test,-pre-compile-test-single" if="have.tests" name="-do-compile-test-single">
+		<fail unless="javac.includes">Must select some files in the IDE or set javac.includes</fail>
+		<j2seproject3:force-recompile destdir="${build.test.classes.dir}"/>
+		<j2seproject3:javac classpath="${javac.test.classpath}" debug="true" destdir="${build.test.classes.dir}" excludes="" includes="${javac.includes}" sourcepath="${test.src.dir}" srcdir="${test.src.dir}"/>
+		<copy todir="${build.test.classes.dir}">
+			<fileset dir="${test.src.dir}" excludes="${build.classes.excludes},${excludes}" includes="${includes}"/>
+		</copy>
+	</target>
+	<target name="-post-compile-test-single">
+		<!-- Empty placeholder for easier customization. -->
+		<!-- You can override this target in the ../build.xml file. -->
+	</target>
+	<target depends="init,compile,-pre-pre-compile-test,-pre-compile-test-single,-do-compile-test-single,-post-compile-test-single" name="compile-test-single"/>
+	<!--
+		=======================
+		JUNIT EXECUTION SECTION
+		=======================
+	-->
+	<target depends="init" if="have.tests" name="-pre-test-run">
+		<mkdir dir="${build.test.results.dir}"/>
+	</target>
+	<target depends="init,compile-test,-pre-test-run" if="have.tests" name="-do-test-run">
+		<j2seproject3:junit testincludes="**/*Test.java"/>
+	</target>
+	<target depends="init,compile-test,-pre-test-run,-do-test-run" if="have.tests" name="-post-test-run">
+		<fail if="tests.failed" unless="ignore.failing.tests">Some tests failed; see details above.</fail>
+	</target>
+	<target depends="init" if="have.tests" name="test-report"/>
+	<target depends="init" if="netbeans.home+have.tests" name="-test-browse"/>
+	<target depends="init,compile-test,-pre-test-run,-do-test-run,test-report,-post-test-run,-test-browse" description="Run unit tests." name="test"/>
+	<target depends="init" if="have.tests" name="-pre-test-run-single">
+		<mkdir dir="${build.test.results.dir}"/>
+	</target>
+	<target depends="init,compile-test-single,-pre-test-run-single" if="have.tests" name="-do-test-run-single">
+		<fail unless="test.includes">Must select some files in the IDE or set test.includes</fail>
+		<j2seproject3:junit excludes="" includes="${test.includes}"/>
+	</target>
+	<target depends="init,compile-test-single,-pre-test-run-single,-do-test-run-single" if="have.tests" name="-post-test-run-single">
+		<fail if="tests.failed" unless="ignore.failing.tests">Some tests failed; see details above.</fail>
+	</target>
+	<target depends="init,compile-test-single,-pre-test-run-single,-do-test-run-single,-post-test-run-single" description="Run single unit test." name="test-single"/>
+	<!--
+		=======================
+		JUNIT DEBUGGING SECTION
+		=======================
+	-->
+	<target depends="init,compile-test" if="have.tests" name="-debug-start-debuggee-test">
+		<fail unless="test.class">Must select one file in the IDE or set test.class</fail>
+		<property location="${build.test.results.dir}/TEST-${test.class}.xml" name="test.report.file"/>
+		<delete file="${test.report.file}"/>
+		<mkdir dir="${build.test.results.dir}"/>
+		<j2seproject3:debug classname="org.apache.tools.ant.taskdefs.optional.junit.JUnitTestRunner" classpath="${ant.home}/lib/ant.jar:${ant.home}/lib/ant-junit.jar:${debug.test.classpath}">
+			<customize>
+				<syspropertyset>
+					<propertyref prefix="test-sys-prop."/>
+					<mapper from="test-sys-prop.*" to="*" type="glob"/>
+				</syspropertyset>
+				<arg value="${test.class}"/>
+				<arg value="showoutput=true"/>
+				<arg value="formatter=org.apache.tools.ant.taskdefs.optional.junit.BriefJUnitResultFormatter"/>
+				<arg value="formatter=org.apache.tools.ant.taskdefs.optional.junit.XMLJUnitResultFormatter,${test.report.file}"/>
+			</customize>
+		</j2seproject3:debug>
+	</target>
+	<target depends="init,compile-test" if="netbeans.home+have.tests" name="-debug-start-debugger-test">
+		<j2seproject1:nbjpdastart classpath="${debug.test.classpath}" name="${test.class}"/>
+	</target>
+	<target depends="init,compile-test-single,-debug-start-debugger-test,-debug-start-debuggee-test" name="debug-test"/>
+	<target depends="init,-pre-debug-fix,compile-test-single" if="netbeans.home" name="-do-debug-fix-test">
+		<j2seproject1:nbjpdareload dir="${build.test.classes.dir}"/>
+	</target>
+	<target depends="init,-pre-debug-fix,-do-debug-fix-test" if="netbeans.home" name="debug-fix-test"/>
+	<!--
+		=========================
+		APPLET EXECUTION SECTION
+		=========================
+	-->
+	<target depends="init,compile-single" name="run-applet">
+		<fail unless="applet.url">Must select one file in the IDE or set applet.url</fail>
+		<j2seproject1:java classname="sun.applet.AppletViewer">
+			<customize>
+				<arg value="${applet.url}"/>
+			</customize>
+		</j2seproject1:java>
+	</target>
+	<!--
+		=========================
+		APPLET DEBUGGING  SECTION
+		=========================
+	-->
+	<target depends="init,compile-single" if="netbeans.home" name="-debug-start-debuggee-applet">
+		<fail unless="applet.url">Must select one file in the IDE or set applet.url</fail>
+		<j2seproject3:debug classname="sun.applet.AppletViewer">
+			<customize>
+				<arg value="${applet.url}"/>
+			</customize>
+		</j2seproject3:debug>
+	</target>
+	<target depends="init,compile-single,-debug-start-debugger,-debug-start-debuggee-applet" if="netbeans.home" name="debug-applet"/>
+	<!--
+		===============
+		CLEANUP SECTION
+		===============
+	-->
+	<target name="-deps-clean-init" unless="built-clean.properties">
+		<property location="${build.dir}/built-clean.properties" name="built-clean.properties"/>
+		<delete file="${built-clean.properties}" quiet="true"/>
+	</target>
+	<target if="already.built.clean.${basedir}" name="-warn-already-built-clean">
+		<echo level="warn" message="Cycle detected: JavaCardAPI was already built"/>
+	</target>
+	<target depends="init,-deps-clean-init" name="deps-clean" unless="no.deps">
+		<mkdir dir="${build.dir}"/>
+		<touch file="${built-clean.properties}" verbose="false"/>
+		<property file="${built-clean.properties}" prefix="already.built.clean."/>
+		<antcall target="-warn-already-built-clean"/>
+		<propertyfile file="${built-clean.properties}">
+			<entry key="${basedir}" value=""/>
+		</propertyfile>
+	</target>
+	<target depends="init" name="-do-clean">
+		<delete dir="${build.dir}"/>
+		<delete dir="${dist.dir}" followsymlinks="false" includeemptydirs="true"/>
+	</target>
+	<target name="-post-clean">
+		<!-- Empty placeholder for easier customization. -->
+		<!-- You can override this target in the ../build.xml file. -->
+
+		<echo> Borrado de la carpeta procesado </echo>
+		<!-- Borramos la carpeta donde se almacena el preprocesado -->
+		<delete dir="./procesado" failonerror="false"/>
+	</target>
+	<target depends="init,deps-clean,-do-clean,-post-clean" description="Clean build products." name="clean"/>
+	<target name="-check-call-dep">
+		<property file="${call.built.properties}" prefix="already.built."/>
+		<condition property="should.call.dep">
+			<not>
+				<isset property="already.built.${call.subproject}"/>
+			</not>
+		</condition>
+	</target>
+	<target depends="-check-call-dep" if="should.call.dep" name="-maybe-call-dep">
+		<ant antfile="${call.script}" inheritall="false" target="${call.target}">
+			<propertyset>
+				<propertyref prefix="transfer."/>
+				<mapper from="transfer.*" to="*" type="glob"/>
+			</propertyset>
+		</ant>
+	</target>
+</project>

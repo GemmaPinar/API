@@ -1,0 +1,1651 @@
+// converted by version  [v3.0.2]
+// on Tue Jun 02 08:37:28 CEST 2026
+
+.package javacardx/crypto {
+	.aid 0xA0:0x0:0x0:0x0:0x62:0x2:0x1;
+	.version 1.6;
+
+	.imports {
+		0xA0:0x0:0x0:0x0:0x62:0x0:0x1 1.0;		//java/lang
+		0xA0:0x0:0x0:0x0:0x62:0x1:0x2 1.6;		//javacard/security
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x0:0x3 1.0;		//mmar/nativojc
+		0xA0:0x0:0x0:0x0:0x62:0x1:0x1 1.6;		//javacard/framework
+	}
+
+	.constantPool {
+		// 0
+		instanceFieldRef 0.0[] Cipher$OneShot/actualInstance;
+		// 1
+		instanceFieldRef byte[] NormalCipherAES/bufferDatos;
+		// 2
+		instanceFieldRef byte[] NormalCipherAES/datosInit;
+		// 3
+		instanceFieldRef byte NormalCipherAES/algoritmo;
+		// 4
+		instanceFieldRef short NormalCipherAES/longitudFirma;
+		// 5
+		instanceFieldRef byte NormalCipherAES/cipherAlgorithm;
+		// 6
+		instanceFieldRef byte NormalCipherAES/paddingAlgorithm;
+		// 7
+		instanceFieldRef byte[] NormalCipherDES/bufferDatos;
+		// 8
+		instanceFieldRef byte[] NormalCipherDES/datosInit;
+		// 9
+		instanceFieldRef byte NormalCipherDES/algoritmo;
+		// 10
+		instanceFieldRef short NormalCipherDES/longitudFirma;
+		// 11
+		instanceFieldRef byte NormalCipherDES/cipherAlgorithm;
+		// 12
+		instanceFieldRef byte NormalCipherDES/paddingAlgorithm;
+		// 13
+		instanceFieldRef byte[] NormalCipherRSA/bufferDatos;
+		// 14
+		instanceFieldRef byte[] NormalCipherRSA/datosInit;
+		// 15
+		instanceFieldRef byte NormalCipherRSA/algoritmo;
+		// 16
+		instanceFieldRef byte NormalCipherRSA/cipherAlgorithm;
+		// 17
+		instanceFieldRef byte NormalCipherRSA/paddingAlgorithm;
+		// 18
+		staticMethodRef 3.13.1(S)V;		// javacard/framework/SystemException.throwIt(S)V
+		// 19
+		staticMethodRef 1.12.1(S)V;		// javacard/security/CryptoException.throwIt(S)V
+		// 20
+		staticMethodRef 2.0.28()S;		// mmar/nativojc/InternalNativoJavaCard.getPreviousContext()S
+		// 21
+		staticMethodRef 2.0.105(Ljava/lang/Object;)S;		// mmar/nativojc/InternalNativoJavaCard.getContextoByObject(Ljava/lang/Object;)S
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 22
+		staticMethodRef Cipher/<init>()V;
+		// 23
+		staticMethodRef 3.8.14(SB)[Ljava/lang/Object;;		// javacard/framework/JCSystem.makeTransientObjectArray(SB)[Ljava/lang/Object;
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 24
+		staticMethodRef Cipher$OneShot/isActualClosed()Z;
+		// 25
+		staticMethodRef Cipher$OneShot/checkContext()Z;
+		// 26
+		staticMethodRef 2.0.25(B)Ljava/lang/Object;;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 27
+		.classRef 0.10;		// java/lang/SecurityException
+		// 28
+		staticMethodRef 3.8.17()Z;		// javacard/framework/JCSystem.isObjectDeletionSupported()Z
+		// 29
+		staticMethodRef 3.8.18()V;		// javacard/framework/JCSystem.requestObjectDeletion()V
+		// 30
+		.classRef Cipher;
+		// 31
+		virtualMethodRef Cipher/init(Ljavacard/security/Key;B)V;
+			.descriptor	Ljavacard/security/Key;	1.0;
+
+		// 32
+		virtualMethodRef Cipher/init(Ljavacard/security/Key;B[BSS)V;
+			.descriptor	Ljavacard/security/Key;	1.0;
+
+		// 33
+		virtualMethodRef Cipher/getAlgorithm()B;
+		// 34
+		virtualMethodRef Cipher/getCipherAlgorithm()B;
+		// 35
+		virtualMethodRef Cipher/getPaddingAlgorithm()B;
+		// 36
+		virtualMethodRef Cipher/doFinal([BSS[BS)S;
+		// 37
+		staticMethodRef 3.8.13(SB)[B;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
+		// 38
+		staticMethodRef 2.0.198(BBBBB)B;		// mmar/nativojc/InternalNativoJavaCard.checkDeviceLimitations(BBBBB)B
+		// 39
+		.classRef NormalCipherDES;
+		// 40
+		staticMethodRef NormalCipherDES/<init>(BBB)V;
+		// 41
+		.classRef NormalCipherAES;
+		// 42
+		staticMethodRef NormalCipherAES/<init>(BBB)V;
+		// 43
+		.classRef NormalCipherRSA;
+		// 44
+		staticMethodRef 2.0.120(B)S;		// mmar/nativojc/InternalNativoJavaCard.initCipherAES(B)S
+		// 45
+		staticMethodRef 2.0.202()S;		// mmar/nativojc/InternalNativoJavaCard.getInvResult()S
+		// 46
+		staticMethodRef NormalCipherAES/chequeaResultado(SS)V;
+		// 47
+		staticMethodRef 2.0.122(Z)S;		// mmar/nativojc/InternalNativoJavaCard.gestionCipherDES_AES(Z)S
+		// 48
+		.classRef 0.7;		// java/lang/NullPointerException
+		// 49
+		.classRef 0.5;		// java/lang/ArrayIndexOutOfBoundsException
+		// 50
+		staticMethodRef NormalCipherRSA/<init>(BB)V;
+		// 51
+		staticMethodRef 0.0.0()V;		// java/lang/Object.<init>()V
+		// 52
+		staticFieldRef Cipher$OneShot Cipher$OneShot/systemInstance;
+		// 53
+		.classRef Cipher$OneShot;
+		// 54
+		staticMethodRef Cipher$OneShot/<init>()V;
+		// 55
+		staticMethodRef 2.0.35(Ljava/lang/Object;S)V;		// mmar/nativojc/InternalNativoJavaCard.setContext(Ljava/lang/Object;S)V
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 56
+		staticMethodRef 2.0.119(B)S;		// mmar/nativojc/InternalNativoJavaCard.initCipherDES(B)S
+		// 57
+		staticMethodRef NormalCipherDES/chequeaResultado(SS)V;
+		// 58
+		staticFieldRef boolean[] Cipher$OneShot/opened;
+		// 59
+		staticMethodRef 3.8.12(SB)[Z;		// javacard/framework/JCSystem.makeTransientBooleanArray(SB)[Z
+		// 60
+		staticMethodRef Cipher$OneShot/isClosed()Z;
+		// 61
+		staticMethodRef Cipher/getInstance(BBZ)Ljavacardx/crypto/Cipher;;
+		// 62
+		staticMethodRef Cipher$OneShot/setActual(Ljavacardx/crypto/Cipher;S)V;
+		// 63
+		staticMethodRef 2.0.124()S;		// mmar/nativojc/InternalNativoJavaCard.initCipherRSA()S
+		// 64
+		staticMethodRef NormalCipherRSA/chequeaResultado(SS)V;
+		// 65
+		staticMethodRef 2.0.125(B)S;		// mmar/nativojc/InternalNativoJavaCard.gestionCipherRSA(B)S
+	}
+
+	.interface public abstract KeyEncryption 0 {
+
+		.method public abstract getKeyCipher()Ljavacardx/crypto/Cipher; 0 {
+		}
+
+		.method public abstract setKeyCipher(Ljavacardx/crypto/Cipher;)V 1 {
+		}
+
+	}
+
+	.class public abstract Cipher 1 extends 0.0 {		// extends java/lang/Object
+
+		.fields {
+			public static final byte ALG_DES_CBC_NOPAD = 1;		// B
+			public static final byte ALG_DES_CBC_ISO9797_M1 = 2;		// B
+			public static final byte ALG_DES_CBC_ISO9797_M2 = 3;		// B
+			public static final byte ALG_DES_CBC_PKCS5 = 4;		// B
+			public static final byte ALG_DES_ECB_NOPAD = 5;		// B
+			public static final byte ALG_DES_ECB_ISO9797_M1 = 6;		// B
+			public static final byte ALG_DES_ECB_ISO9797_M2 = 7;		// B
+			public static final byte ALG_DES_ECB_PKCS5 = 8;		// B
+			public static final byte ALG_RSA_ISO14888 = 9;		// B
+			public static final byte ALG_RSA_PKCS1 = 10;		// B
+			public static final byte ALG_RSA_ISO9796 = 11;		// B
+			public static final byte ALG_RSA_NOPAD = 12;		// B
+			public static final byte ALG_AES_BLOCK_128_CBC_NOPAD = 13;		// B
+			public static final byte ALG_AES_BLOCK_128_ECB_NOPAD = 14;		// B
+			public static final byte ALG_RSA_PKCS1_OAEP = 15;		// B
+			public static final byte MODE_DECRYPT = 1;		// B
+			public static final byte MODE_ENCRYPT = 2;		// B
+			public static final byte ALG_KOREAN_SEED_ECB_NOPAD = 16;		// B
+			public static final byte ALG_KOREAN_SEED_CBC_NOPAD = 17;		// B
+			public static final byte ALG_AES_BLOCK_192_CBC_NOPAD = 18;		// B
+			public static final byte ALG_AES_BLOCK_192_ECB_NOPAD = 19;		// B
+			public static final byte ALG_AES_BLOCK_256_CBC_NOPAD = 20;		// B
+			public static final byte ALG_AES_BLOCK_256_ECB_NOPAD = 21;		// B
+			public static final byte ALG_AES_CBC_ISO9797_M1 = 22;		// B
+			public static final byte ALG_AES_CBC_ISO9797_M2 = 23;		// B
+			public static final byte ALG_AES_CBC_PKCS5 = 24;		// B
+			public static final byte ALG_AES_ECB_ISO9797_M1 = 25;		// B
+			public static final byte ALG_AES_ECB_ISO9797_M2 = 26;		// B
+			public static final byte ALG_AES_ECB_PKCS5 = 27;		// B
+			public static final byte CIPHER_AES_CBC = 1;		// B
+			public static final byte CIPHER_AES_ECB = 2;		// B
+			public static final byte CIPHER_DES_CBC = 3;		// B
+			public static final byte CIPHER_DES_ECB = 4;		// B
+			public static final byte CIPHER_KOREAN_SEED_CBC = 5;		// B
+			public static final byte CIPHER_KOREAN_SEED_ECB = 6;		// B
+			public static final byte CIPHER_RSA = 7;		// B
+			public static final byte PAD_NULL = 0;		// B
+			public static final byte PAD_NOPAD = 1;		// B
+			public static final byte PAD_ISO9797_M1 = 2;		// B
+			public static final byte PAD_ISO9797_M2 = 3;		// B
+			public static final byte PAD_ISO9797_1_M1_ALG3 = 4;		// B
+			public static final byte PAD_ISO9797_1_M2_ALG3 = 5;		// B
+			public static final byte PAD_PKCS5 = 6;		// B
+			public static final byte PAD_PKCS1 = 7;		// B
+			public static final byte PAD_PKCS1_PSS = 8;		// B
+			public static final byte PAD_PKCS1_OAEP = 9;		// B
+			public static final byte PAD_ISO9796 = 10;		// B
+			public static final byte PAD_ISO9796_MR = 11;		// B
+			public static final byte PAD_RFC2409 = 12;		// B
+			public static final byte PAD_PKCS1_OAEP_SHA224 = 13;		// B
+			public static final byte PAD_PKCS1_OAEP_SHA256 = 14;		// B
+			public static final byte PAD_PKCS1_OAEP_SHA384 = 15;		// B
+			public static final byte PAD_PKCS1_OAEP_SHA512 = 16;		// B
+			public static final byte PAD_PKCS1_OAEP_SHA3_224 = 17;		// B
+			public static final byte PAD_PKCS1_OAEP_SHA3_256 = 18;		// B
+			public static final byte PAD_PKCS1_OAEP_SHA3_384 = 19;		// B
+			public static final byte PAD_PKCS1_OAEP_SHA3_512 = 20;		// B
+			public static final byte ALG_AES_CTR = -16;		// B
+		}
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+			doFinal([BSS[BS)S;
+			getAlgorithm()B;
+			init(Ljavacard/security/Key;B)V;
+			init(Ljavacard/security/Key;B[BSS)V;
+			update([BSS[BS)S;
+			getCipherAlgorithm()B;
+			getPaddingAlgorithm()B;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method public static final getInstance(BZ)Ljavacardx/crypto/Cipher; 0 {
+			.stack 5;
+			.locals 3;
+
+				L0:	aconst_null;
+					astore_2;
+					sconst_3;
+					sstore_3;
+					sconst_1;
+					sstore 4;
+					sload_0;
+					stableswitch L21 -16 27 L20 L21 L21 L21 L21 L21 L21 L21 L21 L21 L21 L21 L21 L21 L21 L21 L21 L1 L3 L4 L15 L2 L5 L6 L16 L21 L17 L21 L18 L7 L8 L19 L21 L21 L21 L21 L21 L21 L11 L12 L9 L13 L14 L10;
+				L1:	sconst_3;
+					sstore_3;
+					sconst_1;
+					sstore 4;
+					goto_w L22;
+				L2:	sconst_4;
+					sstore_3;
+					sconst_1;
+					sstore 4;
+					goto_w L22;
+				L3:	sconst_3;
+					sstore_3;
+					sconst_2;
+					sstore 4;
+					goto_w L22;
+				L4:	sconst_3;
+					sstore_3;
+					sconst_3;
+					sstore 4;
+					goto_w L22;
+				L5:	sconst_4;
+					sstore_3;
+					sconst_2;
+					sstore 4;
+					goto L22;
+				L6:	sconst_4;
+					sstore_3;
+					sconst_3;
+					sstore 4;
+					goto L22;
+				L7:	sconst_1;
+					sstore_3;
+					sconst_1;
+					sstore 4;
+					goto L22;
+				L8:	sconst_2;
+					sstore_3;
+					sconst_1;
+					sstore 4;
+					goto L22;
+				L9:	sconst_1;
+					sstore_3;
+					bspush 6;
+					sstore 4;
+					goto L22;
+				L10:	sconst_2;
+					sstore_3;
+					bspush 6;
+					sstore 4;
+					goto L22;
+				L11:	sconst_1;
+					sstore_3;
+					sconst_2;
+					sstore 4;
+					goto L22;
+				L12:	sconst_1;
+					sstore_3;
+					sconst_3;
+					sstore 4;
+					goto L22;
+				L13:	sconst_2;
+					sstore_3;
+					sconst_2;
+					sstore 4;
+					goto L22;
+				L14:	sconst_2;
+					sstore_3;
+					sconst_3;
+					sstore 4;
+					goto L22;
+				L15:	sconst_3;
+					sstore_3;
+					bspush 6;
+					sstore 4;
+					goto L22;
+				L16:	sconst_4;
+					sstore_3;
+					bspush 6;
+					sstore 4;
+					goto L22;
+				L17:	bspush 7;
+					sstore_3;
+					bspush 7;
+					sstore 4;
+					goto L22;
+				L18:	bspush 7;
+					sstore_3;
+					sconst_1;
+					sstore 4;
+					goto L22;
+				L19:	bspush 7;
+					sstore_3;
+					bspush 9;
+					sstore 4;
+					goto L22;
+				L20:	bspush 8;
+					sstore_3;
+					sconst_1;
+					sstore 4;
+					goto L22;
+				L21:	sconst_3;
+					invokestatic 19;		// javacard/security/CryptoException.throwIt(S)V
+				L22:	sload_0;
+					sload_3;
+					sload 4;
+					sconst_0;
+					bspush 80;
+					invokestatic 38;		// mmar/nativojc/InternalNativoJavaCard.checkDeviceLimitations(BBBBB)B
+					ifeq L24;
+				L23:	sconst_3;
+					invokestatic 19;		// javacard/security/CryptoException.throwIt(S)V
+				L24:	sload_3;
+					stableswitch L29 1 8 L26 L26 L25 L25 L29 L29 L28 L27;
+				L25:	new 39;		// javacardx/crypto/NormalCipherDES
+					dup;
+					sload_0;
+					sload_3;
+					sload 4;
+					invokespecial 40;		// javacardx/crypto/NormalCipherDES.<init>(BBB)V
+					astore_2;
+					goto L29;
+				L26:	new 41;		// javacardx/crypto/NormalCipherAES
+					dup;
+					sload_0;
+					sload_3;
+					sload 4;
+					invokespecial 42;		// javacardx/crypto/NormalCipherAES.<init>(BBB)V
+					astore_2;
+					goto L29;
+				L27:	new 41;		// javacardx/crypto/NormalCipherAES
+					dup;
+					sload_0;
+					sload_3;
+					sload 4;
+					invokespecial 42;		// javacardx/crypto/NormalCipherAES.<init>(BBB)V
+					astore_2;
+					goto L29;
+				L28:	new 43;		// javacardx/crypto/NormalCipherRSA
+					dup;
+					sload_0;
+					sload 4;
+					invokespecial 50;		// javacardx/crypto/NormalCipherRSA.<init>(BB)V
+					astore_2;
+				L29:	aload_2;
+					areturn;
+		}
+
+		.method public static final getInstance(BBZ)Ljavacardx/crypto/Cipher; 2 {
+			.stack 5;
+			.locals 1;
+
+				L0:	aconst_null;
+					astore_3;
+					sload_0;
+					sload_1;
+					sconst_0;
+					sconst_0;
+					bspush 96;
+					invokestatic 38;		// mmar/nativojc/InternalNativoJavaCard.checkDeviceLimitations(BBBBB)B
+					ifeq L2;
+				L1:	sconst_3;
+					invokestatic 19;		// javacard/security/CryptoException.throwIt(S)V
+				L2:	sload_0;
+					stableswitch L39 1 8 L15 L21 L3 L9 L39 L39 L30 L27;
+				L3:	sload_1;
+					stableswitch L8 1 6 L4 L5 L6 L8 L8 L7;
+				L4:	new 39;		// javacardx/crypto/NormalCipherDES
+					dup;
+					sconst_1;
+					sconst_3;
+					sconst_1;
+					invokespecial 40;		// javacardx/crypto/NormalCipherDES.<init>(BBB)V
+					astore_3;
+					goto_w L39;
+				L5:	new 39;		// javacardx/crypto/NormalCipherDES
+					dup;
+					sconst_2;
+					sconst_3;
+					sconst_2;
+					invokespecial 40;		// javacardx/crypto/NormalCipherDES.<init>(BBB)V
+					astore_3;
+					goto_w L39;
+				L6:	new 39;		// javacardx/crypto/NormalCipherDES
+					dup;
+					sconst_3;
+					sconst_3;
+					sconst_3;
+					invokespecial 40;		// javacardx/crypto/NormalCipherDES.<init>(BBB)V
+					astore_3;
+					goto_w L39;
+				L7:	new 39;		// javacardx/crypto/NormalCipherDES
+					dup;
+					sconst_4;
+					sconst_3;
+					bspush 6;
+					invokespecial 40;		// javacardx/crypto/NormalCipherDES.<init>(BBB)V
+					astore_3;
+					goto_w L39;
+				L8:	goto_w L39;
+				L9:	sload_1;
+					stableswitch L14 1 6 L10 L11 L12 L14 L14 L13;
+				L10:	new 39;		// javacardx/crypto/NormalCipherDES
+					dup;
+					sconst_5;
+					sconst_4;
+					sconst_1;
+					invokespecial 40;		// javacardx/crypto/NormalCipherDES.<init>(BBB)V
+					astore_3;
+					goto_w L39;
+				L11:	new 39;		// javacardx/crypto/NormalCipherDES
+					dup;
+					bspush 6;
+					sconst_4;
+					sconst_2;
+					invokespecial 40;		// javacardx/crypto/NormalCipherDES.<init>(BBB)V
+					astore_3;
+					goto_w L39;
+				L12:	new 39;		// javacardx/crypto/NormalCipherDES
+					dup;
+					bspush 7;
+					sconst_4;
+					sconst_3;
+					invokespecial 40;		// javacardx/crypto/NormalCipherDES.<init>(BBB)V
+					astore_3;
+					goto_w L39;
+				L13:	new 39;		// javacardx/crypto/NormalCipherDES
+					dup;
+					bspush 8;
+					sconst_4;
+					bspush 6;
+					invokespecial 40;		// javacardx/crypto/NormalCipherDES.<init>(BBB)V
+					astore_3;
+					goto_w L39;
+				L14:	goto_w L39;
+				L15:	sload_1;
+					stableswitch L20 1 6 L16 L17 L18 L20 L20 L19;
+				L16:	new 41;		// javacardx/crypto/NormalCipherAES
+					dup;
+					bspush 13;
+					sconst_1;
+					sconst_1;
+					invokespecial 42;		// javacardx/crypto/NormalCipherAES.<init>(BBB)V
+					astore_3;
+					goto_w L39;
+				L17:	new 41;		// javacardx/crypto/NormalCipherAES
+					dup;
+					bspush 22;
+					sconst_1;
+					sconst_2;
+					invokespecial 42;		// javacardx/crypto/NormalCipherAES.<init>(BBB)V
+					astore_3;
+					goto_w L39;
+				L18:	new 41;		// javacardx/crypto/NormalCipherAES
+					dup;
+					bspush 23;
+					sconst_1;
+					sconst_3;
+					invokespecial 42;		// javacardx/crypto/NormalCipherAES.<init>(BBB)V
+					astore_3;
+					goto_w L39;
+				L19:	new 41;		// javacardx/crypto/NormalCipherAES
+					dup;
+					bspush 24;
+					sconst_1;
+					bspush 6;
+					invokespecial 42;		// javacardx/crypto/NormalCipherAES.<init>(BBB)V
+					astore_3;
+					goto_w L39;
+				L20:	goto_w L39;
+				L21:	sload_1;
+					stableswitch L26 1 6 L22 L23 L24 L26 L26 L25;
+				L22:	new 41;		// javacardx/crypto/NormalCipherAES
+					dup;
+					bspush 14;
+					sconst_2;
+					sconst_1;
+					invokespecial 42;		// javacardx/crypto/NormalCipherAES.<init>(BBB)V
+					astore_3;
+					goto_w L39;
+				L23:	new 41;		// javacardx/crypto/NormalCipherAES
+					dup;
+					bspush 25;
+					sconst_2;
+					sconst_2;
+					invokespecial 42;		// javacardx/crypto/NormalCipherAES.<init>(BBB)V
+					astore_3;
+					goto_w L39;
+				L24:	new 41;		// javacardx/crypto/NormalCipherAES
+					dup;
+					bspush 26;
+					sconst_2;
+					sconst_3;
+					invokespecial 42;		// javacardx/crypto/NormalCipherAES.<init>(BBB)V
+					astore_3;
+					goto_w L39;
+				L25:	new 41;		// javacardx/crypto/NormalCipherAES
+					dup;
+					bspush 27;
+					sconst_2;
+					bspush 6;
+					invokespecial 42;		// javacardx/crypto/NormalCipherAES.<init>(BBB)V
+					astore_3;
+					goto_w L39;
+				L26:	goto_w L39;
+				L27:	sload_1;
+					slookupswitch L29 1 1 L28;
+				L28:	new 41;		// javacardx/crypto/NormalCipherAES
+					dup;
+					bspush -16;
+					bspush 8;
+					sconst_1;
+					invokespecial 42;		// javacardx/crypto/NormalCipherAES.<init>(BBB)V
+					astore_3;
+					goto_w L39;
+				L29:	goto_w L39;
+				L30:	sload_1;
+					stableswitch L38 1 16 L31 L38 L38 L38 L38 L38 L32 L38 L33 L38 L38 L38 L34 L35 L36 L37;
+				L31:	new 43;		// javacardx/crypto/NormalCipherRSA
+					dup;
+					bspush 12;
+					sconst_1;
+					invokespecial 50;		// javacardx/crypto/NormalCipherRSA.<init>(BB)V
+					astore_3;
+					goto L39;
+				L32:	new 43;		// javacardx/crypto/NormalCipherRSA
+					dup;
+					bspush 10;
+					bspush 7;
+					invokespecial 50;		// javacardx/crypto/NormalCipherRSA.<init>(BB)V
+					astore_3;
+					goto L39;
+				L33:	new 43;		// javacardx/crypto/NormalCipherRSA
+					dup;
+					bspush 15;
+					bspush 9;
+					invokespecial 50;		// javacardx/crypto/NormalCipherRSA.<init>(BB)V
+					astore_3;
+					goto L39;
+				L34:	new 43;		// javacardx/crypto/NormalCipherRSA
+					dup;
+					bspush 15;
+					bspush 13;
+					invokespecial 50;		// javacardx/crypto/NormalCipherRSA.<init>(BB)V
+					astore_3;
+					goto L39;
+				L35:	new 43;		// javacardx/crypto/NormalCipherRSA
+					dup;
+					bspush 15;
+					bspush 14;
+					invokespecial 50;		// javacardx/crypto/NormalCipherRSA.<init>(BB)V
+					astore_3;
+					goto L39;
+				L36:	new 43;		// javacardx/crypto/NormalCipherRSA
+					dup;
+					bspush 15;
+					bspush 15;
+					invokespecial 50;		// javacardx/crypto/NormalCipherRSA.<init>(BB)V
+					astore_3;
+					goto L39;
+				L37:	new 43;		// javacardx/crypto/NormalCipherRSA
+					dup;
+					bspush 15;
+					bspush 16;
+					invokespecial 50;		// javacardx/crypto/NormalCipherRSA.<init>(BB)V
+					astore_3;
+					goto L39;
+				L38:	goto L39;
+				L39:	aload_3;
+					ifnonnull L41;
+				L40:	sconst_3;
+					invokestatic 19;		// javacard/security/CryptoException.throwIt(S)V
+				L41:	aload_3;
+					areturn;
+		}
+
+		.method protected <init>()V 1 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 51;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public abstract init(Ljavacard/security/Key;B)V 3 {
+			.descriptor	Ljavacard/security/Key;	1.0;
+
+		}
+
+		.method public abstract init(Ljavacard/security/Key;B[BSS)V 4 {
+			.descriptor	Ljavacard/security/Key;	1.0;
+
+		}
+
+		.method public abstract getAlgorithm()B 2 {
+		}
+
+		.method public abstract doFinal([BSS[BS)S 1 {
+		}
+
+		.method public abstract update([BSS[BS)S 5 {
+		}
+
+		.method public abstract getCipherAlgorithm()B 6 {
+		}
+
+		.method public abstract getPaddingAlgorithm()B 7 {
+		}
+
+	}
+
+	.class public final Cipher$OneShot 2 extends Cipher {
+
+		.fields {
+			private 0.0[] actualInstance 0;		// [Ljava/lang/Object;
+			private static final byte SECURITY_EXCEPTION = 6;		// B
+			private static final short JCRE_ENTRY_POINT_TEMPORAL = 897;		// S
+			private static Cipher$OneShot systemInstance;		// Ljavacardx/crypto/Cipher$OneShot;
+			private static boolean[] opened;		// [Z
+		}
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+			doFinal([BSS[BS)S;
+			getAlgorithm()B;
+			init(Ljavacard/security/Key;B)V;
+			init(Ljavacard/security/Key;B[BSS)V;
+			update([BSS[BS)S;
+			getCipherAlgorithm()B;
+			getPaddingAlgorithm()B;
+			close()V;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method public static final open(BB)Ljavacardx/crypto/Cipher$OneShot; 0 {
+			.stack 4;
+			.locals 0;
+
+				L0:	getstatic_a 52;		// reference javacardx/crypto/Cipher$OneShot.systemInstance
+					ifnonnull L2;
+				L1:	new 53;		// javacardx/crypto/Cipher$OneShot
+					dup;
+					invokespecial 54;		// javacardx/crypto/Cipher$OneShot.<init>()V
+					putstatic_a 52;		// reference javacardx/crypto/Cipher$OneShot.systemInstance
+					getstatic_a 52;		// reference javacardx/crypto/Cipher$OneShot.systemInstance
+					sspush 897;
+					invokestatic 55;		// mmar/nativojc/InternalNativoJavaCard.setContext(Ljava/lang/Object;S)V
+				L2:	getstatic_a 58;		// reference javacardx/crypto/Cipher$OneShot.opened
+					ifnonnull L4;
+				L3:	sconst_1;
+					sconst_2;
+					invokestatic 59;		// javacard/framework/JCSystem.makeTransientBooleanArray(SB)[Z
+					putstatic_a 58;		// reference javacardx/crypto/Cipher$OneShot.opened
+					getstatic_a 58;		// reference javacardx/crypto/Cipher$OneShot.opened
+					sspush 897;
+					invokestatic 55;		// mmar/nativojc/InternalNativoJavaCard.setContext(Ljava/lang/Object;S)V
+				L4:	invokestatic 60;		// javacardx/crypto/Cipher$OneShot.isClosed()Z
+					ifeq L6;
+				L5:	getstatic_a 52;		// reference javacardx/crypto/Cipher$OneShot.systemInstance
+					sload_0;
+					sload_1;
+					sconst_0;
+					invokestatic 61;		// javacardx/crypto/Cipher.getInstance(BBZ)Ljavacardx/crypto/Cipher;
+					sspush 897;
+					invokespecial 62;		// javacardx/crypto/Cipher$OneShot.setActual(Ljavacardx/crypto/Cipher;S)V
+					goto L7;
+				L6:	sconst_5;
+					invokestatic 18;		// javacard/framework/SystemException.throwIt(S)V
+				L7:	getstatic_a 52;		// reference javacardx/crypto/Cipher$OneShot.systemInstance
+					areturn;
+		}
+
+		.method private static isClosed()Z {
+			.stack 2;
+			.locals 0;
+
+				L0:	getstatic_a 58;		// reference javacardx/crypto/Cipher$OneShot.opened
+					sconst_0;
+					baload;
+					ifne L2;
+				L1:	sconst_1;
+					goto L3;
+				L2:	sconst_0;
+				L3:	sreturn;
+		}
+
+		.method private isActualClosed()Z {
+			.stack 2;
+			.locals 0;
+
+				L0:	getfield_a_this 0;		// reference javacardx/crypto/Cipher$OneShot.actualInstance
+					sconst_0;
+					aaload;
+					ifnonnull L2;
+				L1:	sconst_1;
+					goto L3;
+				L2:	sconst_0;
+				L3:	sreturn;
+		}
+
+		.method private checkContext()Z {
+			.stack 3;
+			.locals 1;
+
+				L0:	invokestatic 20;		// mmar/nativojc/InternalNativoJavaCard.getPreviousContext()S
+					sstore_1;
+					sload_1;
+					ifeq L2;
+				L1:	sload_1;
+					getfield_a_this 0;		// reference javacardx/crypto/Cipher$OneShot.actualInstance
+					sconst_0;
+					aaload;
+					invokestatic 21;		// mmar/nativojc/InternalNativoJavaCard.getContextoByObject(Ljava/lang/Object;)S
+					if_scmpne L3;
+				L2:	sconst_1;
+					goto L4;
+				L3:	sconst_0;
+				L4:	sreturn;
+		}
+
+		.method private setActual(Ljavacardx/crypto/Cipher;S)V {
+			.stack 3;
+			.locals 0;
+
+				L0:	getfield_a_this 0;		// reference javacardx/crypto/Cipher$OneShot.actualInstance
+					sload_2;
+					invokestatic 55;		// mmar/nativojc/InternalNativoJavaCard.setContext(Ljava/lang/Object;S)V
+					getfield_a_this 0;		// reference javacardx/crypto/Cipher$OneShot.actualInstance
+					sconst_0;
+					aload_1;
+					aastore;
+					getstatic_a 58;		// reference javacardx/crypto/Cipher$OneShot.opened
+					sconst_0;
+					sconst_1;
+					bastore;
+					return;
+		}
+
+		.method private <init>()V {
+			.stack 3;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 22;		// javacardx/crypto/Cipher.<init>()V
+					aload_0;
+					sconst_1;
+					sconst_1;
+					invokestatic 23;		// javacard/framework/JCSystem.makeTransientObjectArray(SB)[Ljava/lang/Object;
+					putfield_a 0;		// reference javacardx/crypto/Cipher$OneShot.actualInstance
+					return;
+		}
+
+		.method public close()V 8 {
+			.stack 3;
+			.locals 0;
+
+				L0:	invokestatic 60;		// javacardx/crypto/Cipher$OneShot.isClosed()Z
+					ifne L2;
+				L1:	aload_0;
+					invokespecial 24;		// javacardx/crypto/Cipher$OneShot.isActualClosed()Z
+					ifeq L3;
+				L2:	return;
+				L3:	aload_0;
+					invokespecial 25;		// javacardx/crypto/Cipher$OneShot.checkContext()Z
+					ifne L5;
+				L4:	bspush 6;
+					invokestatic 26;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 27;		// T_CLASSORINTERFACE java/lang/SecurityException
+					athrow;
+				L5:	getfield_a_this 0;		// reference javacardx/crypto/Cipher$OneShot.actualInstance
+					sconst_0;
+					aconst_null;
+					aastore;
+					getstatic_a 58;		// reference javacardx/crypto/Cipher$OneShot.opened
+					sconst_0;
+					sconst_0;
+					bastore;
+					invokestatic 28;		// javacard/framework/JCSystem.isObjectDeletionSupported()Z
+					ifeq L7;
+				L6:	invokestatic 29;		// javacard/framework/JCSystem.requestObjectDeletion()V
+				L7:	return;
+		}
+
+		.method public update([BSS[BS)S 5 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_5;
+					invokestatic 19;		// javacard/security/CryptoException.throwIt(S)V
+					sconst_0;
+					sreturn;
+		}
+
+		.method public init(Ljavacard/security/Key;B)V 3 {
+			.stack 3;
+			.locals 0;
+
+			.descriptor	Ljavacard/security/Key;	1.0;
+
+				L0:	aload_0;
+					invokespecial 24;		// javacardx/crypto/Cipher$OneShot.isActualClosed()Z
+					ifeq L2;
+				L1:	sconst_5;
+					invokestatic 19;		// javacard/security/CryptoException.throwIt(S)V
+				L2:	aload_0;
+					invokespecial 25;		// javacardx/crypto/Cipher$OneShot.checkContext()Z
+					ifne L4;
+				L3:	bspush 6;
+					invokestatic 26;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 27;		// T_CLASSORINTERFACE java/lang/SecurityException
+					athrow;
+				L4:	getfield_a_this 0;		// reference javacardx/crypto/Cipher$OneShot.actualInstance
+					sconst_0;
+					aaload;
+					checkcast 0 30;		// T_CLASSORINTERFACE javacardx/crypto/Cipher
+					aload_1;
+					sload_2;
+					invokevirtual 31;		// init(Ljavacard/security/Key;B)V
+					return;
+		}
+
+		.method public init(Ljavacard/security/Key;B[BSS)V 4 {
+			.stack 6;
+			.locals 0;
+
+			.descriptor	Ljavacard/security/Key;	1.0;
+
+				L0:	aload_0;
+					invokespecial 24;		// javacardx/crypto/Cipher$OneShot.isActualClosed()Z
+					ifeq L2;
+				L1:	sconst_5;
+					invokestatic 19;		// javacard/security/CryptoException.throwIt(S)V
+				L2:	aload_0;
+					invokespecial 25;		// javacardx/crypto/Cipher$OneShot.checkContext()Z
+					ifne L4;
+				L3:	bspush 6;
+					invokestatic 26;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 27;		// T_CLASSORINTERFACE java/lang/SecurityException
+					athrow;
+				L4:	getfield_a_this 0;		// reference javacardx/crypto/Cipher$OneShot.actualInstance
+					sconst_0;
+					aaload;
+					checkcast 0 30;		// T_CLASSORINTERFACE javacardx/crypto/Cipher
+					aload_1;
+					sload_2;
+					aload_3;
+					sload 4;
+					sload 5;
+					invokevirtual 32;		// init(Ljavacard/security/Key;B[BSS)V
+					return;
+		}
+
+		.method public getAlgorithm()B 2 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 24;		// javacardx/crypto/Cipher$OneShot.isActualClosed()Z
+					ifeq L2;
+				L1:	sconst_5;
+					invokestatic 19;		// javacard/security/CryptoException.throwIt(S)V
+				L2:	aload_0;
+					invokespecial 25;		// javacardx/crypto/Cipher$OneShot.checkContext()Z
+					ifne L4;
+				L3:	bspush 6;
+					invokestatic 26;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 27;		// T_CLASSORINTERFACE java/lang/SecurityException
+					athrow;
+				L4:	getfield_a_this 0;		// reference javacardx/crypto/Cipher$OneShot.actualInstance
+					sconst_0;
+					aaload;
+					checkcast 0 30;		// T_CLASSORINTERFACE javacardx/crypto/Cipher
+					invokevirtual 33;		// getAlgorithm()B
+					sreturn;
+		}
+
+		.method public getCipherAlgorithm()B 6 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 24;		// javacardx/crypto/Cipher$OneShot.isActualClosed()Z
+					ifeq L2;
+				L1:	sconst_5;
+					invokestatic 19;		// javacard/security/CryptoException.throwIt(S)V
+				L2:	aload_0;
+					invokespecial 25;		// javacardx/crypto/Cipher$OneShot.checkContext()Z
+					ifne L4;
+				L3:	bspush 6;
+					invokestatic 26;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 27;		// T_CLASSORINTERFACE java/lang/SecurityException
+					athrow;
+				L4:	getfield_a_this 0;		// reference javacardx/crypto/Cipher$OneShot.actualInstance
+					sconst_0;
+					aaload;
+					checkcast 0 30;		// T_CLASSORINTERFACE javacardx/crypto/Cipher
+					invokevirtual 34;		// getCipherAlgorithm()B
+					sreturn;
+		}
+
+		.method public getPaddingAlgorithm()B 7 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 24;		// javacardx/crypto/Cipher$OneShot.isActualClosed()Z
+					ifeq L2;
+				L1:	sconst_5;
+					invokestatic 19;		// javacard/security/CryptoException.throwIt(S)V
+				L2:	aload_0;
+					invokespecial 25;		// javacardx/crypto/Cipher$OneShot.checkContext()Z
+					ifne L4;
+				L3:	bspush 6;
+					invokestatic 26;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 27;		// T_CLASSORINTERFACE java/lang/SecurityException
+					athrow;
+				L4:	getfield_a_this 0;		// reference javacardx/crypto/Cipher$OneShot.actualInstance
+					sconst_0;
+					aaload;
+					checkcast 0 30;		// T_CLASSORINTERFACE javacardx/crypto/Cipher
+					invokevirtual 35;		// getPaddingAlgorithm()B
+					sreturn;
+		}
+
+		.method public doFinal([BSS[BS)S 1 {
+			.stack 6;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 24;		// javacardx/crypto/Cipher$OneShot.isActualClosed()Z
+					ifeq L2;
+				L1:	sconst_5;
+					invokestatic 19;		// javacard/security/CryptoException.throwIt(S)V
+				L2:	aload_0;
+					invokespecial 25;		// javacardx/crypto/Cipher$OneShot.checkContext()Z
+					ifne L4;
+				L3:	bspush 6;
+					invokestatic 26;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 27;		// T_CLASSORINTERFACE java/lang/SecurityException
+					athrow;
+				L4:	getfield_a_this 0;		// reference javacardx/crypto/Cipher$OneShot.actualInstance
+					sconst_0;
+					aaload;
+					checkcast 0 30;		// T_CLASSORINTERFACE javacardx/crypto/Cipher
+					aload_1;
+					sload_2;
+					sload_3;
+					aload 4;
+					sload 5;
+					invokevirtual 36;		// doFinal([BSS[BS)S
+					sreturn;
+		}
+
+	}
+
+	.class public abstract AEADCipher 3 extends Cipher {
+
+		.fields {
+			public static final byte CIPHER_AES_GCM = -15;		// B
+			public static final byte CIPHER_AES_CCM = -14;		// B
+			public static final byte ALG_AES_GCM = -13;		// B
+			public static final byte ALG_AES_CCM = -12;		// B
+		}
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+			doFinal([BSS[BS)S;
+			getAlgorithm()B;
+			init(Ljavacard/security/Key;B)V;
+			init(Ljavacard/security/Key;B[BSS)V;
+			update([BSS[BS)S;
+			getCipherAlgorithm()B;
+			getPaddingAlgorithm()B;
+			init(Ljavacard/security/Key;B[BSSSSS)V;
+			updateAAD([BSS)V;
+			retrieveTag([BSS)S;
+			verifyTag([BSSS)Z;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method protected <init>()V 0 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 22;		// javacardx/crypto/Cipher.<init>()V
+					return;
+		}
+
+		.method public abstract init(Ljavacard/security/Key;B)V 3 {
+			.descriptor	Ljavacard/security/Key;	1.0;
+
+		}
+
+		.method public abstract init(Ljavacard/security/Key;B[BSS)V 4 {
+			.descriptor	Ljavacard/security/Key;	1.0;
+
+		}
+
+		.method public abstract init(Ljavacard/security/Key;B[BSSSSS)V 8 {
+			.descriptor	Ljavacard/security/Key;	1.0;
+
+		}
+
+		.method public abstract updateAAD([BSS)V 9 {
+		}
+
+		.method public abstract update([BSS[BS)S 5 {
+		}
+
+		.method public abstract doFinal([BSS[BS)S 1 {
+		}
+
+		.method public abstract retrieveTag([BSS)S 10 {
+		}
+
+		.method public abstract verifyTag([BSSS)Z 11 {
+		}
+
+	}
+
+	.class  NormalCipherAES extends Cipher {
+
+		.fields {
+			protected byte algoritmo 0;		// B
+			protected short longitudFirma 1;		// S
+			protected byte cipherAlgorithm 2;		// B
+			protected byte paddingAlgorithm 3;		// B
+			protected byte[] bufferDatos 4;		// [B
+			protected byte[] datosInit 5;		// [B
+			private static final byte NULL_POINTER_EXCEPTION = 5;		// B
+			private static final byte ARRAY_INDEX_OUT_OF_BOUNDS_EXCEPTION = 1;		// B
+			private static final byte SECURITY_EXCEPTION = 6;		// B
+		}
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+			doFinal([BSS[BS)S;
+			getAlgorithm()B;
+			init(Ljavacard/security/Key;B)V;
+			init(Ljavacard/security/Key;B[BSS)V;
+			update([BSS[BS)S;
+			getCipherAlgorithm()B;
+			getPaddingAlgorithm()B;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method  <init>(BBB)V {
+			.stack 3;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 22;		// javacardx/crypto/Cipher.<init>()V
+					aload_0;
+					bspush 50;
+					sconst_1;
+					invokestatic 37;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
+					putfield_a 1;		// reference javacardx/crypto/NormalCipherAES.bufferDatos
+					aload_0;
+					sconst_5;
+					newarray 11;
+					putfield_a 2;		// reference javacardx/crypto/NormalCipherAES.datosInit
+					aload_0;
+					sload_1;
+					putfield_b 3;		// byte javacardx/crypto/NormalCipherAES.algoritmo
+					aload_0;
+					bspush 16;
+					putfield_s 4;		// short javacardx/crypto/NormalCipherAES.longitudFirma
+					aload_0;
+					sload_2;
+					putfield_b 5;		// byte javacardx/crypto/NormalCipherAES.cipherAlgorithm
+					aload_0;
+					sload_3;
+					putfield_b 6;		// byte javacardx/crypto/NormalCipherAES.paddingAlgorithm
+					return;
+		}
+
+		.method public init(Ljavacard/security/Key;B)V 3 {
+			.stack 3;
+			.locals 2;
+
+			.descriptor	Ljavacard/security/Key;	1.0;
+
+				L0:	sconst_2;
+					invokestatic 44;		// mmar/nativojc/InternalNativoJavaCard.initCipherAES(B)S
+					sstore_3;
+					invokestatic 45;		// mmar/nativojc/InternalNativoJavaCard.getInvResult()S
+					sstore 4;
+					aload_0;
+					sload_3;
+					sload 4;
+					invokespecial 46;		// javacardx/crypto/NormalCipherAES.chequeaResultado(SS)V
+					return;
+		}
+
+		.method public init(Ljavacard/security/Key;B[BSS)V 4 {
+			.stack 3;
+			.locals 2;
+
+			.descriptor	Ljavacard/security/Key;	1.0;
+
+				L0:	sconst_5;
+					invokestatic 44;		// mmar/nativojc/InternalNativoJavaCard.initCipherAES(B)S
+					sstore 6;
+					invokestatic 45;		// mmar/nativojc/InternalNativoJavaCard.getInvResult()S
+					sstore 7;
+					aload_0;
+					sload 6;
+					sload 7;
+					invokespecial 46;		// javacardx/crypto/NormalCipherAES.chequeaResultado(SS)V
+					return;
+		}
+
+		.method public getAlgorithm()B 2 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_b_this 3;		// byte javacardx/crypto/NormalCipherAES.algoritmo
+					sreturn;
+		}
+
+		.method public doFinal([BSS[BS)S 1 {
+			.stack 3;
+			.locals 2;
+
+				L0:	sconst_1;
+					invokestatic 47;		// mmar/nativojc/InternalNativoJavaCard.gestionCipherDES_AES(Z)S
+					sstore 6;
+					invokestatic 45;		// mmar/nativojc/InternalNativoJavaCard.getInvResult()S
+					sstore 7;
+					aload_0;
+					sload 6;
+					sload 7;
+					invokespecial 46;		// javacardx/crypto/NormalCipherAES.chequeaResultado(SS)V
+					sload 6;
+					sreturn;
+		}
+
+		.method public update([BSS[BS)S 5 {
+			.stack 3;
+			.locals 2;
+
+				L0:	sconst_0;
+					invokestatic 47;		// mmar/nativojc/InternalNativoJavaCard.gestionCipherDES_AES(Z)S
+					sstore 6;
+					invokestatic 45;		// mmar/nativojc/InternalNativoJavaCard.getInvResult()S
+					sstore 7;
+					aload_0;
+					sload 6;
+					sload 7;
+					invokespecial 46;		// javacardx/crypto/NormalCipherAES.chequeaResultado(SS)V
+					sload 6;
+					sreturn;
+		}
+
+		.method public getCipherAlgorithm()B 6 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_b_this 5;		// byte javacardx/crypto/NormalCipherAES.cipherAlgorithm
+					sreturn;
+		}
+
+		.method public getPaddingAlgorithm()B 7 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_b_this 6;		// byte javacardx/crypto/NormalCipherAES.paddingAlgorithm
+					sreturn;
+		}
+
+		.method private chequeaResultado(SS)V {
+			.stack 2;
+			.locals 0;
+
+				L0:	sload_1;
+					slookupswitch L7 6 -30720 L3 -26368 L2 -24576 L4 -20480 L5 -16384 L1 -12288 L6;
+				L1:	sconst_5;
+					invokestatic 26;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 48;		// T_CLASSORINTERFACE java/lang/NullPointerException
+					athrow;
+				L2:	sconst_1;
+					invokestatic 26;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 49;		// T_CLASSORINTERFACE java/lang/ArrayIndexOutOfBoundsException
+					athrow;
+				L3:	sconst_5;
+					invokestatic 19;		// javacard/security/CryptoException.throwIt(S)V
+				L4:	sconst_4;
+					invokestatic 19;		// javacard/security/CryptoException.throwIt(S)V
+				L5:	sconst_2;
+					invokestatic 19;		// javacard/security/CryptoException.throwIt(S)V
+				L6:	sconst_1;
+					invokestatic 19;		// javacard/security/CryptoException.throwIt(S)V
+				L7:	sload_1;
+					sload_2;
+					sand;
+					ifne L9;
+				L8:	sload_1;
+					sload_2;
+					sor;
+					sconst_m1;
+					if_scmpeq L10;
+				L9:	bspush 6;
+					invokestatic 26;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 27;		// T_CLASSORINTERFACE java/lang/SecurityException
+					athrow;
+				L10:	return;
+		}
+
+	}
+
+	.class  NormalCipherDES extends Cipher {
+
+		.fields {
+			protected byte algoritmo 0;		// B
+			protected short longitudFirma 1;		// S
+			protected byte cipherAlgorithm 2;		// B
+			protected byte paddingAlgorithm 3;		// B
+			protected byte[] bufferDatos 4;		// [B
+			protected byte[] datosInit 5;		// [B
+			private static final byte NULL_POINTER_EXCEPTION = 5;		// B
+			private static final byte ARRAY_INDEX_OUT_OF_BOUNDS_EXCEPTION = 1;		// B
+			private static final byte SECURITY_EXCEPTION = 6;		// B
+		}
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+			doFinal([BSS[BS)S;
+			getAlgorithm()B;
+			init(Ljavacard/security/Key;B)V;
+			init(Ljavacard/security/Key;B[BSS)V;
+			update([BSS[BS)S;
+			getCipherAlgorithm()B;
+			getPaddingAlgorithm()B;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method  <init>(BBB)V {
+			.stack 3;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 22;		// javacardx/crypto/Cipher.<init>()V
+					aload_0;
+					bspush 26;
+					sconst_1;
+					invokestatic 37;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
+					putfield_a 7;		// reference javacardx/crypto/NormalCipherDES.bufferDatos
+					aload_0;
+					sconst_5;
+					newarray 11;
+					putfield_a 8;		// reference javacardx/crypto/NormalCipherDES.datosInit
+					aload_0;
+					sload_1;
+					putfield_b 9;		// byte javacardx/crypto/NormalCipherDES.algoritmo
+					aload_0;
+					bspush 8;
+					putfield_s 10;		// short javacardx/crypto/NormalCipherDES.longitudFirma
+					aload_0;
+					sload_2;
+					putfield_b 11;		// byte javacardx/crypto/NormalCipherDES.cipherAlgorithm
+					aload_0;
+					sload_3;
+					putfield_b 12;		// byte javacardx/crypto/NormalCipherDES.paddingAlgorithm
+					return;
+		}
+
+		.method public init(Ljavacard/security/Key;B)V 3 {
+			.stack 3;
+			.locals 2;
+
+			.descriptor	Ljavacard/security/Key;	1.0;
+
+				L0:	sconst_2;
+					invokestatic 56;		// mmar/nativojc/InternalNativoJavaCard.initCipherDES(B)S
+					sstore_3;
+					invokestatic 45;		// mmar/nativojc/InternalNativoJavaCard.getInvResult()S
+					sstore 4;
+					aload_0;
+					sload_3;
+					sload 4;
+					invokespecial 57;		// javacardx/crypto/NormalCipherDES.chequeaResultado(SS)V
+					return;
+		}
+
+		.method public init(Ljavacard/security/Key;B[BSS)V 4 {
+			.stack 3;
+			.locals 2;
+
+			.descriptor	Ljavacard/security/Key;	1.0;
+
+				L0:	sconst_5;
+					invokestatic 56;		// mmar/nativojc/InternalNativoJavaCard.initCipherDES(B)S
+					sstore 6;
+					invokestatic 45;		// mmar/nativojc/InternalNativoJavaCard.getInvResult()S
+					sstore 7;
+					aload_0;
+					sload 6;
+					sload 7;
+					invokespecial 57;		// javacardx/crypto/NormalCipherDES.chequeaResultado(SS)V
+					return;
+		}
+
+		.method public getAlgorithm()B 2 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_b_this 9;		// byte javacardx/crypto/NormalCipherDES.algoritmo
+					sreturn;
+		}
+
+		.method public doFinal([BSS[BS)S 1 {
+			.stack 3;
+			.locals 2;
+
+				L0:	sconst_1;
+					invokestatic 47;		// mmar/nativojc/InternalNativoJavaCard.gestionCipherDES_AES(Z)S
+					sstore 6;
+					invokestatic 45;		// mmar/nativojc/InternalNativoJavaCard.getInvResult()S
+					sstore 7;
+					aload_0;
+					sload 6;
+					sload 7;
+					invokespecial 57;		// javacardx/crypto/NormalCipherDES.chequeaResultado(SS)V
+					sload 6;
+					sreturn;
+		}
+
+		.method public update([BSS[BS)S 5 {
+			.stack 3;
+			.locals 2;
+
+				L0:	sconst_0;
+					invokestatic 47;		// mmar/nativojc/InternalNativoJavaCard.gestionCipherDES_AES(Z)S
+					sstore 6;
+					invokestatic 45;		// mmar/nativojc/InternalNativoJavaCard.getInvResult()S
+					sstore 7;
+					aload_0;
+					sload 6;
+					sload 7;
+					invokespecial 57;		// javacardx/crypto/NormalCipherDES.chequeaResultado(SS)V
+					sload 6;
+					sreturn;
+		}
+
+		.method public getCipherAlgorithm()B 6 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_b_this 11;		// byte javacardx/crypto/NormalCipherDES.cipherAlgorithm
+					sreturn;
+		}
+
+		.method public getPaddingAlgorithm()B 7 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_b_this 12;		// byte javacardx/crypto/NormalCipherDES.paddingAlgorithm
+					sreturn;
+		}
+
+		.method private chequeaResultado(SS)V {
+			.stack 2;
+			.locals 0;
+
+				L0:	sload_1;
+					slookupswitch L7 6 -30720 L3 -26368 L2 -24576 L4 -20480 L5 -16384 L1 -12288 L6;
+				L1:	sconst_5;
+					invokestatic 26;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 48;		// T_CLASSORINTERFACE java/lang/NullPointerException
+					athrow;
+				L2:	sconst_1;
+					invokestatic 26;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 49;		// T_CLASSORINTERFACE java/lang/ArrayIndexOutOfBoundsException
+					athrow;
+				L3:	sconst_5;
+					invokestatic 19;		// javacard/security/CryptoException.throwIt(S)V
+				L4:	sconst_4;
+					invokestatic 19;		// javacard/security/CryptoException.throwIt(S)V
+				L5:	sconst_2;
+					invokestatic 19;		// javacard/security/CryptoException.throwIt(S)V
+				L6:	sconst_1;
+					invokestatic 19;		// javacard/security/CryptoException.throwIt(S)V
+				L7:	sload_1;
+					sload_2;
+					sand;
+					ifne L9;
+				L8:	sload_1;
+					sload_2;
+					sor;
+					sconst_m1;
+					if_scmpeq L10;
+				L9:	bspush 6;
+					invokestatic 26;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 27;		// T_CLASSORINTERFACE java/lang/SecurityException
+					athrow;
+				L10:	return;
+		}
+
+	}
+
+	.class  NormalCipherRSA extends Cipher {
+
+		.fields {
+			protected byte algoritmo 0;		// B
+			protected short longitudFirma 1;		// S
+			protected byte cipherAlgorithm 2;		// B
+			protected byte paddingAlgorithm 3;		// B
+			protected byte[] bufferDatos 4;		// [B
+			protected byte[] datosInit 5;		// [B
+			private static final byte NULL_POINTER_EXCEPTION = 5;		// B
+			private static final byte ARRAY_INDEX_OUT_OF_BOUNDS_EXCEPTION = 1;		// B
+			private static final byte SECURITY_EXCEPTION = 6;		// B
+		}
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+			doFinal([BSS[BS)S;
+			getAlgorithm()B;
+			init(Ljavacard/security/Key;B)V;
+			init(Ljavacard/security/Key;B[BSS)V;
+			update([BSS[BS)S;
+			getCipherAlgorithm()B;
+			getPaddingAlgorithm()B;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method  <init>(BB)V {
+			.stack 3;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 22;		// javacardx/crypto/Cipher.<init>()V
+					aload_0;
+					sspush 258;
+					sconst_1;
+					invokestatic 37;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
+					putfield_a 13;		// reference javacardx/crypto/NormalCipherRSA.bufferDatos
+					aload_0;
+					sconst_5;
+					newarray 11;
+					putfield_a 14;		// reference javacardx/crypto/NormalCipherRSA.datosInit
+					aload_0;
+					sload_1;
+					putfield_b 15;		// byte javacardx/crypto/NormalCipherRSA.algoritmo
+					aload_0;
+					bspush 7;
+					putfield_b 16;		// byte javacardx/crypto/NormalCipherRSA.cipherAlgorithm
+					aload_0;
+					sload_2;
+					putfield_b 17;		// byte javacardx/crypto/NormalCipherRSA.paddingAlgorithm
+					return;
+		}
+
+		.method public init(Ljavacard/security/Key;B)V 3 {
+			.stack 3;
+			.locals 2;
+
+			.descriptor	Ljavacard/security/Key;	1.0;
+
+				L0:	invokestatic 63;		// mmar/nativojc/InternalNativoJavaCard.initCipherRSA()S
+					sstore_3;
+					invokestatic 45;		// mmar/nativojc/InternalNativoJavaCard.getInvResult()S
+					sstore 4;
+					aload_0;
+					sload_3;
+					sload 4;
+					invokespecial 64;		// javacardx/crypto/NormalCipherRSA.chequeaResultado(SS)V
+					return;
+		}
+
+		.method public init(Ljavacard/security/Key;B[BSS)V 4 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljavacard/security/Key;	1.0;
+
+				L0:	sconst_1;
+					invokestatic 19;		// javacard/security/CryptoException.throwIt(S)V
+					return;
+		}
+
+		.method public getAlgorithm()B 2 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_b_this 15;		// byte javacardx/crypto/NormalCipherRSA.algoritmo
+					sreturn;
+		}
+
+		.method public doFinal([BSS[BS)S 1 {
+			.stack 3;
+			.locals 2;
+
+				L0:	sconst_1;
+					invokestatic 65;		// mmar/nativojc/InternalNativoJavaCard.gestionCipherRSA(B)S
+					sstore 6;
+					invokestatic 45;		// mmar/nativojc/InternalNativoJavaCard.getInvResult()S
+					sstore 7;
+					aload_0;
+					sload 6;
+					sload 7;
+					invokespecial 64;		// javacardx/crypto/NormalCipherRSA.chequeaResultado(SS)V
+					sload 6;
+					sreturn;
+		}
+
+		.method public update([BSS[BS)S 5 {
+			.stack 3;
+			.locals 2;
+
+				L0:	sconst_0;
+					invokestatic 65;		// mmar/nativojc/InternalNativoJavaCard.gestionCipherRSA(B)S
+					sstore 6;
+					invokestatic 45;		// mmar/nativojc/InternalNativoJavaCard.getInvResult()S
+					sstore 7;
+					aload_0;
+					sload 6;
+					sload 7;
+					invokespecial 64;		// javacardx/crypto/NormalCipherRSA.chequeaResultado(SS)V
+					sload 6;
+					sreturn;
+		}
+
+		.method public getCipherAlgorithm()B 6 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_b_this 16;		// byte javacardx/crypto/NormalCipherRSA.cipherAlgorithm
+					sreturn;
+		}
+
+		.method public getPaddingAlgorithm()B 7 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_b_this 17;		// byte javacardx/crypto/NormalCipherRSA.paddingAlgorithm
+					sreturn;
+		}
+
+		.method private chequeaResultado(SS)V {
+			.stack 2;
+			.locals 0;
+
+				L0:	sload_1;
+					slookupswitch L7 6 -30720 L3 -26368 L2 -24576 L4 -20480 L5 -16384 L1 -12288 L6;
+				L1:	sconst_5;
+					invokestatic 26;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 48;		// T_CLASSORINTERFACE java/lang/NullPointerException
+					athrow;
+				L2:	sconst_1;
+					invokestatic 26;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 49;		// T_CLASSORINTERFACE java/lang/ArrayIndexOutOfBoundsException
+					athrow;
+				L3:	sconst_5;
+					invokestatic 19;		// javacard/security/CryptoException.throwIt(S)V
+				L4:	sconst_4;
+					invokestatic 19;		// javacard/security/CryptoException.throwIt(S)V
+				L5:	sconst_2;
+					invokestatic 19;		// javacard/security/CryptoException.throwIt(S)V
+				L6:	sconst_1;
+					invokestatic 19;		// javacard/security/CryptoException.throwIt(S)V
+				L7:	sload_1;
+					sload_2;
+					sand;
+					ifne L9;
+				L8:	sload_1;
+					sload_2;
+					sor;
+					sconst_m1;
+					if_scmpeq L10;
+				L9:	bspush 6;
+					invokestatic 26;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 27;		// T_CLASSORINTERFACE java/lang/SecurityException
+					athrow;
+				L10:	return;
+		}
+
+	}
+
+}

@@ -1,0 +1,239 @@
+// converted by version  [v3.0.2]
+// on Tue Jun 02 08:37:28 CEST 2026
+
+.package javacardx/framework/util/intx {
+	.aid 0xA0:0x0:0x0:0x0:0x62:0x2:0x8:0x1:0x1;
+	.version 1.0;
+
+	.imports {
+		0xA0:0x0:0x0:0x0:0x62:0x0:0x1 1.0;		//java/lang
+		0x4D:0x2E:0x4D:0x41:0x52:0x0:0x0:0x3 1.0;		//mmar/nativojc
+		0xA0:0x0:0x0:0x0:0x62:0x1:0x1 1.6;		//javacard/framework
+	}
+
+	.constantPool {
+		// 0
+		staticMethodRef 1.0.18([BSS)V;		// mmar/nativojc/InternalNativoJavaCard.verificaArray([BSS)V
+		// 1
+		staticMethodRef JCint/makeInt(BBBB)I;
+		// 2
+		staticMethodRef 0.0.0()V;		// java/lang/Object.<init>()V
+		// 3
+		staticMethodRef 1.0.25(B)Ljava/lang/Object;;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+			.descriptor	Ljava/lang/Object;	0.0;
+
+		// 4
+		.classRef 0.6;		// java/lang/NegativeArraySizeException
+		// 5
+		staticMethodRef 2.13.1(S)V;		// javacard/framework/SystemException.throwIt(S)V
+		// 6
+		staticMethodRef 1.0.22()S;		// mmar/nativojc/InternalNativoJavaCard.getCurrentFrameContext()S
+		// 7
+		staticMethodRef 1.0.38()S;		// mmar/nativojc/InternalNativoJavaCard.getContextoAppletSelected()S
+		// 8
+		staticMethodRef 1.0.39(SBB)Ljava/lang/Object;;		// mmar/nativojc/InternalNativoJavaCard.makeTransientArray(SBB)Ljava/lang/Object;
+			.descriptor	Ljava/lang/Object;	0.0;
+
+	}
+
+	.class public final JCint 0 extends 0.0 {		// extends java/lang/Object
+
+		.fields {
+			private static final byte CLEAR_ON_RESET = 1;		// B
+			private static final byte CLEAR_ON_DESELECT = 2;		// B
+			private static final byte NEGATIVE_ARRAY_SIZE = 4;		// B
+			private static final byte T_INT = 4;		// B
+		}
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method public static final getInt([BS)I 2 {
+			.stack 6;
+			.locals 0;
+
+				L0:	aload_0;
+					sload_1;
+					sconst_4;
+					invokestatic 0;		// mmar/nativojc/InternalNativoJavaCard.verificaArray([BSS)V
+					aload_0;
+					sload_1;
+					baload;
+					aload_0;
+					sload_1;
+					sconst_1;
+					sadd;
+					baload;
+					aload_0;
+					sload_1;
+					sconst_2;
+					sadd;
+					baload;
+					aload_0;
+					sload_1;
+					sconst_3;
+					sadd;
+					baload;
+					invokestatic 1;		// javacardx/framework/util/intx/JCint.makeInt(BBBB)I
+					ireturn;
+		}
+
+		.method public static final makeInt(BBBB)I 0 {
+			.stack 6;
+			.locals 0;
+
+				L0:	sload_0;
+					s2i;
+					bipush 24;
+					ishl;
+					sload_1;
+					s2i;
+					bipush 16;
+					ishl;
+					iipush 16711680;
+					iand;
+					iadd;
+					sload_2;
+					s2i;
+					bipush 8;
+					ishl;
+					iipush 65280;
+					iand;
+					iadd;
+					sload_3;
+					s2i;
+					sipush 255;
+					iand;
+					iadd;
+					ireturn;
+		}
+
+		.method public static final makeInt(SS)I 1 {
+			.stack 6;
+			.locals 0;
+
+				L0:	sload_0;
+					s2i;
+					bipush 16;
+					ishl;
+					sload_1;
+					s2i;
+					iipush 65535;
+					iand;
+					iadd;
+					ireturn;
+		}
+
+		.method public static final setInt([BSI)S 3 {
+			.stack 6;
+			.locals 0;
+
+				L0:	aload_0;
+					sload_1;
+					sconst_4;
+					invokestatic 0;		// mmar/nativojc/InternalNativoJavaCard.verificaArray([BSS)V
+					aload_0;
+					sload_1;
+					iload_2;
+					bipush 24;
+					ishr;
+					sipush 255;
+					iand;
+					i2b;
+					bastore;
+					aload_0;
+					sload_1;
+					sconst_1;
+					sadd;
+					iload_2;
+					bipush 16;
+					ishr;
+					sipush 255;
+					iand;
+					i2b;
+					bastore;
+					aload_0;
+					sload_1;
+					sconst_2;
+					sadd;
+					iload_2;
+					bipush 8;
+					ishr;
+					sipush 255;
+					iand;
+					i2b;
+					bastore;
+					aload_0;
+					sload_1;
+					sconst_3;
+					sadd;
+					iload_2;
+					sipush 255;
+					iand;
+					i2b;
+					bastore;
+					sload_1;
+					sconst_4;
+					sadd;
+					sreturn;
+		}
+
+		.method  <init>()V {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 2;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public static makeTransientIntArray(SB)[I 4 {
+			.stack 3;
+			.locals 1;
+
+				L0:	aconst_null;
+					astore_2;
+					sload_0;
+					ifge L2;
+				L1:	sconst_4;
+					invokestatic 3;		// mmar/nativojc/InternalNativoJavaCard.getSystemException(B)Ljava/lang/Object;
+					checkcast 0 4;		// T_CLASSORINTERFACE java/lang/NegativeArraySizeException
+					athrow;
+				L2:	sload_1;
+					sconst_1;
+					if_scmpeq L5;
+				L3:	sload_1;
+					sconst_2;
+					if_scmpeq L5;
+				L4:	sconst_1;
+					invokestatic 5;		// javacard/framework/SystemException.throwIt(S)V
+				L5:	sload_1;
+					sconst_2;
+					if_scmpne L8;
+				L6:	invokestatic 6;		// mmar/nativojc/InternalNativoJavaCard.getCurrentFrameContext()S
+					invokestatic 7;		// mmar/nativojc/InternalNativoJavaCard.getContextoAppletSelected()S
+					if_scmpeq L8;
+				L7:	sconst_3;
+					invokestatic 5;		// javacard/framework/SystemException.throwIt(S)V
+				L8:	sload_0;
+					sload_1;
+					sconst_4;
+					invokestatic 8;		// mmar/nativojc/InternalNativoJavaCard.makeTransientArray(SBB)Ljava/lang/Object;
+					astore_2;
+					aload_2;
+					ifnonnull L10;
+				L9:	sconst_2;
+					invokestatic 5;		// javacard/framework/SystemException.throwIt(S)V
+				L10:	aload_2;
+					checkcast 13 0;		// T_INT
+					checkcast 13 0;		// T_INT
+					areturn;
+		}
+
+	}
+
+}

@@ -1,0 +1,1730 @@
+// converted by version  [v3.0.2]
+// on Tue Jun 02 08:37:25 CEST 2026
+
+.package mmar/nativojc {
+	.aid 0x4D:0x2E:0x4D:0x41:0x52:0x0:0x0:0x3;
+	.version 1.0;
+
+	.imports {
+		0xA0:0x0:0x0:0x0:0x62:0x0:0x1 1.0;		//java/lang
+		0xA0:0x0:0x0:0x0:0x62:0x1:0x1 1.6;		//javacard/framework
+		0xA0:0x0:0x0:0x0:0x62:0x1:0x2 1.6;		//javacard/security
+		0xA0:0x0:0x0:0x0:0x62:0x2:0x1 1.6;		//javacardx/crypto
+	}
+
+	.constantPool {
+		// 0
+		staticMethodRef 0.0.0()V;		// java/lang/Object.<init>()V
+		// 1
+		.classRef 1.10;		// javacard/framework/APDU
+		// 2
+		.classRef 1.6;		// javacard/framework/AID
+	}
+
+	.class public final InternalNativoJavaCard 0 extends 0.0 {		// extends java/lang/Object
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method public <init>()V 0 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 0;		// java/lang/Object.<init>()V
+					return;
+		}
+
+		.method public static getCurrentAPDU()Ljavacard/framework/APDU; 1 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljavacard/framework/APDU;	1.10;
+
+				L0:	aconst_null;
+					checkcast 0 1;		// T_CLASSORINTERFACE javacard/framework/APDU
+					areturn;
+		}
+
+		.method public static getCurrentAPDUBuffer()[B 2 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static getCLAChannel()B 3 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getCurrentState()B 4 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getInBlockSize()S 5 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getOutBlockSize()S 6 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getProtocol()B 7 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getNAD()B 8 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static setOutgoing()S 9 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static setOutgoingNoChaining()S 10 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static setOutgoingLength(S)S 11 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static receiveBytes(S)S 12 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static setIncomingAndReceive()S 13 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static sendBytes(SS)S 14 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static switchContext(S)V 15 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public static setOutgoingAndSend(SS)S 16 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static waitExtension()S 17 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static verificaArray([BSS)V 18 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public static arrayFill([BSSBZ)S 19 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static arrayCompare([BS[BSS)S 20 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static setShort([BSS)S 21 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getCurrentFrameContext()S 22 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static findAppletByContext(S)S 23 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getEstadoApplet(S)B 24 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getSystemException(B)Ljava/lang/Object; 25 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static arrayCopy([BS[BSSB)S 26 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static updateTriesRemaining([BSBS)S 27 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getPreviousContext()S 28 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getAIDClaseApplet(S)Ljavacard/framework/AID; 29 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljavacard/framework/AID;	1.6;
+
+				L0:	aconst_null;
+					checkcast 0 2;		// T_CLASSORINTERFACE javacard/framework/AID
+					areturn;
+		}
+
+		.method public static findApplet(Ljavacard/framework/AID;)S 30 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljavacard/framework/AID;	1.6;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static setObjetoApplet(SLjavacard/framework/Applet;)B 31 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljavacard/framework/Applet;	1.3;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static setAIDApplet(SLjavacard/framework/AID;)B 32 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljavacard/framework/AID;	1.6;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static setEstadoApplet(S)S 33 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static findAppletArrayNative([BSB)S 34 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static setContext(Ljava/lang/Object;S)V 35 {
+			.stack 0;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	return;
+		}
+
+		.method public static getSelecting()Z 36 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static isTransient(Ljava/lang/Object;)B 37 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getContextoAppletSelected()S 38 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static makeTransientArray(SBB)Ljava/lang/Object; 39 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static getAID()Ljavacard/framework/AID; 40 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljavacard/framework/AID;	1.6;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static lookupAID([BSB)Ljavacard/framework/AID; 41 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljavacard/framework/AID;	1.6;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static beginTransaction()B 42 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static abortTransaction()B 43 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static commitTransaction()B 44 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getTransactionDepth()B 45 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getMaxCommitCapacity()S 46 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getPreviousContextAID()Ljavacard/framework/AID; 47 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljavacard/framework/AID;	1.6;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static getAvailableMemory([SSB)S 48 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getObjetoApplet(S)Ljavacard/framework/Applet; 49 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljavacard/framework/Applet;	1.3;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static getContextoApplet(S)S 50 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getAssignedChannel()B 51 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static isAppletActive(Ljavacard/framework/AID;)Z 52 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljavacard/framework/AID;	1.6;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getUnusedCommitCapacity()S 53 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static rellenarTablaShareable(SLjava/lang/Object;)B 54 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static esComandoRMI(B)B 55 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static invokeRMI()V 56 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public static addService(Ljava/lang/Object;B[B)B 57 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static removeService(Ljava/lang/Object;B[B)Z 58 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static obtenerServicio([BSB)Ljava/lang/Object; 59 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static setStatusWord(S)V 60 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public static getStatusWord()S 61 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static export(Ljava/lang/Object;)V 62 {
+			.stack 0;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	return;
+		}
+
+		.method public static unexport(Ljava/lang/Object;)V 63 {
+			.stack 0;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	return;
+		}
+
+		.method public static selectRMI(Ljava/lang/Object;B)V 64 {
+			.stack 0;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	return;
+		}
+
+		.method public static initDES(B)S 65 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static initAES(B)S 66 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static hashNative(B)S 67 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static generateData([BSSS)S 68 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static analizaCompruebaClave(Ljavacard/security/Key;Ljavacardx/crypto/Cipher;)S 69 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljavacard/security/Key;	2.0;
+			.descriptor	Ljavacardx/crypto/Cipher;	3.1;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static claveInicializada([BB)Z 70 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getSecurityLevel()B 71 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static resetSecurity()V 72 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public static encryptData([BSS)S 73 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static decryptData([BSS)S 74 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static wrap([BSS)S 75 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static unwrap([BSS)S 76 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static comprobarAcceso()Z 77 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static entradaDominioAsociado()S 78 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static estadoCorrecto(S)B 79 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static AIDDominio(S)Ljavacard/framework/AID; 80 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljavacard/framework/AID;	1.6;
+
+				L0:	aconst_null;
+					checkcast 0 2;		// T_CLASSORINTERFACE javacard/framework/AID
+					areturn;
+		}
+
+		.method public static setAsJCREEntryPoint(Ljava/lang/Object;BB)S 81 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static setCardContentState(B)S 82 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static setATRHistBytes([BSB)S 83 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getCardContentState()B 84 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getCardState()B 85 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static lockCard()B 86 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static terminateCard()B 87 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static CVM_Aux(S[BSBB)B 88 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static analizaRespuestaRemota(BS)Z 89 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static generaCRC(B)V 90 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public static initRSA()S 91 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static isObjectDeletionNative()Z 92 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static requestObjDelete()V 93 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public static cambiaaContextoJCRE(Ljava/lang/Object;)V 94 {
+			.stack 0;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	return;
+		}
+
+		.method public static setSecurityLevel(B)S 95 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static appletProcessaStoreData([B)S 96 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static setCardState(B)S 97 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getJCREObjects(B)[B 98 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static procesaInstall([B)S 99 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static ServiceAppRef(SS)Ljavacard/framework/Applet; 100 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljavacard/framework/Applet;	1.3;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static getRegistryEntry(Ljavacard/framework/AID;)Ljava/lang/Object; 101 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljavacard/framework/AID;	1.6;
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static getAIDGPRegistryEntry(B)Ljavacard/framework/AID; 102 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljavacard/framework/AID;	1.6;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static GPRegistry(BBLjavacard/framework/AID;[BSB)S 103 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljavacard/framework/AID;	1.6;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static setRegistryEntry(Ljava/lang/Object;S)S 104 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getContextoByObject(Ljava/lang/Object;)S 105 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static esMultiselectable(S)Z 106 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getCLRegistryEntry(Ljavacard/framework/AID;)Ljava/lang/Object; 107 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljavacard/framework/AID;	1.6;
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static GPCLRegistryEntry_1(Ljava/lang/Object;SS)Ljava/lang/Object; 108 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static GPCLRegistryEntry_2([BSSSS)S 109 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static MiFareReadData([BSS[BSSS)B 110 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static MiFareWriteData([BSS[BSSS)B 111 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static messageRecovery(B)S 112 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static requestHTTPsConnection([BSSSS)S 113 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static securingArray([BSSB)V 114 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public static securityAlarm()V 115 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public static generaClaves([BSBLjava/lang/Object;)S 116 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static accesoGrupo2Native(Ljava/lang/Object;)V 117 {
+			.stack 0;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	return;
+		}
+
+		.method public static compare([BS[BSS)S 118 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static initCipherDES(B)S 119 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static initCipherAES(B)S 120 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static gestionSignatureDES_AES(B)S 121 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static gestionCipherDES_AES(Z)S 122 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static gestionSignatureRSA(BB)S 123 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static initCipherRSA()S 124 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static gestionCipherRSA(B)S 125 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static initHMAC(BBSBZ[B)S 126 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static gestionSignatureHMAC([BSS[BSSB[BBZZBSSLjavacard/security/Key;)S 127 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljavacard/security/Key;	2.0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static discoverReciprocalRSAExponent([B[B[BS)V 128 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public static discoverPublicRSACRTExponent([B[B[BS)V 129 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public static getLengthNat()S 130 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static initChecksum()S 131 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static instalandoVMPA()Z 132 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getAIDInstancia()Ljavacard/framework/AID; 133 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljavacard/framework/AID;	1.6;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static processSecurityGP22([B)S 134 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static reseteaLoad_StoreData(B)V 135 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public static procesaStoreData([BLjava/lang/Object;)S 136 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static procesaCabeceraComando([B)S 137 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static procesaSelectISD([B)S 138 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static procesaComando([BS)S 139 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static CompruebaParametrosToolkit()Z 140 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static hayClave()Z 141 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static procesaProtocolo80_81()S 142 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static verifyExternalAuthenticate()S 143 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static openSecureChannel()S 144 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static enableEOL()V 145 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public static disableEOL()V 146 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public static getUsagePercentageEOL()I 147 {
+			.stack 2;
+			.locals 0;
+
+				L0:	iconst_0;
+					ireturn;
+		}
+
+		.method public static getThresholdEOL()I 148 {
+			.stack 2;
+			.locals 0;
+
+				L0:	iconst_0;
+					ireturn;
+		}
+
+		.method public static setThresholdEOL(I)V 149 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public static getMemoryUsageLimitValue()I 150 {
+			.stack 2;
+			.locals 0;
+
+				L0:	iconst_0;
+					ireturn;
+		}
+
+		.method public static setMemoryUsageLimitValue(I)V 151 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public static getMaxInstancesTotal()B 152 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static compruebaComandoCreateMifare(S[BSS)S 153 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getTypeMifare(S)B 154 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static compruebaComandoAssociateMifare(S[BSS)S 155 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getEmulationInfo(B[BS)S 156 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getVCList(SSS[BS)S 157 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static enableVC(BS[BB[BB)S 158 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static unassociateVC(S)S 159 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static MiFareDESFireCreateInstance(SB[B)S 160 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static MiFareDESFireExecNativeCommand(S[BSS[BS)S 161 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static MiFareClassicCreateInstance(S[B[B)S 162 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static MiFareClassicResetSector(S[BSB)S 163 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static MiFareClassicReadSector(SBS[BS[BS[B)S 164 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static MiFareClassicWriteSector(SBS[BS[BSS)S 165 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getTablaMifare()[Ljava/lang/Object; 166 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static MiFareGetVCInfo(B[BSS[B[BB)S 167 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static deleteVC(BS)S 168 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static checkAvailableInstance(B)S 169 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static MiFareObtenerDatosComando([BS[B)V 170 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public static signRecoveryAuthority([BSS[BSBLjava/lang/Object;)S 171 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static switchContextSD(S)V 172 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public static estableceHTTPReportListener(Ljava/lang/Object;)V 173 {
+			.stack 0;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	return;
+		}
+
+		.method public static procesaSCP03T()S 174 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getReSelecting()Z 175 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static initECDSA()S 176 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static gestionSignatureECDSA(BB)S 177 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static initECKA()S 178 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static generateSecretECKA()S 179 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static loadDefaultParametersECC(S)V 180 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public static checkDomainParametersFrom()S 181 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static isPkgToUpgrade(S)B 182 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static checkPreviousPackageAIDNative([BSB)B 183 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getPreviuosELFVersion()S 184 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getELFElement()Ljava/lang/Object; 185 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static getELFHandler()Ljava/lang/Object; 186 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	aconst_null;
+					areturn;
+		}
+
+		.method public static getELFState()B 187 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static setELFElement(Ljava/lang/Object;)V 188 {
+			.stack 0;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	return;
+		}
+
+		.method public static markObjectELF(Ljava/lang/Object;B)V 189 {
+			.stack 0;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	return;
+		}
+
+		.method public static isObjectCustom(Ljava/lang/Object;)B 190 {
+			.stack 1;
+			.locals 0;
+
+			.descriptor	Ljava/lang/Object;	0.0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static isBootSignalEventSupported()B 191 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static isDeviceRebooted()B 192 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static clearDeviceBooted(Z)V 193 {
+			.stack 0;
+			.locals 0;
+
+				L0:	return;
+		}
+
+		.method public static getDSTimerIndex()B 194 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static startTimer(B[BS)B 195 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static stopTimer(B)B 196 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getRemainingTime(B[BSB)B 197 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static checkDeviceLimitations(BBBBB)B 198 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static sdToBeInstalled()B 199 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static processSecurityX2GP([BSSSS)S 200 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static ES10_RAW_T0([BSS[BSS[B)S 201 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+		.method public static getInvResult()S 202 {
+			.stack 1;
+			.locals 0;
+
+				L0:	sconst_0;
+					sreturn;
+		}
+
+	}
+
+}
